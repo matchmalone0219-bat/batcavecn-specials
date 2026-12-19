@@ -78,6 +78,15 @@ def design_plates(characters):
 COMPARE = "/tas/characters/compare/"
 
 
+def programme_picks(programmes):
+    links = [bill_link("programmes", slug, row["title"])
+             for slug, row in programmes.items() if row.get("featured")]
+    if not links:
+        return ""
+    return ('<nav class="bill-links programme-picks" id="routes" aria-label="精选观影路线">'
+            '<span class="label">精选观影路线</span>' + ''.join(links) + '</nav>')
+
+
 def directory_controls(characters, studies):
     groups = ["蝙蝠家族", "哥谭警局", "经典反派", "亦敌亦友"]
     buttons = ['<button type="button" data-group="" aria-pressed="true">全部</button>']
@@ -254,7 +263,8 @@ def build_bills(data, shell, bills):
             body += f'<h2>{other}</h2>' + navigation(related, other) + '</section>'
             publish(group, path, title, original, summary, [label, *tags], body)
 
-        controls = directory_controls(characters, studies) if group == "characters" else ""
+        controls = (directory_controls(characters, studies) if group == "characters"
+                    else programme_picks(bills["programmes"]))
         index = (f'<section class="section bill"><a class="breadcrumb" href="/tas/catalog/">分集目录</a>'
                  f'<p class="label">DARK DECO / {english.upper()}</p><h1>{label}</h1>'
                  f'<p class="lead">{intro}</p>{controls}<div class="bill-grid">{"".join(covers)}</div></section>')

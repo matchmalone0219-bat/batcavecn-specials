@@ -517,6 +517,78 @@
         ["vendetta", "旧案里的人接连失踪，线索指向布洛克。平日最让他头疼的人开始替他查案。"],
         ["a-bullet-for-bullock", "轮到警探自己成了靶子。要从他得罪过的人里找出凶手，蝙蝠侠可有得忙了。"]
       ]
+    },
+    "first-night": {
+      "title": "初识哥谭", "original": "A First Night in Gotham", "frame": "on-leather-wings-01", "featured": true,
+      "summary": "先从警用飞艇上俯瞰哥谭，最后陪布鲁斯去犯罪巷献花。沿途会遇见蝙蝠侠追捕的人，也会认识那些等他回家的人。",
+      "characters": ["batman", "robin", "gordon", "man-bat", "joker", "freeze", "harley", "poison-ivy", "alfred"],
+      "episodes": [
+        ["on-leather-wings", "先从警察的座位往外看。飞艇窗外掠过一对巨翼，整座城只有一个人能肯定，警方认错了那道影子。"],
+        ["christmas-with-the-joker", "罗宾想和布鲁斯在家看一部圣诞电影。电视一开，小丑已经替他们排好了今晚的节目。"],
+        ["heart-of-ice", "从电视里的喧闹切到雪花球里的芭蕾舞。蝙蝠侠追查一连串低温劫案，一盘旧录像让他看见了弗里斯的过去。"],
+        ["harley-and-ivy", "把蝙蝠车暂时留在身后。哈莉决定单干，第一晚就撞见了一个比小丑更合拍的搭档。"],
+        ["i-am-the-night", "最后陪布鲁斯去犯罪巷献花。戈登在行动中负伤，那个每晚出门救人的人也需要朋友拉他一把。"]
+      ]
+    },
+    "standalone-classics": {
+      "title": "最好的独立单集", "original": "Stand-Alone Classics", "frame": "beware-the-gray-ghost-02", "featured": true,
+      "summary": "从小布鲁斯守着电视机看英雄，到街头的孩子们争论蝙蝠侠长什么样。五集各自成篇，随便挑一集，都能听到一个好故事。",
+      "characters": ["batman", "joker", "harley", "two-face", "penguin", "poison-ivy"],
+      "episodes": [
+        ["beware-the-gray-ghost", "一连串爆炸案让布鲁斯想起小时候追过的电视剧。要重看那一集，他得先找到当年扮演英雄的演员。"],
+        ["joker-s-favor", "堵车时，查理冲一个陌生司机发了火。等他看清对方的脸，一部公路喜剧已经变成了悬疑片。"],
+        ["almost-got-im", "五位牌友轮流讲自己差一点得手的那一晚。每当有人讲到兴头上，镜头就切回桌边，看看谁先忍不住拆台。"],
+        ["the-man-who-killed-batman", "牌桌上人人都想领的功劳，偏偏落在一个无名小卒头上。消息传到小丑耳中，麻烦才刚刚开始。"],
+        ["tnba-legends-of-the-dark-knight", "回到孩子们中间。每换一个人讲述，蝙蝠侠的身形、说话的腔调，连同整座哥谭的画风都跟着变。"]
+      ]
+    },
+    "gotham-noir": {
+      "title": "哥谭的黑色电影", "original": "Gotham Noir", "frame": "it-s-never-too-late-02", "featured": true,
+      "summary": "一场失败的突袭，一顿危险的晚餐，一份来路不明的委托。沿着警局、餐馆和旧街区走下去，最后跟着一段爵士乐回到布洛克的公寓。",
+      "characters": ["bullock", "gordon", "batman"],
+      "episodes": [
+        ["p-o-v", "从问讯室开场。三名警员回忆同一次突袭，有人忙着为自己辩护，有人却从火场里带回了破案的线索。"],
+        ["it-s-never-too-late", "两位黑帮首领约在餐馆见面。餐桌上的话还没说完，年迈的斯特罗姆韦尔已经得为自己的性命打算。"],
+        ["the-cape-and-cowl-conspiracy", "一名专替人套取秘密的高手接到新委托。雇主点名要蝙蝠侠的披风和头罩。谁会花钱买这两样东西？"],
+        ["appointment-in-crime-alley", "开发商盯上了一片旧住宅。钟表一次次入镜，每耽搁一分钟，街坊们离一场精心安排的火灾就更近一步。"],
+        ["a-bullet-for-bullock", "让爵士乐接过钟声。雪夜里，布洛克把自己的麻烦交给了他最不愿求助的侦探，两人从警探得罪过的仇家查起。"]
+      ]
+    },
+    "inside-batmans-mind": {
+      "title": "蝙蝠侠的心理迷宫", "original": "Inside Batman’s Mind", "frame": "perchance-to-dream-03", "featured": true,
+      "summary": "布鲁斯最怕听见父亲说什么？倘若父母仍在身边，他还会选择披上斗篷吗？从一次中毒到一场美梦，五个故事轮流动摇他最深的确信。",
+      "characters": ["batman", "alfred", "scarecrow", "batgirl", "gordon"],
+      "episodes": [
+        ["nothing-to-fear", "恐惧毒气把布鲁斯带回父亲面前。在所有可能出现的怪物里，最让他退缩的是一句失望的评语。"],
+        ["the-forgotten", "失去记忆的布鲁斯被困在矿场。他想不起自己的名字，却在梦里一再看见向他伸来的手。"],
+        ["dreams-in-darkness", "这一次，蝙蝠侠醒来时穿着束缚衣。他要说服阿卡姆的医生相信自己的判断，眼前的景象却越来越不可靠。"],
+        ["perchance-to-dream", "如果醒来时父母健在，庄园里也找不到蝙蝠洞，布鲁斯还有什么理由怀疑眼前的幸福？"],
+        ["tnba-over-the-edge", "最后，连蝙蝠洞也不再安全。带队追捕蝙蝠侠的正是戈登，两个老朋友怎么会走到这一步？"]
+      ]
+    },
+    "technology-out-of-control": {
+      "title": "科技与失控", "original": "Technology Unbound", "frame": "heart-of-steel-part-2-03", "featured": true,
+      "summary": "先让一个人从视野里消失，再造出一个和他一模一样的人。当机器连布鲁斯的记忆都能复制，它会怎样理解蝙蝠侠的誓言？",
+      "characters": ["batman", "riddler", "gordon", "batgirl"],
+      "episodes": [
+        ["see-no-evil", "金米有个谁也看不见的朋友。另一边，蝙蝠侠只能靠烟尘里短暂浮现的轮廓，追踪一个隐形的窃贼。"],
+        ["what-is-reality", "谜语人把戈登困在虚拟世界里。蝙蝠侠戴上头盔，连眼前这片空间遵循什么规则，也得从头推理。"],
+        ["heart-of-steel-part-1", "回到韦恩企业。一只公文箱通过安检，等走廊里空无一人，它才开始执行自己的任务。"],
+        ["heart-of-steel-part-2", "接着看芭芭拉怎样辨认父亲。机器能仿造戈登的面孔，却很难猜到女儿最熟悉他的哪些小习惯。"],
+        ["his-silicon-soul", "最后让复制品自己开口。另一个蝙蝠侠记得布鲁斯经历过的事，连那条不能逾越的底线也会记得吗？"]
+      ]
+    },
+    "btas-to-tnba": {
+      "title": "从 BTAS 到 TNBA", "original": "From BTAS to TNBA", "frame": "tnba-old-wounds-01", "featured": true,
+      "summary": "从 BTAS 指南的最后一集跨进 TNBA 的第一个雪夜。先认出换了制服的老朋友，再听两代罗宾谈谈蝙蝠洞里那段空白的岁月。",
+      "characters": ["batgirl", "catwoman", "batman", "robin", "two-face"],
+      "episodes": [
+        ["batgirl-returns", "先记住芭芭拉的灰蓝制服。猫形文物失窃，她追上了最可疑的人，转眼却和猫女并肩查起案来。"],
+        ["tnba-holiday-knights", "切到新版哥谭的雪夜。三个短篇轮流点亮商店橱窗、商场和跨年广场，留意蝙蝠女手套上那一抹亮黄。"],
+        ["tnba-sins-of-the-father", "把时间往前拨一点。街头少年提姆被双面人追赶，这才有了他第一次走进蝙蝠侠生活的机会。"],
+        ["tnba-you-scratch-my-back", "猫女再次向年轻的义警伸出手，这次和她搭档的是夜翼。迪克已经换下披风，布鲁斯却还想过问他的决定。"],
+        ["tnba-old-wounds", "两代罗宾终于坐下来谈起过去。制服的变化一眼就看得见，提姆想知道的却是迪克当初为什么离开。"]
+      ]
     }
   }
 }

@@ -690,6 +690,15 @@ a.preview-ticket:hover .preview-body{background:#ad3d3e}
 .tas .bill-links a{padding:10px 14px;font-size:14px}
 }
 
+/* Featured viewing routes */
+.tas .programme-picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:920px;margin:0 auto 36px;scroll-margin-top:24px}
+.programme-picks .label{grid-column:1/-1;text-align:center;letter-spacing:.2em}
+.tas .programme-picks a{justify-content:center;padding-inline:8px;text-wrap:balance}
+@media(max-width:760px){
+.tas .programme-picks{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.tas .programme-picks a{font-size:clamp(13px,3.6vw,15px);letter-spacing:.02em;padding-inline:3px}
+}
+
 /* Character directory and paired model sheets */
 .tas .role-tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(235px,29%);gap:24px;align-items:stretch}
 .tas .role-tools form{margin:0}
