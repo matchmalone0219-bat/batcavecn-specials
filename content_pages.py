@@ -2,7 +2,8 @@
 import json
 
 from render_common import (ROOT, BILL_NAV, esc, route, paragraphs, actor_markup,
-                           image_gallery, person_url)
+                           image_gallery, person_url, watch_actions)
+from tas_watch import caped_programme
 from site_layout import shell
 from arkham_ui import arkham_screen
 from tas_pages import production_preview
@@ -45,7 +46,7 @@ def detail(data, item, bill_links=""):
         title_card = image_gallery(site, item["id"], "title-card")
         if title_card:
             title_block = title_block.replace('<p class="original">', f'<div class="episode-title-card">{title_card}</div><p class="original">', 1)
-        body += title_block
+        body += title_block + watch_actions(item["id"], item["title"], detail=True)
     if site == "arkham":
         fields = [("官方发售日", item["date"]), ("发行版本", item["dateNote"]), ("开发", item["developer"]), ("发行", item["publisher"]), ("原版平台", item["platforms"])]
         summary_lines = [[f'{item["date"]} 发售', item["developer"], item["platforms"].split("（")[0]]]
@@ -126,8 +127,8 @@ def caped_series(data):
     item = data["capedCrusader"]
     body = f'<section class="section"><a class="breadcrumb" href="/tas/">动画放映室</a><div class="detail-title"><p class="label">MODERN GOTHAM / 延续与再诠释</p><p class="original">{esc(item["original"])}</p><h1>{esc(item["title"])}</h1><p class="lead">{esc(item["summary"])}</p></div><dl class="facts"><div><dt>英语版蝙蝠侠配音</dt><dd>{actor_markup(item)}</dd></div><div><dt>第一季</dt><dd>10集 · 独立节目单</dd></div></dl><nav class="chapter-nav" aria-label="系列章节">' + ''.join(f'<a href="#{esc(s["id"])}">{esc(s["title"])}</a>' for s in item["sections"]) + '<a href="#programme">第一季节目单</a><a href="#programme-season2">第二季节目单</a></nav><div class="reading">'
     body += ''.join(f'<section id="{esc(s["id"])}"><h2>{esc(s["title"])}</h2>{paragraphs(s["body"])}</section>' for s in item["sections"])
-    body += '<section id="programme"><h2>第一季节目单</h2><p>按Prime Video节目单顺序排列英文原名。</p><ol class="episode-register" aria-label="披风斗士第一季">' + ''.join(f'<li><span class="label">{e["number"]:02d}</span><div><strong>{esc(e["original"])}</strong></div></li>' for e in item["episodes"]) + '</ol></section>'
-    body += '<section id="programme-season2"><h2>第二季节目单</h2><p>按Prime Video第二季节目单顺序排列英文原名。</p><ol class="episode-register" aria-label="披风斗士第二季">' + ''.join(f'<li><span class="label">{e["number"]:02d}</span><div><strong>{esc(e["original"])}</strong></div></li>' for e in item["season2Episodes"]) + '</ol></section>'
+    body += '<section id="programme"><h2>第一季节目单</h2><p>按Prime Video节目单顺序排列英文原名。</p>' + caped_programme(1, item["episodes"]) + '</section>'
+    body += '<section id="programme-season2"><h2>第二季节目单</h2><p>按Prime Video第二季节目单顺序排列英文原名。</p>' + caped_programme(2, item["season2Episodes"]) + '</section>'
     body += '<section><h2>图片资料</h2>' + image_gallery("tas", "caped-crusader") + '</section>'
     body += f'<section><a class="route-card" href="/tas/catalog/"><h3>回到经典TAS</h3><p>查阅BTAS全集目录，对照两座不同时代的动画哥谭。</p></a></section></div></section>'
     return shell(data, "tas", item["title"], body, "caped")

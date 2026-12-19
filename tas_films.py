@@ -2,7 +2,7 @@
 import json
 
 from artbook_pages import chapters as artbook_chapters, navigation as artbook_navigation
-from render_common import ROOT, esc, paragraphs, external_link_icon
+from render_common import ROOT, esc, paragraphs, external_link_icon, watch_actions
 
 BASE = '/tas/archive/films/'
 
@@ -28,13 +28,13 @@ def listing(films, images):
     for film in films:
         cover = images[film['cover']]
         cards.append(
-            f'<a class="film-card" href="{BASE}{film["id"]}/">'
+            f'<article class="film-entry"><a class="film-card" href="{BASE}{film["id"]}/">'
             f'<img src="/assets/media/{esc(cover["file"])}" alt="" loading="lazy" '
             f'width="{cover["width"]}" height="{cover["height"]}">'
             f'<div><span class="label">{film["year"]} / {esc(film["release"])}</span>'
             f'<h2>{esc(film["title"])}</h2><span class="fine">{esc(film["original"])}</span>'
             f'<p>{esc(film["summary"])}</p><span class="film-credit">配乐　{esc(composer(film))}</span>'
-            '</div></a>'
+            f'</div></a>{watch_actions(film["id"], film["title"])}</article>'
         )
     return '<div class="film-list">' + ''.join(cards) + '</div>'
 
@@ -95,7 +95,7 @@ def detail(film, images, sources, notes, picture, record):
         refs.extend(section.get('sourceRefs', []))
     links = ''.join(f'<li><a href="{esc(s["url"])}">{esc(s["title"])}{external_link_icon()}</a></li>'
                     for s in (sources[k] for k in dict.fromkeys(refs)))
-    return (nav + head + '<div class="archive-reading film-reading">' + ''.join(body) + '</div>'
+    return (watch_actions(film["id"], film["title"], detail=True) + nav + head + '<div class="archive-reading film-reading">' + ''.join(body) + '</div>'
             + artbook_chapters(url) + '<div class="archive-reading film-reading">' + cast_cards(film)
             + f'<section id="reading"><h2>关联阅读</h2>{reading}</section>'
             + f'<section id="references"><h2>资料来源</h2><ul>{links}</ul></section>'

@@ -60,7 +60,18 @@ def actor_markup(item):
     return f'<a href="{esc(link)}">{actor}</a>' if link else actor
 
 
-BILL_NAV = '<nav class="bill-links" aria-label="放映室选片"><a href="/tas/characters/">角色档案</a><a href="/tas/programmes/">主题放映单</a><a href="/tas/characters/compare/">造型对照</a><a href="/tas/archive/films/">动画电影</a></nav>'
+BILL_NAV = '<nav class="bill-links" aria-label="放映室选片"><a href="/tas/characters/">角色档案</a><a href="/tas/programmes/">主题放映单</a><a href="/tas/characters/compare/">造型对照</a><a href="/tas/archive/films/">动画电影</a><a href="/tas/watch/">我的观影</a></nav>'
+
+
+def watch_actions(key, title, detail=False):
+    return (f'<div class="watch-actions{" watch-detail" if detail else ""}" hidden role="group" '
+            f'data-watch="{esc(key)}" data-title="{esc(title)}" aria-label="《{esc(title)}》观影记录"></div>')
+
+
+def watch_meter(keys, label, unit='集'):
+    return (f'<span class="watch-meter" hidden data-watch-total="{esc(" ".join(keys))}" '
+            f'data-unit="{unit}"><strong>{esc(label)}</strong><span></span>'
+            f'<progress aria-label="{esc(label)}观影进度" max="{len(keys)}" value="0"></progress></span>')
 
 
 def appearance_ids(profile):
@@ -145,7 +156,7 @@ def episode_catalog(items, credits=None):
         if guided:
             contents = f'<a class="episode-row-link" href="{route(item)}">{contents}</a>'
         card_attribute = f' data-card="/assets/media/{esc(card["file"])}"' if card else ""
-        rows.append(f'<li id="{esc(item["id"])}"{' class="has-card"' if card else ""} data-episode data-series="{esc(item["series"])}" data-guided="{str(guided).lower()}"{card_attribute}{attributes} data-query="{esc(query)}">{contents}</li>')
+        rows.append(f'<li id="{esc(item["id"])}"{' class="has-card"' if card else ""} data-episode data-series="{esc(item["series"])}" data-guided="{str(guided).lower()}"{card_attribute}{attributes} data-query="{esc(query)}">{contents}{watch_actions(item["id"], item["title"])}</li>')
     return '<ol class="episode-register" aria-label="分集基础目录">' + "".join(rows) + '</ol>'
 
 
@@ -174,8 +185,12 @@ def air_years(items):
 def tas_catalog(data, credits):
     selects = (("episode-villain", "villains", "反派", "全部反派", 1), ("episode-writer", "writers", "编剧", "全部编剧", 1), ("episode-director", "directors", "导演", "全部导演", 1), ("episode-studio", "studio", "动画制作", "全部工作室", 1))
     credit_filters = '<fieldset class="episode-credit-filter"><legend>按反派与主创筛选</legend>' + "".join(f'<div><label for="{field}">{label}</label><select id="{field}" data-credit="{key}"><option value="all">{empty}</option>{credit_options(credits, key, minimum)}</select></div>' for field, key, label, empty, minimum in selects) + '</fieldset>' if credits else ""
-    filters = f'<form id="episode-filter" class="episode-filter" hidden role="search" aria-label="筛选分集目录"><div><label for="episode-query">查找集名、编号、角色或主创</label><input id="episode-query" type="search" placeholder="试试急冻人、Paul Dini 或 TNBA 003"></div><div><label for="episode-series">所属系列</label><select id="episode-series"><option value="all">全部系列</option><option value="BTAS">BTAS · 85集</option><option value="TNBA">TNBA · 24集</option></select></div>{credit_filters}<button type="reset">重置筛选</button><p id="episode-count" role="status" aria-live="polite"></p></form><p id="episode-empty" hidden>没有匹配的分集。试试其他集名或重置筛选。</p>'
-    registers = ''.join(f'<section data-episode-series="{series}"><h2 id="{series.lower()}">{series} · {len(items)}集</h2>{air_years(items)}{"".join(episode_run(number, name, run, credits) for number, (name, run) in enumerate(episode_runs(series, items), 1))}</section>' for series, items in (("BTAS", data["episodes"]), ("TNBA", data["tnbaEpisodes"])))
+    status = ('<div class="watch-filter" hidden><label for="episode-watch">观影记录</label>'
+              '<select id="episode-watch"><option value="all">全部状态</option>'
+              '<option value="active">在看</option><option value="unseen">未观看</option>'
+              '<option value="done">已观看</option><option value="favorites">收藏夹</option></select></div>')
+    filters = f'<form id="episode-filter" class="episode-filter" hidden role="search" aria-label="筛选分集目录"><div><label for="episode-query">查找集名、编号、角色或主创</label><input id="episode-query" type="search" placeholder="试试急冻人、Paul Dini 或 TNBA 003"></div><div><label for="episode-series">所属系列</label><select id="episode-series"><option value="all">全部系列</option><option value="BTAS">BTAS · 85集</option><option value="TNBA">TNBA · 24集</option></select></div>{credit_filters}{status}<button type="reset">重置筛选</button><p id="episode-count" role="status" aria-live="polite"></p></form><p id="episode-empty" hidden>没有匹配的分集。试试其他集名或重置筛选。</p>'
+    registers = ''.join(f'<section data-episode-series="{series}"><h2 id="{series.lower()}">{series} · {len(items)}集</h2>{watch_meter([e["id"] for e in items], series)}{air_years(items)}{"".join(episode_run(number, name, run, credits) for number, (name, run) in enumerate(episode_runs(series, items), 1))}</section>' for series, items in (("BTAS", data["episodes"]), ("TNBA", data["tnbaEpisodes"])))
     registers = f'<div class="episode-browser"><div class="episode-runs">{registers}</div><aside class="episode-preview" data-episode-preview hidden aria-live="polite"></aside></div>'
     return BILL_NAV + filters + '<nav class="episode-series-links" aria-label="系列目录"><a href="#btas">BTAS · 85集</a><a href="#tnba">TNBA · 24集</a></nav>' + registers
 

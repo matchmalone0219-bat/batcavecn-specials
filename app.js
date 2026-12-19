@@ -415,6 +415,7 @@ function episodeCatalogPage() {
   if (!form) return;
   const query = form.querySelector('#episode-query');
   const series = form.querySelector('#episode-series');
+  const watch = form.querySelector('#episode-watch');
   const credits = [...form.querySelectorAll('[data-credit]')];
   const rows = [...document.querySelectorAll('[data-episode]')];
   const groups = [...document.querySelectorAll('[data-episode-series]')];
@@ -424,6 +425,7 @@ function episodeCatalogPage() {
     let count = 0;
     rows.forEach(row => {
       const matches = (series.value === 'all' || row.dataset.series === series.value) &&
+        (!watch || watch.value === 'all' || row.dataset.watchStates?.split(' ').includes(watch.value)) &&
         credits.every(select => select.value === 'all' || (row.dataset[select.dataset.credit] || '').split('|').includes(select.value)) &&
         words.every(word => normalise(row.dataset.query).includes(word));
       row.hidden = !matches;
@@ -438,6 +440,7 @@ function episodeCatalogPage() {
   }
   form.hidden = false;
   form.addEventListener('submit', event => event.preventDefault());
+  form.addEventListener('watch:updated', filter);
   form.addEventListener('input', filter);
   form.addEventListener('change', filter);
   form.addEventListener('reset', () => setTimeout(filter, 0));
@@ -446,6 +449,7 @@ function episodeCatalogPage() {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       query.value = '';
       credits.forEach(select => { select.value = 'all'; });
+      if (watch) watch.value = 'all';
       series.value = link.hash.slice(1).toUpperCase();
       filter();
     });

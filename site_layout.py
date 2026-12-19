@@ -18,6 +18,7 @@ NAVIGATION = {
         ("首页", "/tas/", "home"),
         ("分集目录", "/tas/catalog/", "catalog"),
         ("档案馆", "/tas/archive/", "archive"),
+        ("我的观影", "/tas/watch/", "watch"),
         ("角色档案", "/tas/characters/", "characters"),
         ("主题放映单", "/tas/programmes/", "programmes"),
         ("披风斗士", "/tas/series/caped-crusader/", "caped"),
@@ -79,6 +80,8 @@ def shell(data, site, title, body, active=""):
     }.get(site, '<a href="/arkham/">Protocol Arkham</a><a href="/tas/">Dark Deco</a><a href="/#voices">蝙蝠侠之声</a>') + '<a href="/editor/" data-local-edit hidden>编辑文案</a>'
     scripts = arkham_scripts() if site == "arkham" else '<script src="/assets/app.js" defer></script>'
     if site == "tas":
+        if 'data-watch' in body:
+            scripts += '<script src="/assets/tas-watch.js" defer></script>'
         scripts += '<script src="/assets/tas-motion.js" defer></script><script src="/assets/tas-lightbox.js" defer></script>'
         if 'data-opening-puzzle' in body:
             scripts += '<link rel="stylesheet" href="/assets/tas-opening.css"><script src="/assets/tas-opening.js" defer></script>'

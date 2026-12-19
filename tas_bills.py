@@ -4,7 +4,7 @@ from collections import defaultdict
 
 import tas_films
 from artbook_pages import load as load_artbook, picture
-from render_common import ROOT, appearance_ids, esc, route, title_cards
+from render_common import ROOT, appearance_ids, esc, route, title_cards, watch_actions, watch_meter
 
 SECTIONS = {
     "characters": ("角色档案", "Characters", "从第一次亮相开始，沿着人物之间的交情与旧怨重看哥谭。"),
@@ -34,7 +34,8 @@ def episode_list(entries, episodes, cards):
             f'{image(cards[slug])}<div><span class="label">{esc(item["series"])} · '
             f'{esc(item["guideNumber"])}</span><h3>{esc(item["title"])}</h3>'
             f'<span class="fine">{esc(item["original"])}</span>'
-            f'<p>{esc(note or item["summary"])}</p></div></a></li>'
+            f'<p>{esc(note or item["summary"])}</p></div></a>'
+            f'{watch_actions(slug, item["title"])}</li>'
         )
     return '<ol class="bill-order">' + ''.join(rows) + '</ol>'
 
@@ -222,13 +223,15 @@ def build_bills(data, shell, bills):
             character = group == 'characters'
             entries = [(key, '') for key in appearance_ids(item)] if character else item["episodes"]
             subtitle = original if character else f'{len(entries)} 集 · {original}'
-            attrs = badge = ''
+            attrs = ''
             if character:
                 category = item["category"]
                 terms = ' '.join([title, original, *item["aliases"], item["voice"]])
                 attrs = f' data-category="{esc(category)}" data-terms="{esc(terms)}"'
                 edition = '<small>BTAS × TNBA</small>' if slug in studies else ''
                 badge = f'<span class="role-badge">{esc(category)}{edition}</span>'
+            else:
+                badge = watch_meter([key for key, _ in entries], '已观看')
             covers.append(
                 f'<a class="bill-cover" href="{path}"{attrs}>{image(frame)}<div>{badge}'
                 f'<span class="label">{number:02} / {esc(subtitle)}</span>'
@@ -268,6 +271,7 @@ def build_bills(data, shell, bills):
                 body += ('<h2>关联人物</h2><nav class="role-links" aria-label="关联人物">'
                          + ''.join(connections[slug]) + '</nav>')
             else:
+                body += watch_meter([key for key, _ in entries], '本单进度')
                 body += '<h2>放映顺序</h2>' + episode_list(entries, episodes, cards)
             other = "主题放映单" if character else "角色档案"
             body += f'<h2>{other}</h2>' + navigation(related, other) + '</section>'

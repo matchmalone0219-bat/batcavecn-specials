@@ -4,6 +4,7 @@ from site_layout import shell, SEARCH_OPTIONS
 from content_pages import home, detail, caped_series
 from arkham_ui import arkham_screen, arkham_catalog
 from tas_pages import build_archive
+import tas_watch
 from tas_bills import build_bills, load_bills
 from merchandise_pages import build_collectibles
 from arkham_pages import build_arkham_archive
@@ -68,6 +69,8 @@ def render_pages(data):
         pages[f"{site}/gallery/index.html"] = pages[f"{site}/gallery/index.html"].replace("</main>", merch_galleries[site] + "</main>")
     index = [{"title": i["title"], "original": i["original"], "summary": i["summary"], "tags": credit_terms(i, credits[i["id"]]) if i["id"] in credits else i["tags"], "site": i["site"], "status": "作品档案" if i["site"] == "arkham" else ("系列档案" if i["id"] == "caped-crusader" else "分集导读" if i["status"] == "详情样板" else "分集条目"), "url": route(i)} for i in data["games"] + data["episodes"] + data["tnbaEpisodes"] + [data["capedCrusader"]]]
     index.append({"title": data["person"]["title"], "original": data["person"]["original"], "summary": data["person"]["intro"], "tags": ["蝙蝠侠之声", "Kevin Conroy", "共同演员"], "site": "shared", "status": "人物档案", "url": "/#kevin-conroy"})
+    pages["tas/watch/index.html"], watch_record = tas_watch.library(data, shell)
+    index.append(watch_record)
     index.extend(tas_records)
     index.extend(bill_records)
     index.extend(merch_records)

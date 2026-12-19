@@ -7,6 +7,7 @@ from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit, unquote
 from tas_pages import build_archive
+from tas_watch import library_groups
 from merchandise_pages import build_collectibles, load as load_merchandise
 from arkham_pages import build_arkham_archive
 from arkham_interactions import build_interactions
@@ -71,7 +72,7 @@ from artbook_pages import load as load_artbook
 artbook_record_count = sum(len(load_artbook(site)[key]) for site in ("arkham", "tas") for key in ("chapters", "episodeAdditions"))
 bills = json.loads((CONTENT.parent / "tas-bills.json").read_text())
 bill_count = 1 + sum(1 + len(group) for group in bills.values())  # Includes the comparison gallery.
-assert len(search) == bill_count + len(data["games"]) + len(data["episodes"]) + len(data["tnbaEpisodes"]) + 2 + len(archive_records) + len(merch_records) + len(ark_records) + len(interactive_records) + len(crossover_records) + artbook_record_count
+assert len(search) == 1 + bill_count + len(data["games"]) + len(data["episodes"]) + len(data["tnbaEpisodes"]) + 2 + len(archive_records) + len(merch_records) + len(ark_records) + len(interactive_records) + len(crossover_records) + artbook_record_count
 for record in archive_records + merch_records + ark_records + interactive_records + crossover_records:
     url = urlsplit(record["url"])
     assert url.path in parsed
@@ -658,6 +659,10 @@ for group, items in bills.items():
             assert item['episodes'] and {'debut', 'core'} <= parsed[url].ids
         else:
             ids = [key for key, note in item['episodes']]
+            programme_html = pages[url.lstrip('/') + 'index.html']
+            assert re.findall(r' data-watch="([^"]+)"', programme_html) == ids
+            meter = 'data-watch-total="' + ' '.join(ids) + '"'
+            assert meter in programme_html and meter in pages['tas/programmes/index.html']
         expected = [f'/tas/episodes/{key}/' for key in ids]
         assert len(set(ids)) == len(ids) >= 2
         assert [link for link in parsed[url].links if link.startswith('/tas/episodes/')
@@ -738,6 +743,31 @@ assert (DIST / 'tas/archive/voices/index.html').read_text().count('<article clas
 for page in DIST.glob('tas/**/index.html'):
     assert 'data-deco=' not in page.read_text(), page
 print('PASS: TAS programme with 85 title cards and 24 TNBA title frames; ticket preview; six screening halls; end-credit roster')
+
+# The catalogue, private viewing log and linked details must use the same storage keys.
+watch_url = '/tas/watch/'
+assert watch_url in tas_urls and watch_url in parsed['/tas/catalog/'].links
+watch_groups = dict(library_groups(data))
+assert {name: len(rows) for name, rows in watch_groups.items()} == {
+    'BTAS': 85, 'TNBA': 24, '动画电影': 3, '披风斗士': 20,
+}
+watch_entries = [row for rows in watch_groups.values() for row in rows]
+watch_keys = [row[0] for row in watch_entries]
+assert len(set(watch_keys)) == len(watch_keys)
+assert re.findall(r' data-watch="([^"]+)"', pages['tas/watch/index.html']) == watch_keys
+assert 'id="episode-watch"' in catalog_html
+assert set(re.findall(r' data-watch="([^"]+)"', catalog_html)) == {e['id'] for e in data['episodes'] + data['tnbaEpisodes']}
+for key, title, edition, href, thumb in watch_entries:
+    assert href in parsed[watch_url].links, key
+    detail_page = pages[urlsplit(href).path.lstrip('/') + 'index.html']
+    assert f'data-watch="{key}"' in detail_page, key
+    if thumb:
+        assert (DIST / 'assets/media' / thumb).is_file(), thumb
+for path, html in pages.items():
+    if 'data-watch=' in html or 'data-watch-total=' in html:
+        assert path.startswith('tas/') and 'src="/assets/tas-watch.js"' in html, path
+assert (DIST / 'assets/tas-watch.js').is_file()
+print(f'PASS: Dark Deco viewing log, {len(watch_keys)} unique titles, matching detail links and programme meters')
 
 # Content batch: real VR releases, upgraded episode routes, series-scoped pager and actor lists.
 assert games['arkham-vr']['date'] == '2016-10-11' and games['arkham-vr']['actor'] == 'Kevin Conroy'
