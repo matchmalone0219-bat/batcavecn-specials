@@ -1,8 +1,6 @@
 """Generate the public catalogue for the browser-local viewing log."""
-import json
-
-from render_common import ROOT, esc, route, title_cards, watch_actions, watch_meter
-from tas_films import BASE as FILM_BASE, load_films
+from render_common import esc, route, title_cards, watch_actions, watch_meter
+from tas_films import BASE as FILM_BASE, cover_files, load_films
 
 URL = '/tas/watch/'
 TITLE = '我的观影'
@@ -30,16 +28,15 @@ def caped_programme(season, episodes):
 def library_groups(data):
     cards = title_cards()
     for series, name in [('BTAS', 'episodes'), ('TNBA', 'tnbaEpisodes')]:
-        entries = sorted(data[name], key=lambda item: int(item['guideNumber']))
         yield series, [
-            (e['id'], e['title'], f'{series} · {e["guideNumber"]}', route(e), cards[e['id']]['file'])
-            for e in entries
+            (e['id'], e['title'], f'{series} · {e["airNumber"]}', route(e), cards[e['id']]['file'])
+            for e in data[name]
         ]
-    covers = {a["id"]: a["file"] for a in json.loads((ROOT / "media.json").read_text())["assets"]}
+    features = load_films()
+    covers = cover_files(features)
     films = []
-    for film in load_films():
+    for film in features:
         key = film['id']
-        covers.update({a['id']: a['file'] for a in film.get('images', [])})
         image = covers[film['cover']]
         films.append((key, film['title'], f'电影 · {film["year"]}', FILM_BASE + key + '/', image))
     yield '动画电影', films

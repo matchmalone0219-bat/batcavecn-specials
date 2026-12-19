@@ -6,6 +6,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 
 
+def in_air_order(episodes):
+    """Assign public numbers within one series without changing the source guide metadata."""
+    ordered = sorted(episodes, key=lambda episode: episode['airDate'])
+    return [dict(item, airNumber=f'{index:03d}') for index, item in enumerate(ordered, 1)]
+
+
 def person_url(site, anchor="kevin-conroy"):
     """The Conroy feature lives in the shared archive; each site opens it on its own reading route."""
     route_query = f"?route={site}" if site in ("arkham", "tas") else ""
@@ -38,7 +44,7 @@ def cards(items, catalog=False):
         title = item["original"].replace("Batman: ", "")
         fields = ""
         if catalog and item["site"] == "tas":
-            fields = f'<p class="fine">指南编号 {esc(item["guideNumber"] or "待核")} · 日期 {esc(item["airDate"] or "待核")}</p>'
+            fields = f'<p class="fine">首播序号 {esc(item["airNumber"])} · 首播日 {esc(item["airDate"] or "待核")}</p>'
         rendered.append(f'<a class="card" id="{esc(item["id"])}" href="{route(item)}"><div class="card-art art-{esc(item["id"])}" aria-hidden="true"><span>{esc(item["year"] or item.get("series", ""))}</span><strong>{esc(title)}</strong></div><div class="card-copy"><span class="label">{"分集档案" if item["site"] == "tas" else "作品档案"} · {esc(item.get("series", "CORE GAME"))}</span><h3>{esc(item["title"])}</h3><p>{esc(item["summary"])}</p>{fields}</div></a>' if item["status"] == "详情样板" else f'<article class="card basic" id="{esc(item["id"])}"><div class="card-art art-{esc(item["id"])}" aria-hidden="true"><span>{esc(item["year"] or item.get("series", ""))}</span><strong>{esc(title)}</strong></div><div class="card-copy"><span class="label">基础条目 · {esc(item.get("series", "CORE GAME"))}</span><h3>{esc(item["title"])}</h3><p>{esc(item["summary"])}</p>{fields}</div></article>')
     return "".join(rendered)
 
@@ -60,7 +66,7 @@ def actor_markup(item):
     return f'<a href="{esc(link)}">{actor}</a>' if link else actor
 
 
-BILL_NAV = '<nav class="bill-links" aria-label="放映室选片"><a href="/tas/characters/">角色档案</a><a href="/tas/programmes/">主题放映单</a><a href="/tas/characters/compare/">造型对照</a><a href="/tas/archive/films/">动画电影</a><a href="/tas/watch/">我的观影</a><a href="/tas/relationships/">角色关系图谱</a><a href="/tas/gotham/">哥谭地图</a><a href="/tas/title-cards/">标题卡画廊</a></nav>'
+BILL_NAV = '<nav class="bill-links" aria-label="放映室选片"><a href="/tas/characters/">角色档案</a><a href="/tas/programmes/">主题放映单</a><a href="/tas/characters/compare/">造型对照</a><a href="/tas/archive/films/">动画电影</a><a href="/tas/watch/">我的观影</a><a href="/tas/timeline/">放映时间线</a><a href="/tas/relationships/">角色关系图谱</a><a href="/tas/gotham/">哥谭地图</a><a href="/tas/title-cards/">标题卡画廊</a></nav>'
 
 
 def watch_actions(key, title, detail=False):
@@ -109,7 +115,7 @@ def episode_credits(data, characters):
 def credit_terms(item, record):
     studios = record["studio"] if isinstance(record["studio"], list) else [record["studio"]]
     return list(dict.fromkeys([
-        item["series"], item["guideNumber"], *item["tags"], *record["writers"],
+        item["series"], item["airNumber"], *item["tags"], *record["writers"],
         *record["directors"], *record["villains"], *record["names"], *studios, item["animation"], item["music"],
     ]))
 
@@ -134,7 +140,7 @@ def episode_catalog(items, credits=None):
     credits = credits or {}
     cards = title_cards()
     rows = []
-    for item in sorted(items, key=lambda item: int(item["guideNumber"])):
+    for item in items:
         guided = item["status"] == "详情样板"
         record = credits.get(item["id"])
         title = f'<strong>{esc(item["original"])}</strong>'
@@ -152,7 +158,7 @@ def episode_catalog(items, credits=None):
             query += " " + " ".join(credit_terms(item, record))
         card = cards.get(item["id"]) if guided else None
         thumb = f'<img class="episode-thumb" src="/assets/media/{esc(card["file"])}" width="{card["width"]}" height="{card["height"]}" alt="" loading="lazy">' if card else ""
-        contents = f'<span class="label">{esc(item["guideNumber"])}</span>{thumb}<div>{title}<p class="fine">{esc(item["airDate"])} · {"分集导读" if guided else "分集条目"}</p>{credit_line}</div>'
+        contents = f'<span class="label">{esc(item["airNumber"])}</span>{thumb}<div>{title}<p class="fine">{esc(item["airDate"])} · {"分集导读" if guided else "分集条目"}</p>{credit_line}</div>'
         if guided:
             contents = f'<a class="episode-row-link" href="{route(item)}">{contents}</a>'
         card_attribute = f' data-card="/assets/media/{esc(card["file"])}"' if card else ""
@@ -161,15 +167,14 @@ def episode_catalog(items, credits=None):
 
 
 def episode_runs(series, items):
-    ordered = sorted(items, key=lambda item: int(item["guideNumber"]))
     if series != "BTAS":
-        return [("全季", ordered)]
-    return [("首轮播出", [i for i in ordered if int(i["guideNumber"]) <= 65]), ("The Adventures of Batman & Robin", [i for i in ordered if int(i["guideNumber"]) > 65])]
+        return [("全季", items)]
+    return [("1992 — 1993", items[:65]), ("1994 — 1995", items[65:])]
 
 
 def episode_run(number, name, items, credits):
     dates = sorted(item["airDate"] for item in items)
-    head = f'<div class="run-head"><span class="run-plate">{number:02d}</span><div><h3>{esc(name)}</h3><p>{esc(items[0]["guideNumber"])}—{esc(items[-1]["guideNumber"])} · {len(items)}集 · 首播 {esc(dates[0])} — {esc(dates[-1])}</p></div></div>'
+    head = f'<div class="run-head"><span class="run-plate">{number:02d}</span><div><h3>{esc(name)}</h3><p>{esc(items[0]["airNumber"])}—{esc(items[-1]["airNumber"])} · {len(items)}集 · 首播 {esc(dates[0])} — {esc(dates[-1])}</p></div></div>'
     return f'<div class="episode-run" data-episode-run>{head}{episode_catalog(items, credits)}</div>'
 
 

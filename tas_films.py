@@ -12,6 +12,13 @@ def load_films():
             ('phantasm.json', 'subzero.json', 'batwoman.json')]
 
 
+def cover_files(films):
+    covers = {a["id"]: a["file"] for a in json.loads((ROOT / "media.json").read_text())["assets"]}
+    for film in films:
+        covers.update({a['id']: a['file'] for a in film.get('images', [])})
+    return covers
+
+
 def composer(film):
     return next(row['value'] for row in film['facts'] if row['label'] == '配乐')
 
@@ -71,7 +78,8 @@ def detail(film, images, sources, notes, picture, record):
     jumps = ''.join(f'<a href="#{s["id"]}">{esc(s["title"])}</a>' for s in sections)
     nav = (f'<nav class="chapter-nav" aria-label="电影章节"><a href="#facts">电影基础档案</a>{jumps}'
            f'{artbook_navigation(url)}<a href="#cast">角色与原声演员</a>'
-           '<a href="#reading">关联阅读</a><a href="#references">资料来源</a></nav>')
+           '<a href="#reading">关联阅读</a><a href="#references">资料来源</a>'
+           f'<a href="/tas/timeline/#event-{film["id"]}">发行时间线</a></nav>')
     head = (f'<section class="film-facts" id="facts"><div>{picture(film["hero"])}'
             f'<p class="film-credit">{esc(film["heroCaption"])}</p></div>'
             f'<div><p class="label">{esc(film["original"])}</p><h2>电影基础档案</h2>'

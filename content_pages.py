@@ -51,8 +51,8 @@ def detail(data, item, bill_links="", atlas_links=""):
         fields = [("官方发售日", item["date"]), ("发行版本", item["dateNote"]), ("开发", item["developer"]), ("发行", item["publisher"]), ("原版平台", item["platforms"])]
         summary_lines = [[f'{item["date"]} 发售', item["developer"], item["platforms"].split("（")[0]]]
     else:
-        fields = [("所属系列", item["series"]), ("辅助指南编号", item["guideNumber"]), ("原始制作代码", item["productionCode"]), ("来源所载首播日", item["airDate"]), ("首播地区", item["airRegion"]), ("影音目录编号", item["mediaOrder"]), ("编剧", item["writer"]), ("导演", item["director"]), ("动画制作", item["animation"]), ("配乐", item["music"]), ("客串配音", item["guests"])]
-        summary_lines = [[f'{item["airDate"]} 首播', item["series"], f'指南 {item["guideNumber"]}'], [f"{label} {value}" for label, value in (("编剧", item["writer"]), ("导演", item["director"]), ("动画", item["animation"].split("；")[0])) if value]]
+        fields = [("所属系列", item["series"]), ("首播序号", item["airNumber"]), ("原始制作代码", item["productionCode"]), ("首播日期", item["airDate"]), ("首播地区", item["airRegion"]), ("影音目录编号", item["mediaOrder"]), ("编剧", item["writer"]), ("导演", item["director"]), ("动画制作", item["animation"]), ("配乐", item["music"]), ("客串配音", item["guests"])]
+        summary_lines = [[f'{item["airDate"]} 首播', item["series"], f'第 {item["airNumber"]} 集'], [f"{label} {value}" for label, value in (("编剧", item["writer"]), ("导演", item["director"]), ("动画", item["animation"].split("；")[0])) if value]]
     voice = f'<div><dt>蝙蝠侠英语配音</dt><dd>{actor_markup(item)}</dd></div>' if item["actor"] else ''
     summary = "".join(f'<p>{" · ".join(esc(part) for part in line if part)}</p>' for line in summary_lines if line)
     if site == "arkham":
@@ -63,7 +63,7 @@ def detail(data, item, bill_links="", atlas_links=""):
     if site == "tas":
         credits = "".join(f'<div><dt>{label}</dt><dd>{esc(value)}</dd></div>' for label, value in (("编剧", item["writer"]), ("导演", item["director"]), ("动画", item["animation"].split("；")[0]), ("配乐", item["music"])) if value)
         voice_line = f'<p class="ticket-voice">蝙蝠侠英语配音 {actor_markup(item)}</p>' if item["actor"] else ''
-        body += f'<div class="episode-ticket" role="group" aria-label="放映信息"><div class="ticket-main"><p class="ticket-kicker">放映单 · {esc(item["series"])}</p><p class="ticket-date">{esc(item["airDate"])}<span>首播</span></p><dl class="ticket-credits">{credits}</dl>{voice_line}</div><div class="ticket-stub"><span>No.</span><strong>{esc(item["guideNumber"])}</strong><span>{esc(item["airDate"][:4])}</span></div></div><div class="ticket-more">{full}</div>'
+        body += f'<div class="episode-ticket" role="group" aria-label="放映信息"><div class="ticket-main"><p class="ticket-kicker">放映单 · {esc(item["series"])}</p><p class="ticket-date">{esc(item["airDate"])}<span>首播</span></p><dl class="ticket-credits">{credits}</dl>{voice_line}</div><div class="ticket-stub"><span>No.</span><strong>{esc(item["airNumber"])}</strong><span>{esc(item["airDate"][:4])}</span></div></div><div class="ticket-more">{full}</div>'
     else:
         body += f'<div class="facts-summary">{summary}{full}</div>'
     target = route(item)
@@ -84,7 +84,7 @@ def detail(data, item, bill_links="", atlas_links=""):
         def related_row(e):
             card = cards.get(e["id"])
             thumb = f'<img class="route-thumb" src="/assets/media/{esc(card["file"])}" width="{card["width"]}" height="{card["height"]}" alt="" loading="lazy">' if card else ""
-            return f'<a class="route-card{" has-thumb" if card else ""}" href="{route(e)}">{thumb}<span class="label">指南 {esc(e["guideNumber"])}</span><h3>{esc(e["title"])}</h3><p>{esc(e["original"])}</p></a>'
+            return f'<a class="route-card{" has-thumb" if card else ""}" href="{route(e)}">{thumb}<span class="label">{esc(e["series"])} {esc(e["airNumber"])}</span><h3>{esc(e["title"])}</h3><p>{esc(e["original"])}</p></a>'
         body += '<section><h2>同一双集故事</h2>' + ''.join(related_row(e) for e in linked) + '</section>'
     if item.get("readingLinks"):
         body += '<section><h2>关联阅读</h2>' + ''.join(f'<a class="route-card" href="{esc(link["url"])}"><h3>{esc(link["title"])}</h3></a>' for link in item["readingLinks"]) + '</section>'
@@ -111,13 +111,13 @@ def pager(data, item):
         labels = ("上一部", "下一部")
     else:
         episodes = data["episodes"] if item["series"] == "BTAS" else data["tnbaEpisodes"]
-        ordered = sorted((e for e in episodes if e["status"] == "详情样板"), key=lambda e: int(e["guideNumber"]))
-        labels = ("上一篇导读", "下一篇导读")
+        ordered = [e for e in episodes if e["status"] == "详情样板"]
+        labels = ("上一集", "下一集")
     index = next(i for i, other in enumerate(ordered) if other["id"] == item["id"])
     links = []
     for label, other, side in ((labels[0], ordered[index - 1] if index > 0 else None, "prev"), (labels[1], ordered[index + 1] if index + 1 < len(ordered) else None, "next")):
         if other:
-            meta = other["year"] if item["site"] == "arkham" else f'指南 {other["guideNumber"]}'
+            meta = other["year"] if item["site"] == "arkham" else f'{other["series"]} {other["airNumber"]}'
             mark = f'<i data-arkham-icon="{side}"></i>' if item["site"] == "arkham" else ""
             links.append(f'<a class="pager-{side}" href="{route(other)}" rel="{side}"><span>{mark if side == "prev" else ""}{label} · {esc(meta)}{mark if side == "next" else ""}</span><strong>{esc(other["title"])}</strong></a>')
         else:

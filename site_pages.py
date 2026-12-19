@@ -1,7 +1,7 @@
 """Assemble page routes and the search index without writing output."""
 import json
 
-from render_common import ROOT, episode_credits, credit_terms, esc, route, cards, sources, tas_catalog, image_gallery
+from render_common import ROOT, in_air_order, episode_credits, credit_terms, esc, route, cards, sources, tas_catalog, image_gallery
 from site_layout import shell, SEARCH_OPTIONS
 from content_pages import home, detail, caped_series
 from arkham_ui import arkham_screen, arkham_catalog
@@ -26,6 +26,7 @@ def gates(intro, compact=False):
 
 
 def render_pages(data):
+    data = {**data, **{key: in_air_order(data[key]) for key in ("episodes", "tnbaEpisodes")}}
     bills = load_bills()
     places = json.loads((ROOT / 'tas-gotham.json').read_text())
     pages, bill_records, bill_links = build_bills(data, shell, bills, places)
@@ -38,7 +39,7 @@ def render_pages(data):
         items = data["games"] if site == "arkham" else data["episodes"] + data["tnbaEpisodes"]
         detail_count = sum(e["status"] == "详情样板" for e in data["episodes"])
         tnba_count = sum(e["status"] == "详情样板" for e in data["tnbaEpisodes"])
-        note = "按原作年份排列；移植与合集不计为新故事。" if site == "arkham" else f"BTAS · 85集，其中{detail_count}篇分集导读；TNBA · 24集，其中{tnba_count}篇分集导读。两份目录按各自的The World’s Finest指南编号排列，动画电影单独编目。"
+        note = "按原作年份排列；移植与合集不计为新故事。" if site == "arkham" else f"BTAS · 85集，其中{detail_count}篇分集导读；TNBA · 24集，其中{tnba_count}篇分集导读。两个系列分别按首播日期编号。BTAS 第 001 集《猫与爪·上》于 1992 年 9 月 5 日首播。"
         pages[f"{site}/catalog/index.html"] = shell(data, site, "作品档案" if site == "arkham" else "分集目录", f'<section class="section"><p class="label">ARCHIVE INDEX</p><h1>{"作品档案" if site == "arkham" else "分集目录"}</h1><p class="lead">{note}</p>{tas_catalog(data, credits) if site == "tas" else chr(60) + 'div class="grid">' + cards(items, True) + '</div>'}</section>', "catalog")
         pages[f"{site}/sources/index.html"] = shell(data, site, "资料来源", f'<section class="section"><p class="label">{'<i data-arkham-icon="sources"></i>' if site == "arkham" else ""}SOURCES / EDITORIAL NOTES</p><h1>参考资料与文献出处</h1><p class="lead">收录官方发行公告、主创访谈实录与考据文献，提供系统化的查证索引。</p>{sources(data, {sid for i in items + [data["person"]] + ([data["capedCrusader"]] if site == "tas" else []) for sid in i["sources"]})}</section>', "sources")
         pages[f"{site}/gallery/index.html"] = shell(data, site, "图片资料", f'<section class="section"><p class="label">{'<i data-arkham-icon="gallery"></i>' if site == "arkham" else ""}IMAGE ARCHIVE</p><h1>图片资料</h1><p class="lead">按作品收录的高清截图、艺术设定原画与官方宣传图。</p>' + image_gallery(site) + '</section>', "gallery")

@@ -5,6 +5,7 @@ from collections import defaultdict
 from render_common import ROOT, esc, route, title_cards
 from tas_bills import episode_list, image, navigation
 from tas_skyline import skyline
+import tas_timeline
 
 GRAPH = '/tas/relationships/'
 CITY = '/tas/gotham/'
@@ -18,7 +19,7 @@ def heading(code, title, intro):
 
 def menu(active):
     return navigation([f'<a href="{url}">{label}</a>' for url, label in (
-        (GRAPH, '角色关系图谱'), (CITY, '哥谭地图'), (GALLERY, '标题卡画廊'),
+        (GRAPH, '角色关系图谱'), (CITY, '哥谭地图'), (GALLERY, '标题卡画廊'), (tas_timeline.URL, '放映时间线'),
         ('/tas/characters/', '角色档案'), ('/tas/catalog/', '分集目录')
     ) if url != active], '继续浏览')
 
@@ -41,7 +42,7 @@ def constellation(people, edges, frames, episodes):
                 f'{image(frames[neighbor["frame"]])}<span><strong>{esc(neighbor["title"])}　›</strong>'
                 f'<small>{esc(note)}</small></span></a>'
                 f'<a class="orbit-episode" href="{route(episode)}">{episode["series"]} '
-                f'{episode["guideNumber"]}　{esc(episode["title"])}　→</a></div>'
+                f'{episode["airNumber"]}　{esc(episode["title"])}　→</a></div>'
             )
         if len(nodes) == 1:
             nodes.append(f'<aside class="orbit-note"><small>{esc(role["original"])}</small>'
@@ -108,10 +109,10 @@ def card_gallery(items, cards):
     years = sorted({item['airDate'][:4] for item in items})
     filters = ''.join(f'<option>{year}</option>' for year in years)
     rows = []
-    for item in sorted(items, key=lambda e: int(e['guideNumber'])):
+    for item in items:
         slug = item['id']
         frame = cards[slug]
-        number, title, original = item['guideNumber'], esc(item['title']), esc(item['original'])
+        number, title, original = item['airNumber'], esc(item['title']), esc(item['original'])
         rows.append(
             f'<li id="card-{slug}" data-year="{item["airDate"][:4]}">'
             f'<a class="plate" data-caption="BTAS {number} · {title}" href="/assets/media/{esc(frame["file"])}">{image(frame, frame["alt"])}</a>'
@@ -168,4 +169,9 @@ def build_atlas(data, shell, people, places):
         card_gallery(data['episodes'], cards), ['BTAS', '片头', '标题画', '标题卡', '美术'], 'title-cards')
     for item in data['episodes']:
         backlinks[item['id']].append(f'<a href="{GALLERY}#card-{item["id"]}">标题卡画廊</a>')
-    return pages, records, {key: navigation(links, '地标与标题卡') for key, links in backlinks.items()}
+    add(tas_timeline.URL, tas_timeline.TITLE, '1992 — 2003 / Broadcast timeline', tas_timeline.INTRO,
+        tas_timeline.timeline(data, cards, people),
+        ['放映时间线', '首播顺序', '播放顺序', '首播日期', '大事记', '角色初登场', '年表', '观看顺序'], 'timeline')
+    for item in episodes.values():
+        backlinks[item['id']].append(f'<a href="{tas_timeline.URL}#event-{item["id"]}">首播时间线</a>')
+    return pages, records, {key: navigation(links, '地标、标题卡与时间线') for key, links in backlinks.items()}

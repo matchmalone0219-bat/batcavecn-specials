@@ -32,7 +32,7 @@ def episode_list(entries, episodes, cards):
         rows.append(
             f'<li><a href="{route(item)}"><span class="bill-number">{number:02}</span>'
             f'{image(cards[slug])}<div><span class="label">{esc(item["series"])} · '
-            f'{esc(item["guideNumber"])}</span><h3>{esc(item["title"])}</h3>'
+            f'{esc(item["airNumber"])}</span><h3>{esc(item["title"])}</h3>'
             f'<span class="fine">{esc(item["original"])}</span>'
             f'<p>{esc(note or item["summary"])}</p></div></a>'
             f'{watch_actions(slug, item["title"])}</li>'
@@ -128,12 +128,12 @@ def appearances(item, episodes, cards):
     extra = ''
     if other:
         links = ''.join(
-            f'<a href="{route(ep)}"><span>{esc(ep["series"])} · {esc(ep["guideNumber"])}</span>'
+            f'<a href="{route(ep)}"><span>{esc(ep["series"])} · {esc(ep["airNumber"])}</span>'
             f'{esc(ep["title"])}</a>' for ep in (episodes[key] for key in other)
         )
         extra = (f'<details class="role-more"><summary>其他出场选集 · {len(other)} 集</summary>'
                  f'<div>{links}</div></details>')
-    return (f'<h2 id="debut">首次登场</h2><p class="role-note">按分集指南编号</p>{first}'
+    return (f'<h2 id="debut">首次登场</h2><p class="role-note">按首播日期</p>{first}'
             f'<h2 id="core">核心分集</h2>{core}{extra}')
 
 
@@ -268,7 +268,8 @@ def build_bills(data, shell, bills, places):
             if character:
                 visits = [f'<a href="/tas/gotham/{key}/">{esc(place["title"])}</a>'
                           for key, place in places.items() if slug in place["characters"]]
-                body += navigation([f'<a href="/tas/relationships/#{slug}">角色关系图谱</a>', *visits],
+                debut = f'<a href="/tas/timeline/#event-{item["debut"]}">初登场时间线</a>'
+                body += navigation([f'<a href="/tas/relationships/#{slug}">角色关系图谱</a>', debut, *visits],
                                    "人物关系与地标")
                 body += appearances(item, episodes, cards)
                 if slug in film_links:

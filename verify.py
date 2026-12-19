@@ -2,7 +2,7 @@
 import json
 import hashlib
 import re
-from render_common import route
+from render_common import route, in_air_order
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit, unquote
@@ -73,7 +73,7 @@ artbook_record_count = sum(len(load_artbook(site)[key]) for site in ("arkham", "
 bills = json.loads((CONTENT.parent / "tas-bills.json").read_text())
 bill_count = 1 + sum(1 + len(group) for group in bills.values())  # Includes the comparison gallery.
 locations = json.loads((CONTENT.parent / 'tas-gotham.json').read_text())
-assert len(search) == 4 + len(locations) + bill_count + len(data["games"]) + len(data["episodes"]) + len(data["tnbaEpisodes"]) + 2 + len(archive_records) + len(merch_records) + len(ark_records) + len(interactive_records) + len(crossover_records) + artbook_record_count
+assert len(search) == 5 + len(locations) + bill_count + len(data["games"]) + len(data["episodes"]) + len(data["tnbaEpisodes"]) + 2 + len(archive_records) + len(merch_records) + len(ark_records) + len(interactive_records) + len(crossover_records) + artbook_record_count
 for record in archive_records + merch_records + ark_records + interactive_records + crossover_records:
     url = urlsplit(record["url"])
     assert url.path in parsed
@@ -730,7 +730,7 @@ for slug, place in locations.items():
     for path in [directory + key + '/' for key in place['characters']] + [
             '/tas/episodes/' + key + '/' for key in place['episodes']]:
         assert path in parsed[url].links and url in parsed[path].links, (path, url)
-btas = sorted(data['episodes'], key=lambda e: int(e['guideNumber']))
+btas = in_air_order(data['episodes'])
 plate_files = {a['item']: '/assets/media/' + a['file'] for a in frames.values() if a['role'] == 'title-card'}
 assert [url for url in parsed[plates].links if url.startswith('/assets/media/')] == [plate_files[e['id']] for e in btas]
 assert re.findall(r' data-watch="([^"]+)"', pages['tas/title-cards/index.html']) == [e['id'] for e in btas]
@@ -778,7 +778,7 @@ print('PASS: TAS programme with 85 title cards and 24 TNBA title frames; ticket 
 # The catalogue, private viewing log and linked details must use the same storage keys.
 watch_url = '/tas/watch/'
 assert watch_url in tas_urls and watch_url in parsed['/tas/catalog/'].links
-watch_groups = dict(library_groups(data))
+watch_groups = dict(library_groups(dict(data, episodes=btas, tnbaEpisodes=in_air_order(data["tnbaEpisodes"]))))
 assert {name: len(rows) for name, rows in watch_groups.items()} == {
     'BTAS': 85, 'TNBA': 24, '动画电影': 3, '披风斗士': 20,
 }
@@ -799,6 +799,49 @@ for path, html in pages.items():
         assert path.startswith('tas/') and 'src="/assets/tas-watch.js"' in html, path
 assert (DIST / 'assets/tas-watch.js').is_file()
 print(f'PASS: Dark Deco viewing log, {len(watch_keys)} unique titles, matching detail links and programme meters')
+
+# Every user-facing episode number follows the premiere, including direct and related links.
+calendar = '/tas/timeline/'
+calendar_html = pages['tas/timeline/index.html']
+assert calendar in tas_urls and calendar in parsed['/tas/catalog/'].links
+calendar_days = re.findall(r'<time datetime="([^"]+)"', calendar_html)
+calendar_keys = re.findall(r' data-watch="([^"]+)"', calendar_html)
+assert len(set(calendar_keys)) == len(calendar_days) == 112 and calendar_days == sorted(calendar_days)
+premieres = dict(zip(calendar_keys, calendar_days))
+assert premieres['mask-of-the-phantasm'] == '1993-12-25'
+assert premieres['subzero'] == '1998-03-17'
+assert premieres['mystery-of-the-batwoman'] == '2003-10-21'
+assert set(json.loads((CONTENT.parent / 'tas-timeline.json').read_text())['milestones']) <= premieres.keys()
+assert (calendar_keys[0], calendar_days[0]) == ('the-cat-and-the-claw-part-1', '1992-09-05')
+assert (calendar_keys[7], calendar_days[7]) == ('the-cat-and-the-claw-part-2', '1992-09-12')
+assert 'data-order=' not in calendar_html and '指南编号' not in calendar_html
+broadcast_keys = []
+for series, group in [('BTAS', 'episodes'), ('TNBA', 'tnbaEpisodes')]:
+    ordered = sorted(data[group], key=lambda e: e['airDate'])
+    assert [e[0] for e in watch_groups[series]] == [e['id'] for e in ordered]
+    for i, episode in enumerate(ordered):
+        key, url, number = episode['id'], route(episode), f'{i+1:03d}'
+        broadcast_keys.append(key)
+        assert premieres[key] == episode['airDate']
+        assert calendar + '#event-' + key in parsed[url].links and url in parsed[calendar].links
+        assert f'{series} · {number}' in calendar_html.split('id="event-' + key + '"', 1)[1].split('</li>', 1)[0]
+        row = catalog_html.split(f'id="{key}"', 1)[1].split('</li>', 1)[0]
+        assert f'<span class="label">{number}</span>' in row
+        record = next(r for r in search if r['url'] == url)
+        assert [tag for tag in record['tags'] if re.fullmatch('[0-9]{3}', tag)] == [number]
+        page = pages[url.lstrip('/') + 'index.html']
+        assert f'<span>No.</span><strong>{number}</strong>' in page
+        assert '指南编号' not in page and '指南：编号' not in page
+        pager = page.split('class="detail-pager"', 1)[1].split('</nav>', 1)[0]
+        assert re.findall(r'href="([^"]+)"', pager) == [
+            route(ordered[n]) for n in (i-1, i+1) if 0 <= n < len(ordered)]
+assert re.findall(r' data-watch="([^"]+)"', catalog_html) == broadcast_keys
+for slug, profile in bills['characters'].items():
+    key = profile['debut']
+    assert calendar + '#event-' + key in parsed[directory + slug + '/'].links
+    assert premieres[key] == min(premieres[k] for k in [key, *profile['episodes'], *profile.get('other', [])])
+    assert directory + slug + '/' in calendar_html.split(f'id="event-{key}"', 1)[1].split('</li>', 1)[0]
+print('PASS: 112 release dates, 109 broadcast numbers and pagers, character debuts and film releases')
 
 # Content batch: real VR releases, upgraded episode routes, series-scoped pager and actor lists.
 assert games['arkham-vr']['date'] == '2016-10-11' and games['arkham-vr']['actor'] == 'Kevin Conroy'

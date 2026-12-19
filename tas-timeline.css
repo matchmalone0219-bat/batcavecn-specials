@@ -1,0 +1,77 @@
+/* The calendar follows the same brass and paper palette as the screening room. */
+.tas .atlas:has(#timeline) .screen-head{margin-bottom:22px;padding-block:34px}
+.tas .atlas:has(#timeline) .screen-head::after{content:"";position:absolute;inset:0 min(0px,calc(50% - 50vw)) 0 44%;z-index:-1;pointer-events:none;mask-image:linear-gradient(90deg,transparent,#000 35%);
+  background:linear-gradient(90deg,#0b0909,transparent 65%),linear-gradient(0deg,#0b090970,transparent 60%),url("/assets/media/tas-episode-the-cat-and-the-claw-part-1-02.jpg") center 37% / cover}
+.tas .atlas:has(#timeline) .screen-head .lead{max-width:52%}
+#timeline{scroll-margin-top:10px}
+#time-controls button,#time-empty button,.time-jumps a{font:15px/1.5 var(--sans);cursor:pointer;border:0;color:#773531;padding:10px 14px;background:transparent;min-height:44px}
+.time-track,.time-jumps{display:grid;grid-template-columns:repeat(9,1fr);background:#25191c;border-block:4px double var(--brass);padding:10px}
+#timeline .time-track button,.time-jumps a{position:relative;color:#eace9b;font:20px/1.4 Georgia,var(--serif);letter-spacing:.06em;text-align:center;padding:4px 0 22px}
+#timeline .time-track button:first-child{font:16px var(--serif)}
+.time-track button::before,.time-track button::after{position:absolute;bottom:10px;content:"";background:#9f7651}
+.time-track button::before{height:1px;inset-inline:0}
+.time-track button::after{width:7px;height:7px;bottom:7px;left:calc(50% - 3.5px);transform:rotate(45deg);outline:3px solid #25191c}
+#timeline .time-track button:is(:hover,[aria-pressed=true]){color:#fff8e3}
+.time-track button[aria-pressed=true]::after{background:#fad9a7;outline:2px solid #ab4f39;box-shadow:0 0 14px #f89562;width:11px;height:11px;left:calc(50% - 5.5px);bottom:5px}
+.time-views{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap}
+#timeline .time-views button,#time-empty button{border:1px solid #b69c75;background:#fcf4e4}
+#timeline .time-views button:is(:hover,[aria-pressed=true]),#time-empty button:hover{background:var(--wine);color:#fff5df;border-color:var(--wine)}
+.time-results,.time-year{display:flex;align-items:center;gap:24px}
+.time-results{justify-content:space-between;font-size:14px;color:#69483e;margin:16px 0}
+.time-results .watch-meter{width:min(48%,320px)}
+#time-empty{padding-block:32px;text-align:center}
+.time-year{border-block:3px double #b08960;padding:12px 18px;background:#ecdec7}
+.time-year h2{margin:0;color:var(--wine);font:42px/1.2 Georgia,serif;letter-spacing:.06em}
+.time-year p{margin:0;font:16px/1.8 var(--serif);color:#50352e}
+#timeline ol{list-style:none;padding:0;margin:0}
+.time-entry{--indent:310px;position:relative;padding:20px 0 21px;border-bottom:1px solid var(--line);scroll-margin-top:12px}
+.time-entry:target{outline:3px double #b38b5e;outline-offset:4px;background:#fcf3de}
+.time-work{display:grid;grid-template-columns:112px 154px 1fr;gap:22px;align-items:start}
+.time-work:hover h3,.time-work:focus-visible h3{color:var(--wine);text-decoration:underline;text-underline-offset:5px}
+.time-work time{font:19px/1.6 Georgia;color:#73352d;letter-spacing:.02em;text-align:center}
+.time-work img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#151011;box-shadow:0 4px 12px #170b0f30}
+.time-entry[data-series=TNBA] img{aspect-ratio:16/9}
+.time-work small,.time-work span{display:block;font:14px/1.6 var(--sans)}
+.time-work small{color:#853230;letter-spacing:.12em}
+.time-work h3{font:23px/1.5 var(--serif);margin:4px 0}
+.time-work span{color:#71574b}
+.time-work p{font:16px/1.8 var(--sans);max-width:42em;margin:10px 0 0}
+.time-debuts,.time-entry .watch-actions{margin:12px 0 0 var(--indent)}
+.time-debuts{display:flex;align-items:center;gap:7px 14px;flex-wrap:wrap;font:14px/1.65 var(--sans)}
+.time-debuts span{letter-spacing:.1em;color:#715342}
+.time-debuts a,.time-back{color:var(--wine);text-decoration:underline;text-underline-offset:4px}
+.time-debuts a{padding:4px 0}
+.time-back{display:block;width:fit-content;margin:18px 0 22px auto;font-size:14px}
+@media(max-width:850px){
+  .time-work{grid-template-columns:98px 120px 1fr;gap:16px}
+  .time-entry{--indent:250px}
+  .time-work time{font-size:16px}
+  #timeline .time-track button{font-size:17px}
+}
+@media(max-width:700px){
+  .tas .atlas:has(#timeline) .screen-head{padding-block:20px;margin-bottom:16px}
+  .tas .atlas:has(#timeline) .screen-head::after{left:15%;opacity:.55}
+  .tas .atlas:has(#timeline) .screen-head .screen-spire{display:none}
+  .tas .atlas:has(#timeline) .screen-head .lead{max-width:90%;color:#faedd4}
+  .time-track,.time-jumps{grid-template-columns:repeat(4,1fr);padding:6px}
+  #timeline .time-track button:first-child{grid-column:1/-1;padding:4px;min-height:36px;font-size:14px}
+  .time-track button:first-child::before,.time-track button:first-child::after{display:none}
+  #timeline .time-track button:first-child[aria-pressed=true]{background:#763033}
+  .time-views{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:14px}
+  .time-views button{grid-column:span 2}
+  .time-views button:nth-child(n+4){grid-column:span 3}
+  #timeline .time-views button{font-size:13px;padding:7px 3px;min-height:40px}
+  .time-year{display:block;padding:12px}
+  .time-year h2{font-size:31px}
+  .time-year p,.time-work p{font-size:15px}
+  .time-year p{margin-top:6px}
+  .time-work{grid-template-columns:32% 1fr;grid-template-rows:auto auto 1fr auto;gap:5px 16px}
+  .time-work time{grid-column:1;grid-row:1;text-align:left;white-space:nowrap}
+  .time-work img{grid-column:1;grid-row:2/4}
+  .time-work div{display:contents}
+  .time-work small{grid-column:2;grid-row:1}
+  .time-work h3{font-size:19px;grid-area:2/2;margin:0}
+  .time-work span{grid-column:2;grid-row:3;overflow-wrap:anywhere}
+  .time-work p{grid-column:1/-1;margin-top:4px}
+  .time-entry{--indent:0}
+}

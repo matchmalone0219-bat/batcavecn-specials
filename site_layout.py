@@ -19,6 +19,7 @@ NAVIGATION = {
         ("分集目录", "/tas/catalog/", "catalog"),
         ("档案馆", "/tas/archive/", "archive"),
         ("我的观影", "/tas/watch/", "watch"),
+        ("放映时间线", "/tas/timeline/", "timeline"),
         ("角色档案", "/tas/characters/", "characters"),
         ("角色关系图谱", "/tas/relationships/", "relationships"),
         ("哥谭地图", "/tas/gotham/", "gotham"),
@@ -88,6 +89,8 @@ def shell(data, site, title, body, active=""):
         scripts += '<script src="/assets/tas-motion.js" defer></script><script src="/assets/tas-lightbox.js" defer></script>'
         if 'class="section atlas"' in body:
             scripts += '<link rel="stylesheet" href="/assets/tas-atlas.css"><script src="/assets/tas-atlas.js" defer></script>'
+        if active == 'timeline':
+            scripts += '<link rel="stylesheet" href="/assets/tas-timeline.css"><script src="/assets/tas-timeline.js" defer></script>'
         if 'data-opening-puzzle' in body:
             scripts += '<link rel="stylesheet" href="/assets/tas-opening.css"><script src="/assets/tas-opening.js" defer></script>'
     effects = arkham_effects(controls=False) if site == "arkham" else ''

@@ -10,9 +10,9 @@
       "portrait": "《我是黑夜》让蝙蝠侠独自坐在暗处。披风盖住身体，留下低垂的头和两道白色眼缝。到了《黑暗骑士传奇》，孩子们轮流讲故事，同一副尖耳轮廓一会儿轻巧，一会儿厚重，连他的年龄也随讲述者改变。",
       "sound": "凯文·康罗伊给社交场合的布鲁斯留出轻快的上扬语调。独处时，布鲁斯的声音又会落回蝙蝠侠的低音区。《梦境之间》里，听他说话就能察觉他对眼前生活的疑虑。",
       "category": "蝙蝠家族",
-      "debut": "on-leather-wings",
-      "other": ["christmas-with-the-joker", "heart-of-ice", "robin-s-reckoning-part-1", "robin-s-reckoning-part-2", "the-demon-s-quest-part-1", "the-demon-s-quest-part-2", "tnba-sins-of-the-father", "tnba-old-wounds", "tnba-over-the-edge"],
-      "episodes": ["beware-the-gray-ghost", "i-am-the-night", "perchance-to-dream", "tnba-legends-of-the-dark-knight"]
+      "debut": "the-cat-and-the-claw-part-1",
+      "other": ["on-leather-wings", "heart-of-ice", "christmas-with-the-joker", "robin-s-reckoning-part-1", "robin-s-reckoning-part-2", "the-demon-s-quest-part-1", "the-demon-s-quest-part-2", "tnba-sins-of-the-father", "tnba-over-the-edge", "tnba-old-wounds"],
+      "episodes": ["perchance-to-dream", "beware-the-gray-ghost", "i-am-the-night", "tnba-legends-of-the-dark-knight"]
     },
     "robin": {
       "title": "罗宾与夜翼",
@@ -36,10 +36,10 @@
       "portrait": "迪克的罗宾把马戏团的轻盈带上屋顶，红色上衣和黄色披风在夜色里十分醒目。到了 TNBA，夜翼胸前的蓝色鸟翼沿手臂展开，披风消失了。红黑相间的新制服则留给了个头更小的提姆。",
       "sound": "《旧伤》让两代罗宾坐在一起。马修·瓦伦西亚的提姆急着追问，洛伦·莱斯特的迪克却会停下来，掂量哪些往事值得说出口。",
       "category": "蝙蝠家族",
-      "debut": "christmas-with-the-joker",
-      "debutNote": "迪克·格雷森穿着罗宾制服，想让布鲁斯歇一晚，陪他过个圣诞节。到了 TNBA，提姆接过罗宾的名字，迪克则以夜翼的身份重返屋顶。",
-      "other": ["fear-of-victory", "tnba-holiday-knights", "tnba-you-scratch-my-back", "tnba-never-fear", "tnba-growing-pains"],
-      "episodes": ["robin-s-reckoning-part-1", "robin-s-reckoning-part-2", "tnba-sins-of-the-father", "tnba-old-wounds", "tnba-animal-act"]
+      "debut": "fear-of-victory",
+      "debutNote": "迪克·格雷森在大学里追查运动员接连失常的原因。稻草人的毒剂也让罗宾在最熟悉的高空动作前迟疑起来。",
+      "other": ["christmas-with-the-joker", "tnba-holiday-knights", "tnba-never-fear", "tnba-you-scratch-my-back", "tnba-growing-pains"],
+      "episodes": ["robin-s-reckoning-part-1", "robin-s-reckoning-part-2", "tnba-sins-of-the-father", "tnba-animal-act", "tnba-old-wounds"]
     },
     "freeze": {
       "title": "急冻人",
@@ -79,9 +79,9 @@
       "portrait": "早期的小丑有鲜红的唇线和一排黄牙，笑容远远就能认出来。TNBA 收掉了红唇，把眼睛画成深黑的凹洞，白色瞳孔轻轻一移，笑话的语气就跟着改变。",
       "sound": "马克·哈米尔常把笑声放在一句话的半途。《小丑的人情》里，他对查理保持着近乎礼貌的语气，什么时候笑、笑多久，都得由他决定。",
       "category": "经典反派",
-      "debut": "christmas-with-the-joker",
-      "other": ["the-last-laugh", "be-a-clown", "the-strange-secret-of-bruce-wayne", "joker-s-wild", "almost-got-im", "the-man-who-killed-batman", "harley-and-ivy", "trial", "harlequinade", "tnba-holiday-knights", "tnba-old-wounds", "tnba-legends-of-the-dark-knight", "tnba-beware-the-creeper"],
-      "episodes": ["joker-s-favor", "the-laughing-fish", "tnba-joker-s-millions", "tnba-mad-love"]
+      "debut": "joker-s-favor",
+      "other": ["be-a-clown", "the-last-laugh", "the-strange-secret-of-bruce-wayne", "almost-got-im", "joker-s-wild", "harley-and-ivy", "the-man-who-killed-batman", "trial", "harlequinade", "tnba-holiday-knights", "tnba-old-wounds", "tnba-legends-of-the-dark-knight", "tnba-beware-the-creeper"],
+      "episodes": ["christmas-with-the-joker", "the-laughing-fish", "tnba-joker-s-millions", "tnba-mad-love"]
     },
     "harley": {
       "title": "哈莉·奎茵",
@@ -94,7 +94,7 @@
       "sound": "阿琳·索金让哈莉的尾音忽高忽低。和毒藤女拌嘴时，两个人几乎抢着说完对方的话。《疯狂的爱》回到诊室，哈琳医生却给来访者留出了很长的说话时间。",
       "category": "经典反派",
       "debut": "joker-s-favor",
-      "other": ["the-laughing-fish", "almost-got-im", "the-man-who-killed-batman", "trial", "harlequinade", "lock-up", "tnba-holiday-knights", "tnba-joker-s-millions", "tnba-beware-the-creeper"],
+      "other": ["almost-got-im", "the-laughing-fish", "the-man-who-killed-batman", "trial", "harlequinade", "lock-up", "tnba-holiday-knights", "tnba-joker-s-millions", "tnba-beware-the-creeper"],
       "episodes": ["harley-and-ivy", "harley-s-holiday", "tnba-girls-nite-out", "tnba-mad-love"]
     },
     "catwoman": {
@@ -109,7 +109,7 @@
       "category": "亦敌亦友",
       "debut": "the-cat-and-the-claw-part-1",
       "other": ["perchance-to-dream", "almost-got-im"],
-      "episodes": ["the-cat-and-the-claw-part-2", "cat-scratch-fever", "tyger-tyger", "catwalk", "batgirl-returns", "tnba-you-scratch-my-back", "tnba-cult-of-the-cat"]
+      "episodes": ["the-cat-and-the-claw-part-2", "tyger-tyger", "cat-scratch-fever", "batgirl-returns", "catwalk", "tnba-you-scratch-my-back", "tnba-cult-of-the-cat"]
     },
     "poison-ivy": {
       "title": "毒藤女",
@@ -122,7 +122,7 @@
       "sound": "黛安·潘兴让帕梅拉谈起植物时带着照料孩子般的耐心。《哈莉与毒藤女》给了她一位随时会打断自己的搭档。哈莉越说越快，她偏要等上一拍，才慢悠悠地补上最扫兴的一句。",
       "category": "经典反派",
       "debut": "pretty-poison",
-      "other": ["joker-s-wild", "almost-got-im", "trial"],
+      "other": ["almost-got-im", "joker-s-wild", "trial"],
       "episodes": ["eternal-youth", "harley-and-ivy", "house-and-garden", "tnba-holiday-knights", "tnba-girls-nite-out"]
     },
     "scarecrow": {
@@ -165,7 +165,7 @@
       "category": "经典反派",
       "debut": "i-ve-got-batman-in-my-basement",
       "other": ["the-strange-secret-of-bruce-wayne", "almost-got-im", "second-chance"],
-      "episodes": ["birds-of-a-feather", "the-mechanic", "blind-as-a-bat", "tnba-the-ultimate-thrill", "tnba-judgment-day"]
+      "episodes": ["the-mechanic", "birds-of-a-feather", "blind-as-a-bat", "tnba-the-ultimate-thrill", "tnba-judgment-day"]
     },
     "batgirl": {
       "title": "蝙蝠女",
@@ -195,7 +195,7 @@
       "category": "蝙蝠家族",
       "debut": "on-leather-wings",
       "other": ["eternal-youth", "tnba-old-wounds"],
-      "episodes": ["christmas-with-the-joker", "the-last-laugh", "the-underdwellers", "the-forgotten", "the-lion-and-the-unicorn"]
+      "episodes": ["the-last-laugh", "the-forgotten", "the-underdwellers", "christmas-with-the-joker", "the-lion-and-the-unicorn"]
     },
     "gordon": {
       "title": "戈登局长",
@@ -208,8 +208,9 @@
       "portrait": "早在 1990 年的提案片模型纸上，戈登就有了长风衣、方眼镜和浓密的胡须。《布鲁斯·韦恩的奇异秘密》把他和蝙蝠侠放在窗边，亮处留给戈登，暗处只见一双尖耳朵。两人谈起案子来，隔着窗框也像隔着一张办公桌。",
       "sound": "鲍勃·黑斯廷斯让戈登的嗓音带着一点熬夜后的沙哑。平日他会压低声音，给蝙蝠侠留出回答的空当。《危机边缘》开场，同一个声音在台阶上接连发出命令，这回他没打算等老搭档回话。",
       "category": "哥谭警局",
-      "debut": "on-leather-wings",
-      "other": ["heart-of-steel-part-1", "heart-of-steel-part-2", "a-bullet-for-bullock"],
+      "debut": "the-cat-and-the-claw-part-1",
+      "debutNote": "红爪的威胁传到哥谭，戈登与蝙蝠侠交换情报。下一晚播出的《皮翼之下》里，两人之间的信任受到警局同僚的质疑。",
+      "other": ["on-leather-wings", "heart-of-steel-part-1", "heart-of-steel-part-2", "a-bullet-for-bullock"],
       "episodes": ["the-strange-secret-of-bruce-wayne", "i-am-the-night", "what-is-reality", "shadow-of-the-bat-part-1", "shadow-of-the-bat-part-2", "tnba-holiday-knights", "tnba-over-the-edge"]
     },
     "clayface": {
@@ -353,7 +354,7 @@
       "sound": "罗伯特·科斯坦佐说话带着浓重的纽约口音，句子一出口就像在跟人抬杠。《给布洛克的一颗子弹》里，爵士乐陪着警探走过雪夜。他好不容易开口求助，粗哑的嗓音压低了，挖苦蝙蝠侠的习惯却一点没改。",
       "category": "哥谭警局",
       "debut": "on-leather-wings",
-      "other": ["christmas-with-the-joker", "it-s-never-too-late", "tnba-mean-seasons", "tnba-critters"],
+      "other": ["it-s-never-too-late", "christmas-with-the-joker", "tnba-mean-seasons", "tnba-critters"],
       "episodes": ["p-o-v", "vendetta", "a-bullet-for-bullock", "tnba-holiday-knights"]
     }
   },
@@ -580,7 +581,7 @@
     },
     "btas-to-tnba": {
       "title": "从 BTAS 到 TNBA", "original": "From BTAS to TNBA", "frame": "tnba-old-wounds-01", "featured": true,
-      "summary": "从 BTAS 指南的最后一集跨进 TNBA 的第一个雪夜。先认出换了制服的老朋友，再听两代罗宾谈谈蝙蝠洞里那段空白的岁月。",
+      "summary": "对照《蝙蝠女归来》和《节日骑士》里的两套制服。先认出换了制服的老朋友，再听两代罗宾谈谈蝙蝠洞里那段空白的岁月。",
       "characters": ["batgirl", "catwoman", "batman", "robin", "two-face"],
       "episodes": [
         ["batgirl-returns", "先记住芭芭拉的灰蓝制服。猫形文物失窃，她追上了最可疑的人，转眼却和猫女并肩查起案来。"],
