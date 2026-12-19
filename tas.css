@@ -920,3 +920,6 @@ a.preview-ticket:hover .preview-body{background:#ad3d3e}
 .watch-actions button{padding:10px 6px}
 .watch-actions svg{width:14px;height:14px}
 }
+
+/* Keep extended topic navigation reachable on shorter screens. */
+.tas .topic-menu{max-height:calc(100dvh - 130px);overflow-y:auto}

@@ -35,7 +35,7 @@ def home(data, site):
     return shell(data, site, "动画放映室", body, "home")
 
 
-def detail(data, item, bill_links=""):
+def detail(data, item, bill_links="", atlas_links=""):
     site = item["site"]
     title_block = f'<div class="detail-title"><p class="label">{'<i data-arkham-icon="games"></i>GAME DOSSIER' if site == "arkham" else "EPISODE DOSSIER"} / {"作品档案" if site == "arkham" else "分集档案"}</p><p class="original">{esc(item["original"])}</p><h1>{esc(item["title"])}</h1><p class="lead">{esc(item["summary"])}</p></div>'
     body = f'<div class="section{" episode-feature" if site == "tas" else ""}"><a class="breadcrumb" href="/{site}/catalog/">{"作品档案" if site == "arkham" else "分集目录"}</a>'
@@ -96,6 +96,8 @@ def detail(data, item, bill_links=""):
     if item["actorLink"]:
         continuation = "继续阅读相关的作品与表演资料。" if site == "arkham" else "继续阅读动画作品与表演资料。"
         body += f'<section><h2>继续沿着声音阅读</h2><a class="route-card" href="{person_url(site, "works")}"><span class="label">演员档案 / 表演路线</span><h3>凯文·康罗伊：蝙蝠侠之声</h3><p>打开凯文·康罗伊的人物档案，{continuation}</p></a></section>'
+    if atlas_links:
+        body += atlas_links
     if bill_links:
         body += '<section><h2>角色与放映单</h2>' + bill_links + '</section>'
     body += pager(data, item)

@@ -1,0 +1,107 @@
+{
+  "gcpd": {
+    "title": "哥谭警局", "original": "Gotham City Police Department", "alias": "GCPD",
+    "position": [51, 54], "frame": "shadow-of-the-bat-part-1-01",
+    "characters": ["gordon", "bullock", "batgirl", "batman"],
+    "summary": "楼顶的信号灯把戈登与蝙蝠侠连在一起。楼下的办公室里，布洛克警探还在为抓捕蝙蝠侠争取人手。",
+    "note": "同一座警局里有三种看待披风的目光。戈登愿意听取线索，布洛克看重警徽赋予的权限，芭芭拉关心的则是父亲走出这栋楼时，还有谁肯替他说话。",
+    "episodes": {
+      "on-leather-wings": "飞艇上的目击报告传回警局。布洛克和戈登对该抓谁有不同的判断。",
+      "shadow-of-the-bat-part-1": "警局门前挤满了人。轮到戈登自己受到指控，芭芭拉把希望寄托在一个熟悉的身影上。",
+      "what-is-reality": "谜语人的装置把戈登困进了另一座城市，留在现实中的人必须设法与他取得联系。"
+    }
+  },
+  "wayne-manor": {
+    "title": "韦恩庄园", "original": "Wayne Manor",
+    "position": [16, 27], "frame": "the-last-laugh-01",
+    "characters": ["alfred", "batman", "robin"],
+    "summary": "阿尔弗雷德守着大宅的作息。餐桌上空着的椅子和迟迟没有回音的问候，有时比警报更早让他察觉异常。",
+    "note": "庄园的门替布鲁斯挡住了外面的访客，却也让家人最先看见他疲惫的样子。阿尔弗雷德能用一句玩笑拆穿主人的心事，也能在主人失踪时亲自接手调查。",
+    "episodes": {
+      "the-last-laugh": "愚人节的早晨，阿尔弗雷德想逗布鲁斯笑一笑。很快，笑声本身成了危险信号。",
+      "the-forgotten": "布鲁斯一夜未归。平日等在家里的人这回沿着他留下的线索出发。",
+      "robin-s-reckoning-part-1": "迪克回忆起自己初到庄园的日子。空旷的宅子里住着另一个熟悉丧亲之痛的人。"
+    }
+  },
+  "batcave": {
+    "title": "蝙蝠洞", "original": "Batcave",
+    "position": [14, 69], "frame": "tnba-over-the-edge-01",
+    "characters": ["batman", "alfred", "robin", "ras-al-ghul"],
+    "summary": "庄园之下，电脑屏幕照亮了岩壁。有人来这里核对一枚纹身，有人却不用请柬就找到了这间密室。",
+    "note": "一条通往高台的窄路把工作区和大片黑暗隔开。镜头跟着来客越过这条界线时，蝙蝠侠失去的不只是地形上的优势。连庄园里的人也进入了对方的视野。",
+    "episodes": {
+      "read-my-lips": "蝙蝠电脑把一处不显眼的纹身变成查找身份的线索。",
+      "the-demon-s-quest-part-1": "罗宾失踪后，一位陌生人径直走进洞中，开口便谈起自己的女儿。",
+      "tnba-over-the-edge": "开场的脚步声沿台阶逼近。熟悉的工作平台转眼成了撤离路线。"
+    }
+  },
+  "arkham-asylum": {
+    "title": "阿卡姆疯人院", "original": "Arkham Asylum",
+    "position": [84, 25], "frame": "christmas-with-the-joker-01",
+    "characters": ["joker", "harley", "scarecrow", "ventriloquist"],
+    "summary": "雪夜里的歌声、病房里的供述、临时搭起的法庭。阿卡姆的大门每次打开，讲故事的人也跟着变了。",
+    "note": "在《暗夜梦魇》里，镜头站到了病房门内。医生眼里的病人急着证明自己看见的危险。到了《审判》，同一处封闭空间又把病人、法官与被告的位置打乱。",
+    "episodes": {
+      "christmas-with-the-joker": "大雪盖住屋顶，走廊里传来一首改了词的圣诞歌。",
+      "dreams-in-darkness": "一身拘束衣让蝙蝠侠失去行动自由。他得先说服眼前的医生。",
+      "trial": "阿卡姆里开起了法庭。新任检察官面对的辩护委托，恰好违背了她一贯的立场。"
+    }
+  },
+  "wayne-enterprises": {
+    "title": "韦恩企业", "original": "Wayne Enterprises",
+    "position": [48, 17], "frame": "night-of-the-ninja-01",
+    "characters": ["batman", "robin", "mad-hatter"],
+    "summary": "夜班保安留意着窗外的动静，实验室里的发明家却在盘算另一种用途。布鲁斯的公司也会成为案件的起点。",
+    "note": "韦恩企业替布鲁斯保留着一份白天的身份。公司的研究经费、技术样品和雇员关系，都可能在夜里变成需要蝙蝠侠亲自追查的线索。",
+    "episodes": {
+      "night-of-the-ninja": "窃贼绕过公司的防卫。让布鲁斯想起旧日对手的，是对方出手的方式。",
+      "heart-of-steel-part-1": "贵重材料在戒备森严的楼内失窃，调查要从一件寻常的办公用品开始。",
+      "mad-as-a-hatter": "杰维斯·泰奇在实验室里展示控制技术，却把私人愿望带进了这场研究。"
+    }
+  },
+  "university": {
+    "title": "哥谭大学", "original": "Gotham University",
+    "position": [28, 47], "frame": "the-demon-s-quest-part-1-01",
+    "characters": ["scarecrow", "robin", "batman"],
+    "summary": "稻草人回来找昔日的同僚算账，罗宾也在校园里遇上埋伏。教室与宿舍给了危险一层日常的掩护。",
+    "note": "学校把两代人的生活接到一起。对乔纳森·克莱恩来说，它留下了被逐出学界的屈辱。对迪克而言，课业和同学原本是可以暂时放下披风的理由。",
+    "episodes": {
+      "nothing-to-fear": "筹款活动遭到破坏。布鲁斯原本担心的是学校的财务，随后却得面对自己最深的恐惧。",
+      "the-demon-s-quest-part-1": "镜头掠过校园，夜里的安静让罗宾身边的一点声响格外清楚。"
+    }
+  },
+  "crime-alley": {
+    "title": "犯罪巷", "original": "Crime Alley", "alias": "Park Row",
+    "position": [39, 80], "frame": "i-am-the-night-03",
+    "characters": ["batman", "gordon"],
+    "summary": "每年有一个晚上，布鲁斯会带着玫瑰回到这条小巷。莱斯莉医生仍在附近照顾街坊，等他来赴约。",
+    "note": "对布鲁斯而言，这条巷子把时间留在了童年。对莱斯莉和她的病人，街区每天还在变化。一次迟到把两件事放在一起，沿路需要帮助的人和纪念双亲的约定同样无法搁下。",
+    "episodes": {
+      "appointment-in-crime-alley": "达盖特盯上了街区里的旧住宅。蝙蝠侠赶去赴约，沿途却不断有人求救。",
+      "i-am-the-night": "玫瑰落在雨中的地面。另一头，戈登正等着他的老朋友赶来。"
+    }
+  },
+  "iceberg-lounge": {
+    "title": "冰山俱乐部", "original": "Iceberg Lounge", "alias": "冰山会所",
+    "position": [77, 56], "frame": "tnba-judgment-day-02",
+    "characters": ["penguin", "batman"],
+    "summary": "企鹅人换上夜总会主人的身份。客人眼前是体面的招待，私下谈的生意却常常招来蝙蝠侠。",
+    "note": "在 TNBA 里，科波特有了固定的社交场所。对他来说，挑选来客、撮合买卖与打听消息都可以在一晚完成。可一旦来客另有打算，主人也未必能让谈判照计划收场。",
+    "episodes": {
+      "tnba-the-ultimate-thrill": "企鹅人盘算着赃物的价值，和他打交道的萝克茜却惦记着下一场追逐。",
+      "tnba-judgment-day": "一桩珠宝交易引来了自称法官的蒙面人。企鹅人的生意卷入一连串私刑。"
+    }
+  },
+  "harbor": {
+    "title": "哥谭港", "original": "Gotham Harbor", "alias": "码头",
+    "position": [79, 83], "frame": "robin-s-reckoning-part-1-02",
+    "characters": ["robin", "catwoman", "batman", "joker"],
+    "summary": "吊臂、货箱和沿岸的高楼把水面切成狭窄的视野。蝙蝠侠和罗宾在高处守候，夜翼则在码头找到了新搭档。",
+    "note": "港区最适合拍两个人如何分工。一次监视中，蝙蝠侠选择把听见的名字藏起来。几年后，夜翼调查走私案时也有了不愿向老师交代的计划。",
+    "episodes": {
+      "robin-s-reckoning-part-1": "夜间监视牵出一个老名字，罗宾察觉搭档突然有了心事。",
+      "tnba-you-scratch-my-back": "货运码头的走私案让夜翼与猫女走到一起。两人都想知道对方究竟打算做什么。",
+      "the-last-laugh": "一艘垃圾船顺水而行。小丑借着风向把笑气送进街区。"
+    }
+  }
+}

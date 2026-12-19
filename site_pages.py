@@ -1,10 +1,13 @@
 """Assemble page routes and the search index without writing output."""
-from render_common import episode_credits, credit_terms, esc, route, cards, sources, tas_catalog, image_gallery
+import json
+
+from render_common import ROOT, episode_credits, credit_terms, esc, route, cards, sources, tas_catalog, image_gallery
 from site_layout import shell, SEARCH_OPTIONS
 from content_pages import home, detail, caped_series
 from arkham_ui import arkham_screen, arkham_catalog
 from tas_pages import build_archive
 import tas_watch
+from tas_atlas import build_atlas
 from tas_bills import build_bills, load_bills
 from merchandise_pages import build_collectibles
 from arkham_pages import build_arkham_archive
@@ -24,7 +27,10 @@ def gates(intro, compact=False):
 
 def render_pages(data):
     bills = load_bills()
-    pages, bill_records, bill_links = build_bills(data, shell, bills)
+    places = json.loads((ROOT / 'tas-gotham.json').read_text())
+    pages, bill_records, bill_links = build_bills(data, shell, bills, places)
+    atlas_pages, atlas_records, atlas_links = build_atlas(data, shell, bills['characters'], places)
+    pages.update(atlas_pages)
     credits = episode_credits(data, bills["characters"])
     for site in ("arkham", "tas"):
         info = data["sites"][site]
@@ -40,7 +46,8 @@ def render_pages(data):
         pages[f"{site}/search/index.html"] = shell(data, site, "搜索档案", f'<section class="section"><p class="label">{'<i data-arkham-icon="search"></i>' if site == "arkham" else ""}SEARCH / {esc(info["english"])}</p><h1>{"检索机要档案。" if site == "arkham" else "检索动画档案。"}</h1><form id="search-form" class="search-form"><label for="query">集名、作品名、人物或主题</label><div><input id="query" name="q" type="search" placeholder="试试：{search_placeholder}"><button class="button">搜索</button></div><label for="scope">检索范围</label><select id="scope"><option value="{site}">当前专题＋共同人物</option>{extra_scope}</select></form><p id="search-count" role="status"></p><div id="search-results" class="grid routes"></div></section>', "search")
         for item in items:
             if item["status"] == "详情样板":
-                pages[route(item).strip("/") + "/index.html"] = detail(data, item, bill_links.get(item["id"], "") if site == "tas" else "")
+                links = (bill_links.get(item["id"], ""), atlas_links.get(item["id"], "")) if site == "tas" else ()
+                pages[route(item).strip("/") + "/index.html"] = detail(data, item, *links)
     pages["tas/series/caped-crusader/index.html"] = caped_series(data)
     pages["arkham/menu/index.html"] = arkham_screen(data, True)
     pages["arkham/catalog/index.html"] = arkham_catalog(data)
@@ -73,6 +80,7 @@ def render_pages(data):
     index.append(watch_record)
     index.extend(tas_records)
     index.extend(bill_records)
+    index.extend(atlas_records)
     index.extend(merch_records)
     index.extend(ark_records)
     index.extend(interactive_records)

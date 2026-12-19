@@ -51,7 +51,7 @@ def build(data=None):
         copy_asset(ROOT / filename, DIST / 'assets' / filename)
     for filename in ('arkham-soul.css', 'arkham-soul.js'):
         copy_asset(ROOT / filename, DIST / 'assets' / filename)
-    for filename in ('tas-opening.css', 'tas-opening.js', 'tas-watch.js'):
+    for filename in ('tas-opening.css', 'tas-opening.js', 'tas-watch.js', 'tas-atlas.js', 'tas-atlas.css'):
         copy_asset(ROOT / filename, DIST / 'assets' / filename)
     for filename in ("style.css", "artbook.css", "arkham.css", "tas.css", "topic-navigation.css", "tas-motion.js", "tas-lightbox.js", "app.js", "arkham-city-background.jpg", "tas-home-title.jpg", "arkham-intro.js", "arkham-transition.js", "arkham-menu.js", "arkham-nav.js", "arkham-investigation.js", "arkham-clues.js", "arkham-recent.js", "arkham-channel-tuning.js", "arkham-investigation.css", "arkham-city-intro.mp4", "arkham-city-intro-720.mp4", "arkham-city-intro-music.m4a", "arkham-city-intro-poster.jpg", "arkham-bat-transition.m4a", "arkham-bat-transition.wav", "logo-arkham-transparent.svg", "logo-tas-transparent.svg", "icon-shared.svg"):
         copy_asset(ROOT / filename, DIST / "assets" / filename)

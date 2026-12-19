@@ -112,7 +112,8 @@
   }
 
   for (const group of panels) {
-    group.append(controls.content.cloneNode(true));
+    const buttons = controls.content.cloneNode(true);
+    group.append(group.hasAttribute('data-star-only') ? buttons.querySelector('[data-action=favorite]') : buttons);
     if (group.classList.contains('watch-detail')) {
       const link = document.createElement('a');
       link.href = '/tas/watch/';
@@ -134,10 +135,11 @@
     const checked = group.querySelector('[data-action=done]');
     const favorite = group.querySelector('[data-action=favorite]');
     const progress = group.querySelector('[data-action=progress]');
-    checked.setAttribute('aria-pressed', String(done));
-    checked.querySelector('span').textContent = done ? '已观看' : '标为已看';
     favorite.setAttribute('aria-pressed', String(entry.favorite));
     favorite.querySelector('span').textContent = entry.favorite ? '已收藏' : '收藏';
+    if (group.hasAttribute('data-star-only')) return;
+    checked.setAttribute('aria-pressed', String(done));
+    checked.querySelector('span').textContent = done ? '已观看' : '标为已看';
     progress.textContent = '进度 ' + entry.progress + '%';
     progress.style.setProperty('--seen', entry.progress + '%');
     const episode = group.closest('[data-episode]');
@@ -215,8 +217,8 @@
     if (library) renderLibrary();
     if (catalog) {
       catalog.querySelector('.watch-filter').hidden = false;
-      catalog.dispatchEvent(new Event('watch:updated'));
     }
+    document.dispatchEvent(new Event('watch:updated'));
   }
 
   function sync() {

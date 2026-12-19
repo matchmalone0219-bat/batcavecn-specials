@@ -72,7 +72,8 @@ from artbook_pages import load as load_artbook
 artbook_record_count = sum(len(load_artbook(site)[key]) for site in ("arkham", "tas") for key in ("chapters", "episodeAdditions"))
 bills = json.loads((CONTENT.parent / "tas-bills.json").read_text())
 bill_count = 1 + sum(1 + len(group) for group in bills.values())  # Includes the comparison gallery.
-assert len(search) == 1 + bill_count + len(data["games"]) + len(data["episodes"]) + len(data["tnbaEpisodes"]) + 2 + len(archive_records) + len(merch_records) + len(ark_records) + len(interactive_records) + len(crossover_records) + artbook_record_count
+locations = json.loads((CONTENT.parent / 'tas-gotham.json').read_text())
+assert len(search) == 4 + len(locations) + bill_count + len(data["games"]) + len(data["episodes"]) + len(data["tnbaEpisodes"]) + 2 + len(archive_records) + len(merch_records) + len(ark_records) + len(interactive_records) + len(crossover_records) + artbook_record_count
 for record in archive_records + merch_records + ark_records + interactive_records + crossover_records:
     url = urlsplit(record["url"])
     assert url.path in parsed
@@ -701,12 +702,42 @@ for key, study in archive['comparisons'].items():
         asset = frames[image] if image in frames else art[image]
         assert '/assets/media/' + asset['file'] in parsed[gallery].links
 seen = set()
-for a, b, note in archive['relationships']:
+for a, b, note, story in archive['relationships']:
     assert a != b and note and frozenset([a, b]) not in seen
     seen.add(frozenset([a, b]))
     left, right = directory + a + '/', directory + b + '/'
     assert left in parsed[right].links and right in parsed[left].links
 assert set().union(*seen) == bills['characters'].keys()
+# Every direction of a relationship points to its scene and the other person's graph.
+network, city, plates = '/tas/relationships/', '/tas/gotham/', '/tas/title-cards/'
+assert {network, city, plates} <= tas_urls
+network_html = pages['tas/relationships/index.html']
+assert network_html.count('class="orbit-node"') == 2 * len(seen)
+for a, b, note, story in archive['relationships']:
+    for center, neighbor in [(a, b), (b, a)]:
+        panel = network_html.split(f'id="{center}"', 1)[1].split('</article>', 1)[0]
+        assert network + '#' + center in parsed[directory + center + '/'].links
+        node = panel.split(f'href="#{neighbor}"', 1)[1].split('class="orbit-node"', 1)[0]
+        assert note in node and f'href="/tas/episodes/{story}/"' in node
+assert len(locations) == 9
+for slug, place in locations.items():
+    url = city + slug + '/'
+    assert url in tas_urls and url in parsed[city].links and '#' + slug in parsed[city].links
+    assert city + '#' + slug in parsed[url].links
+    assert frames[place['frame']]['item'] in place['episodes']
+    record = next(item for item in search if item['url'] == url)
+    assert record['summary'] == place['summary'] and record['original'] == place['original']
+    for path in [directory + key + '/' for key in place['characters']] + [
+            '/tas/episodes/' + key + '/' for key in place['episodes']]:
+        assert path in parsed[url].links and url in parsed[path].links, (path, url)
+btas = sorted(data['episodes'], key=lambda e: int(e['guideNumber']))
+plate_files = {a['item']: '/assets/media/' + a['file'] for a in frames.values() if a['role'] == 'title-card'}
+assert [url for url in parsed[plates].links if url.startswith('/assets/media/')] == [plate_files[e['id']] for e in btas]
+assert re.findall(r' data-watch="([^"]+)"', pages['tas/title-cards/index.html']) == [e['id'] for e in btas]
+for episode in btas:
+    assert plates + '#card-' + episode['id'] in parsed[route(episode)].links and route(episode) in parsed[plates].links
+print('PASS: reciprocal graph, city pins, location files, BTAS gallery order and shared favorites')
+
 # A link in either direction can reveal the solution before the reader opens the spoiler.
 for role, hidden in {
     'clayface': ['tnba-growing-pains'],

@@ -42,10 +42,18 @@
     image.alt = thumb.alt;
     count.textContent = `${String(index + 1).padStart(2, '0')} / ${String(links.length).padStart(2, '0')}`;
     original.href = link.href;
+    box.querySelector('.lb-title')?.remove();
+    if (link.dataset.caption) {
+      const title = document.createElement('a');
+      title.className = 'lb-title';
+      title.href = link.closest('li').querySelector('.plate-info').href;
+      title.textContent = link.dataset.caption + '　→';
+      original.before(title);
+    }
     box.querySelector('.lb-prev').hidden = box.querySelector('.lb-next').hidden = links.length < 2;
   }
 
-  function open(link) {
+  function open(link, trigger) {
     if (!box) build();
     links = candidates.filter(candidate => {
       for (let parent = candidate.parentElement; parent; parent = parent.parentElement) {
@@ -53,7 +61,7 @@
       }
       return true;
     });
-    opener = link;
+    opener = trigger;
     document.body.append(box);
     document.body.classList.add('tas-lightbox-open');
     document.querySelectorAll('header, main, footer').forEach(element => { element.inert = true; });
@@ -72,7 +80,7 @@
   candidates.forEach(link => link.addEventListener('click', event => {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    open(link);
+    open(link, event.isTrusted ? link : document.activeElement);
   }));
   window.addEventListener('pagehide', close);
 })();

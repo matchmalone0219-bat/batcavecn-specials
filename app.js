@@ -440,7 +440,7 @@ function episodeCatalogPage() {
   }
   form.hidden = false;
   form.addEventListener('submit', event => event.preventDefault());
-  form.addEventListener('watch:updated', filter);
+  document.addEventListener('watch:updated', filter);
   form.addEventListener('input', filter);
   form.addEventListener('change', filter);
   form.addEventListener('reset', () => setTimeout(filter, 0));
@@ -725,7 +725,7 @@ function collectiblesPage() {
 
 function pageToc() {
   const main = document.querySelector('main');
-  if (!main || main.querySelector('.chapter-nav, [data-merch-filter], .clue-zones, #episode-filter, #role-filter, .study-book, .crossover, [data-patient-terminal], [data-transmissions-terminal]')) return;
+  if (!main || main.querySelector('.chapter-nav, [data-merch-filter], .clue-zones, #episode-filter, #role-filter, .study-book, .atlas, .crossover, [data-patient-terminal], [data-transmissions-terminal]')) return;
   const headings = [...main.querySelectorAll('h2')].filter(h => !h.closest('nav, details:not([open]), [hidden]'));
   if (headings.length < 8 || document.body.scrollHeight < innerHeight * 4.5) return;
   const targets = headings.map((heading, index) => {

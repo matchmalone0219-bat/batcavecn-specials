@@ -97,6 +97,7 @@ def directory_controls(characters, studies):
         buttons.append(f'<button type="button" data-group="{group}" aria-pressed="false">'
                        f'{group} <small>{count}</small></button>')
     return (
+        '<a class="study-entry" href="/tas/relationships/">角色关系图谱　→</a>'
         '<div class="role-tools"><form id="role-filter" hidden role="search" aria-label="角色档案">'
         '<div class="role-field"><input type="search" id="role-query" aria-label="搜索角色、别名或配音演员" '
         'placeholder="角色、别名或配音演员" autocomplete="off"><button type="reset">重置</button></div>'
@@ -110,7 +111,7 @@ def directory_controls(characters, studies):
 
 def role_context(characters, relationships):
     links = defaultdict(list)
-    for a, b, note in relationships:
+    for a, b, note, _ in relationships:
         for here, there in [(a, b), (b, a)]:
             person = characters[there]
             links[here].append(
@@ -181,7 +182,7 @@ def comparison_gallery(studies, characters, frames):
             + ''.join(sheets))
 
 
-def build_bills(data, shell, bills):
+def build_bills(data, shell, bills, places):
     episodes = {e["id"]: e for e in data["episodes"] + data["tnbaEpisodes"]}
     frames = {a["id"]: a for a in json.loads((ROOT / "episode-media.json").read_text())["assets"]}
     cards = title_cards()
@@ -265,6 +266,10 @@ def build_bills(data, shell, bills):
                 caption = f'{label} · {title}' if character else f'{title} · 第 {pos} / {len(entries)} 场'
                 backlinks[episode].append(bill_link(group, slug, caption))
             if character:
+                visits = [f'<a href="/tas/gotham/{key}/">{esc(place["title"])}</a>'
+                          for key, place in places.items() if slug in place["characters"]]
+                body += navigation([f'<a href="/tas/relationships/#{slug}">角色关系图谱</a>', *visits],
+                                   "人物关系与地标")
                 body += appearances(item, episodes, cards)
                 if slug in film_links:
                     body += '<h2>动画电影</h2>' + navigation(film_links[slug], "动画电影")
