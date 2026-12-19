@@ -1,0 +1,333 @@
+{
+  "items": {
+    "batmobile": {
+      "title": "蝙蝠车", "original": "Batmobile", "group": "载具", "aliases": ["蝙蝠战车"],
+      "summary": "低矮的车灯掠过路面。引擎盖下的秘密，得等车开进厄尔·库珀的修理间才能看清。",
+      "note": "片头先给车灯一个特写，再让整辆车冲出隧道。到了《机械师》，这辆跑得比谁都快的车停在了修理间。厄尔和女儿能接触到的每一处机关，也成了企鹅人动手脚的机会。",
+      "images": ["batmobile-11", "batmobile-18", "batmobile-05", "t21-car", "t03-car"],
+      "characters": ["batman", "robin", "penguin"], "places": ["batcave"],
+      "episodes": {
+        "on-leather-wings": "蝙蝠侠驾车出动，地面上的引擎声与空中的振翅声交替出现。",
+        "the-mechanic": "一次严重损伤把车送回制造者手里。厄尔回忆起他和蝙蝠侠第一次谈造车的情景。",
+        "tnba-sins-of-the-father": "提姆卷入双面人的追捕，新版蝙蝠车也在这次行动中驶上街头。"
+      },
+      "compare": {
+        "btas": ["batmobile-11", "长车头和车顶之间留着一道缓坡，轮子藏在连成一片的深色车身里。几道横线勾出了格栅。"],
+        "tnba": ["new-batmobile-01", "座舱低低地嵌在两侧轮拱之间。车头向两边分开，两个尖角压向地面，像一对收拢的翅膀。"]
+      }
+    },
+    "batwing": {
+      "title": "蝙蝠翼", "original": "Batwing", "group": "载具", "aliases": ["Batplane", "蝙蝠战机", "蝙蝠飞机"],
+      "summary": "从地面望去，机翼在夜空里划出黑色弧线。靠近目标时，机腹下还会伸出一只机械爪。",
+      "note": "蝙蝠翼能把搜寻范围从哥谭的屋顶一路延伸到荒漠。阿尔弗雷德也坐过驾驶席，跟机载电脑争论该在哪里降落。布鲁斯·蒂姆和谢恩·波因德克斯特画出的机翼占去了机身两侧的大部分空间，拉塞尔·钟用一线亮色标出座舱。",
+      "images": ["t21-wing", "batplane-07", "new-batplane-08"],
+      "characters": ["batman", "alfred", "robin"], "places": ["batcave"],
+      "episodes": {
+        "the-forgotten": "布鲁斯失去音讯。阿尔弗雷德登上蝙蝠翼，循着线索飞向远离市区的矿场。",
+        "terror-in-the-sky": "追踪从积雪的街面转到半空，蝙蝠翼接替了摩托车的位置。",
+        "tnba-never-fear": "稻草人的新药让人失去恐惧。蝙蝠侠和罗宾同坐进驾驶舱，对危险却有了截然不同的判断。"
+      },
+      "compare": {
+        "btas": ["batplane-04", "俯视时，外侧翼尖向后弯，机身两侧的空隙把整架飞机分成几道细长的黑影。"],
+        "tnba": ["new-batplane-08", "迎面看去，最显眼的是浑圆的机鼻。座舱上只有一笔蓝光，机翼越接近翼尖就越薄。"]
+      }
+    },
+    "batcycle": {
+      "title": "蝙蝠摩托", "original": "Batcycle", "group": "载具", "aliases": ["蝙蝠机车", "摩托车"],
+      "summary": "挡风罩下亮起两只绿色表盘。到了积雪的街道，镜头转而盯住前轮。",
+      "note": "蝙蝠摩托把驾驶者的整个上身都露在车外。压低肩膀、转弯、急刹，披风的方向跟着变。在《空中惊魂》里，前轮伸出的防滑钉先在特写里闪了一下，随后车灯才照亮雪地。",
+      "images": ["batcycle-09", "batcycle-05"],
+      "characters": ["batman", "robin"], "places": ["batcave"],
+      "episodes": {
+        "two-face-part-2": "双面人开始报复黑帮。蝙蝠侠换上两轮座驾，穿行在小巷间。",
+        "terror-in-the-sky": "蝙蝠侠驾车追赶掠过街头的飞行怪物。前轮贴着积雪，视线却得一直盯着天上。"
+      },
+      "compare": {
+        "btas": ["batcycle-09", "蝙蝠摩托的车头圆而厚，横向格栅一直包到前轮。骑手俯在灯光后方，披风顺着车尾飘起。"],
+        "tnba": ["new-nightcycle-02", "迪克成为夜翼后骑上了自己的夜翼摩托。窄长的蓝色头灯压在轮胎上方，浅色折线沿着前轮转向车身。"]
+      },
+      "related": "nightcycle"
+    },
+    "batboat": {
+      "title": "蝙蝠艇", "original": "Batboat", "group": "载具", "aliases": ["蝙蝠船", "蝙蝠快艇", "潜艇"],
+      "summary": "尖细的艇首切开水面。浪花一散，蓝色的座舱盖已经没入水下。",
+      "note": "沿着哥谭的河道追踪目标，蝙蝠侠能先贴着水面疾驶，再让整艘艇潜下去。《最后一笑》把两个世界接了起来。上面是载着毒气的垃圾船，下面是游鱼身旁悄悄逼近的蝙蝠艇。",
+      "images": ["batboat-07", "batboat-05", "new-batboat-01"],
+      "characters": ["batman", "joker", "robin"], "places": ["harbor"],
+      "episodes": {
+        "the-last-laugh": "愚人节的笑声沿河扩散。蝙蝠侠沿水路接近小丑的垃圾船。",
+        "tnba-sins-of-the-father": "追逐延伸到码头边。坐进驾驶舱的提姆，眼前是一整排陌生的按钮。"
+      },
+      "compare": {
+        "btas": ["batboat-05", "水下的蓝光照出细长的艇首。座舱盖几乎与艇身齐平，尾部向上翘起。"],
+        "tnba": ["new-batboat-01", "靠岸的一刻，浅色舱盖从黑色艇身上隆起。船舷紧贴水线，轮廓在倒影里又延长了一截。"]
+      }
+    },
+    "glider": {
+      "title": "蝙蝠滑翔翼", "original": "Batglider", "group": "载具", "aliases": ["Bat Glider", "滑翔机"],
+      "summary": "横杆下露出两只手，展开的翼面把蝙蝠侠的剪影拉得比披风还宽。",
+      "note": "短程侦察时，蝙蝠侠可以带着折叠的滑翔翼登上高处，再借高度滑向目标。近景能看清握杆与支架，镜头一拉远，月亮前只剩一只张开翅膀的黑蝙蝠。",
+      "images": ["batglider-05", "batglider-01"],
+      "characters": ["batman"], "places": ["batcave"],
+      "episodes": {"heart-of-steel-part-1": "追查高科技窃案时，蝙蝠侠从高处展开滑翔翼，悄悄接近目标。"}
+    },
+    "nightcycle": {
+      "title": "夜翼摩托", "original": "Nightcycle", "group": "载具", "aliases": ["夜翼机车", "迪克·格雷森", "摩托车"],
+      "summary": "迪克离开蝙蝠洞后，胸前多了一道蓝色的飞鸟，车头也亮起了同样的蓝光。",
+      "note": "迪克有了自己的住处、自己的计划，也有了一辆自己动手打理的摩托。车头那道短促的蓝光很容易认。即便镜头还没拍到骑手的脸，也知道这回到场的是夜翼。",
+      "images": ["new-nightcycle-02", "new-nightcycle-01"],
+      "characters": ["robin", "catwoman"], "places": ["harbor"],
+      "episodes": {"tnba-you-scratch-my-back": "从迪克在摩托旁忙碌的片刻，到他与猫女联手查走私，曾经的罗宾有了自己的办案习惯。"},
+      "related": "batcycle"
+    },
+    "batsuit": {
+      "title": "蝙蝠战衣", "original": "Batsuit", "group": "随身装备", "aliases": ["蝙蝠装", "披风", "头罩", "制服"],
+      "summary": "两只尖耳、一双白眼。只要披风合拢，灰色胸甲和腰带就一起消失在黑暗里。",
+      "note": "头罩藏住布鲁斯的脸，披风还能遮住肩膀和手臂的位置。屋顶上的人影究竟有多高、手里握着什么，往往要等他迈步才看得清。《披风与头罩之谜》里，有人偏偏点名要拿到这两件东西。",
+      "images": ["signal-08", "tnba-never-fear-01", "t09-batman"],
+      "characters": ["batman"], "places": ["batcave"],
+      "episodes": {
+        "the-cat-and-the-claw-part-1": "猫女在屋顶回头，最先看见的是披风和头罩勾出的身影。",
+        "the-cape-and-cowl-conspiracy": "陷阱专家接到一笔特别的委托。只要能让蝙蝠侠交出披风和头罩，他就能领到酬金。",
+        "tnba-never-fear": "蝙蝠侠站在罗宾身旁，宽阔的肩线和一整片黑披风衬得身边的搭档格外瘦小。"
+      },
+      "compare": {
+        "btas": ["signal-08", "头罩下缘泛着蓝光。胸口的黄色椭圆把黑色蝙蝠从灰色战衣上托了出来。"],
+        "tnba": ["tnba-never-fear-01", "黄色底纹消失，黑色蝙蝠的翅尖直接伸向两肩。头罩和披风在阴影中连成一整片。"]
+      }
+    },
+    "utility-belt": {
+      "title": "万能腰带", "original": "Utility Belt", "group": "随身装备", "aliases": ["装备腰带", "多功能腰带", "工具腰带"],
+      "summary": "披风一掀，金色腰带把灰色战衣分成上下两段。细小的随身工具都收在伸手可及的地方。",
+      "note": "腰带让蝙蝠侠空出双手攀爬和搏斗，临时需要工具时，手臂只要往腰间一收。两版人物设定把这件道具画成了不同的形状。早期腰带紧贴身体，后来一只只方形小袋凸了出来，连搭扣也占去更大的位置。",
+      "images": ["cat-18", "t09-batman"],
+      "characters": ["batman"], "places": ["batcave"],
+      "episodes": {
+        "the-cat-and-the-claw-part-1": "蝙蝠侠拦住猫女时，披风垂在身体两侧，露出了整条腰带。",
+        "the-cape-and-cowl-conspiracy": "面对接连设下的机关，蝙蝠侠得在被困的几秒钟里找到合用的工具。"
+      }
+    },
+    "batarang": {
+      "title": "蝙蝠镖", "original": "Batarang", "group": "随身装备", "aliases": ["蝙蝠飞镖", "蝙蝠回旋镖", "飞镖"],
+      "summary": "片头的飞镖打掉手枪。《蝙蝠女归来》里，芭芭拉瞄准的是半空中的一根长鞭。",
+      "note": "片头只用一格分镜，就把持枪的手、飞出去的枪和蝙蝠镖摆在了三个方向。《蝙蝠女归来》的分镜把动作拆得更细。猫女先扬鞭，蝙蝠女随即出手，两道轨迹在展厅里迎面相撞。",
+      "images": ["opening-batarang", "ep2-batgirl-whip"],
+      "characters": ["batman", "batgirl", "catwoman"], "places": ["university"],
+      "episodes": {"batgirl-returns": "大学博物馆里，猫女和蝙蝠女隔着展品交手。两人还没靠近，长鞭与飞镖已经碰到一起。"}
+    },
+    "batcomputer": {
+      "title": "蝙蝠电脑", "original": "Batcomputer", "group": "支援设施", "aliases": ["Bat Computer", "蝙蝠计算机", "蝙蝠洞电脑"],
+      "summary": "一小块刺青也能成为检索线索。蝙蝠洞的屏幕上，一排排图案等待比对。",
+      "note": "蝙蝠侠把在现场看到的细节带回洞里，交给电脑从档案中寻找相似的记录。《读懂我的唇》让观众也看了一遍检索过程。左边是待辨认的图形，右边是一格一格的纹身样本，嫌疑人的名字还没出现，观众已经能跟着找了。",
+      "images": ["read-my-lips-02", "t21-cave"],
+      "characters": ["batman", "alfred", "ventriloquist"], "places": ["batcave"],
+      "episodes": {
+        "on-leather-wings": "蝙蝠侠把夜间录下的声音带回洞中分析，试着从叫声里辨认飞行怪物。",
+        "read-my-lips": "追查疤面的团伙时，蝙蝠侠把纹身当成索引，在犯罪档案里缩小搜寻范围。"
+      }
+    },
+    "bat-signal": {
+      "title": "蝙蝠信号灯", "original": "Bat-Signal", "group": "支援设施", "aliases": ["蝙蝠灯", "探照灯", "Bat Signal", "Batsignal"],
+      "summary": "戈登把一道光打上云层。整座城都能看见的蝙蝠剪影，是他留给一个人的口信。",
+      "note": "在《披风与头罩之谜》里，戈登站在亮起的探照灯旁，蝙蝠侠一到就把灯关了。他打趣说这件新玩具可能让局长在市长面前惹上麻烦。两个人说得轻松，警局和蒙面义警的合作却从此有了全城可见的标记。",
+      "images": ["signal-14", "the-strange-secret-of-bruce-wayne-02"],
+      "characters": ["gordon", "batman"], "places": ["gcpd"],
+      "episodes": {
+        "the-cape-and-cowl-conspiracy": "戈登用新装的探照灯把蝙蝠侠请上楼顶，交给他一封写着谜语的信。"
+      }
+    }
+  },
+  "assets":
+  {
+    "signal-14": {
+      "file": "equipment/bat-signal.jpg",
+      "width": 1440,
+      "height": 1080,
+      "alt": "戈登站在警局屋顶，身后的探照灯向天空射出黄色光束",
+      "credit": "DC / Warner Bros. · The World’s Finest",
+      "sourcePage": "https://dcanimated.com/WF/batman/btas/episodes/capecowlconspiracy/",
+      "imageUrl": "https://dcanimated.com/WF/batman/btas/episodes/capecowlconspiracy/14.jpg",
+      "sha256": "5b53f2ab42bf7c7654977a0d42ab5707ee79344aade84e31ed86c6d846f404ca"
+    },
+    "cat-18": {
+      "file": "equipment/utility-belt.jpg",
+      "width": 1436,
+      "height": 1080,
+      "alt": "蝙蝠侠立在屋顶，金色腰带横在胸徽下方",
+      "credit": "DC / Warner Bros. · The World’s Finest",
+      "sourcePage": "https://dcanimated.com/WF/batman/btas/episodes/catandtheclawp1/",
+      "imageUrl": "https://dcanimated.com//WF/batman/btas/episodes/catandtheclawp1/18.jpg",
+      "sha256": "e53b4e6356caad6e019c61c0381f4d03eb62ed57f7b3e4cf94f93cb07e86be9c"
+    },
+    "batmobile-11": {
+      "file": "equipment/batmobile-11.jpg",
+      "width": 640,
+      "height": 480,
+      "alt": "蓝光勾出蝙蝠车低矮的车身，长车头直抵画面右沿",
+      "credit": "DC / Warner Bros. · The World’s Finest",
+      "sourcePage": "https://dcanimated.com/btas/bios/batman-the-animated-series-batmobile/",
+      "imageUrl": "https://dcanimated.com/WF/batman/btas/bios/batmobile/11.jpg",
+      "sha256": "47a0013173cda70280167346f17e941cabff1d412db8c3bd531ab61b7f49c25e"
+    },
+    "batmobile-05": {
+      "file": "equipment/batmobile-05.jpg",
+      "width": 640,
+      "height": 480,
+      "alt": "两束车灯亮起，蝙蝠车从隧道驶出",
+      "credit": "DC / Warner Bros. · The World’s Finest",
+      "sourcePage": "https://dcanimated.com/btas/bios/batman-the-animated-series-batmobile/",
+      "imageUrl": "https://dcanimated.com/WF/batman/btas/bios/batmobile/05.jpg",
+      "sha256": "eac30cbf5e9055df70b15e4b617bdec8a421119c88a9d39a0f9c14bde756380b"
+    },
+    "batmobile-18": {
+      "file": "equipment/batmobile-18.jpg",
+      "width": 640,
+      "height": 480,
+      "alt": "送修的蝙蝠车露出车头内部的管线",
+      "credit": "DC / Warner Bros. · The World’s Finest",
+      "sourcePage": "https://dcanimated.com/btas/bios/batman-the-animated-series-batmobile/",
+      "imageUrl": "https://dcanimated.com/WF/batman/btas/bios/batmobile/18.jpg",
+      "sha256": "48e39b4eb1a119d44778957dc9bb6394f0376977a20e7dc451a3ae4b87b3ff8e"
+    },
+    "new-batmobile-01": {
+      "file": "equipment/new-batmobile-01.jpg",
+      "width": 640,
+      "height": 480,
+      "alt": "红色天空下，新版蝙蝠车的前轮拱向前伸出尖角",
+      "credit": "DC / Warner Bros. · The World’s Finest",
+      "sourcePage": "https://dcanimated.com/tnba/tnba-bios/tnba-bios-batmobile/",
+      "imageUrl": "https://dcanimated.com/WF/batman/tnba/bios/batmobile/01.jpg",
+      "sha256": "a9e452cd1d25e09cf5e2176826070d4ff8cb571eb5800543fcbfbc8a099757c0"
+    },
+    "batplane-04": {
+      "file": "equipment/batplane-04.jpg",
+      "width": 640,
+      "height": 480,
+      "alt": "从上方俯瞰蝙蝠翼，机身两侧各伸出一道长翼",
+      "credit": "DC / Warner Bros. · The World’s Finest",
+      "sourcePage": "https://dcanimated.com/btas/bios/batman-the-animated-series-batplane/",
+      "imageUrl": "https://dcanimated.com/WF/batman/btas/bios/batplane/04.jpg",
+      "sha256": "080221eade9c87e25c89cd9c186cc28f8859ebe922a3017c832655eeff0a6e95"
+    },
+    "batplane-07": {
+      "file": "equipment/batplane-07.jpg",
+      "width": 640,
+      "height": 480,
+      "alt": "蝙蝠翼的机械爪在机腹下张开",
+      "credit": "DC / Warner Bros. · The World’s Finest",
+      "sourcePage": "https://dcanimated.com/btas/bios/batman-the-animated-series-batplane/",
+      "imageUrl": "https://dcanimated.com/WF/batman/btas/bios/batplane/07.jpg",
+      "sha256": "569eec9409367ca8a44f29c3cf40694ca12cc42cc569128697bed4b8c2b6aef6"
+    },
+    "new-batplane-08": {
+      "file": "equipment/new-batplane-08.jpg",
+      "width": 640,
+      "height": 480,
+      "alt": "红月前的蝙蝠翼迎面飞来，座舱映出一道冷光",
+      "credit": "DC / Warner Bros. · The World’s Finest",
+      "sourcePage": "https://dcanimated.com/tnba/tnba-bios/tnba-bios-batplane/",
+      "imageUrl": "https://dcanimated.com/WF/batman/tnba/bios/batplane/08.jpg",
+      "sha256": "d2dcaf1704a5931d2e833f5b021390031333b4cc72b34b9813cbccf63e59222a"
+    },
+    "batcycle-09": {
+      "file": "equipment/batcycle-09.jpg",
+      "width": 640,
+      "height": 480,
+      "alt": "蝙蝠侠伏低身体，驾驶蝙蝠摩托穿过雪地",
+      "credit": "DC / Warner Bros. · The World’s Finest",
+      "sourcePage": "https://dcanimated.com/btas/bios/batman-the-animated-series-batcycle/",
+      "imageUrl": "https://dcanimated.com/WF/batman/btas/bios/batcycle/09.jpg",
+      "sha256": "8489de7f1398b7d1c52632e1a046434c86808cc9f87876b04a62c177d2355e3b"
+    },
+    "batcycle-05": {
+      "file": "equipment/batcycle-05.jpg",
+      "width": 640,
+      "height": 480,
+      "alt": "蝙蝠摩托把手前亮起两块绿色仪表盘",
+      "credit": "DC / Warner Bros. · The World’s Finest",
+      "sourcePage": "https://dcanimated.com/btas/bios/batman-the-animated-series-batcycle/",
+      "imageUrl": "https://dcanimated.com/WF/batman/btas/bios/batcycle/05.jpg",
+      "sha256": "fc709a0c3f60a476c0536407a6ab81d5ea2d95ab56d05b9ef48a2a0ca3100cea"
+    },
+    "new-nightcycle-02": {
+      "file": "equipment/new-nightcycle-02.jpg",
+      "width": 640,
+      "height": 480,
+      "alt": "夜翼摩托的蓝色头灯与前轮上的浅色折线",
+      "credit": "DC / Warner Bros. · The World’s Finest",
+      "sourcePage": "https://dcanimated.com/tnba/tnba-bios/tnba-bios-nightcycle/",
+      "imageUrl": "https://dcanimated.com/WF/batman/tnba/bios/nightcycle/02.jpg",
+      "sha256": "0b06a3fef88fe2c2140ae93519ca244d96687d3a52e15c9b3b8ccdd32385f312"
+    },
+    "new-nightcycle-01": {
+      "file": "equipment/new-nightcycle-01.jpg",
+      "width": 640,
+      "height": 480,
+      "alt": "迪克在摩托车旁检查工具",
+      "credit": "DC / Warner Bros. · The World’s Finest",
+      "sourcePage": "https://dcanimated.com/tnba/tnba-bios/tnba-bios-nightcycle/",
+      "imageUrl": "https://dcanimated.com/WF/batman/tnba/bios/nightcycle/01.jpg",
+      "sha256": "4b054cbec6c0c29370e7a8115d6f4ae0d7c7c6110349ed5b7d17abe65895d752"
+    },
+    "batboat-05": {
+      "file": "equipment/batboat-05.jpg",
+      "width": 640,
+      "height": 480,
+      "alt": "蝙蝠艇在蓝色水下斜向前方潜行",
+      "credit": "DC / Warner Bros. · The World’s Finest",
+      "sourcePage": "https://dcanimated.com/btas/bios/batman-the-animated-series-batboat/",
+      "imageUrl": "https://dcanimated.com/WF/batman/btas/bios/batboat/05.jpg",
+      "sha256": "22f8c9e526bee7058f7e6533438fc5b3a3b962b59779bff40d0bc40f24686d65"
+    },
+    "batboat-07": {
+      "file": "equipment/batboat-07.jpg",
+      "width": 640,
+      "height": 480,
+      "alt": "蝙蝠艇的尖头穿过白色浪花",
+      "credit": "DC / Warner Bros. · The World’s Finest",
+      "sourcePage": "https://dcanimated.com/btas/bios/batman-the-animated-series-batboat/",
+      "imageUrl": "https://dcanimated.com/WF/batman/btas/bios/batboat/07.jpg",
+      "sha256": "1a292fcaa95ca451e053fa7d79cf1a0414857d11727be77c96fc01648d320b15"
+    },
+    "new-batboat-01": {
+      "file": "equipment/new-batboat-01.jpg",
+      "width": 640,
+      "height": 480,
+      "alt": "深色蝙蝠艇停在码头旁，浅蓝色舱盖露出水面",
+      "credit": "DC / Warner Bros. · The World’s Finest",
+      "sourcePage": "https://dcanimated.com/tnba/tnba-bios/tnba-bios-batboat/",
+      "imageUrl": "https://dcanimated.com/WF/batman/tnba/bios/batboat/01.jpg",
+      "sha256": "150f7a9e7f949d077e147d8835318b65cb6739a7ce7a9e1260a12f6e70e46ca4"
+    },
+    "batglider-05": {
+      "file": "equipment/batglider-05.jpg",
+      "width": 640,
+      "height": 480,
+      "alt": "月光下张开的滑翔翼与蝙蝠侠的剪影",
+      "credit": "DC / Warner Bros. · The World’s Finest",
+      "sourcePage": "https://dcanimated.com/btas/bios/batman-the-animated-series-batglider/",
+      "imageUrl": "https://dcanimated.com/WF/batman/btas/bios/batglider/05.jpg",
+      "sha256": "1667acc0c3908bc9b9bd883de6891c79176cff654e757b0f2b41c3732a14099d"
+    },
+    "batglider-01": {
+      "file": "equipment/batglider-01.jpg",
+      "width": 640,
+      "height": 480,
+      "alt": "蝙蝠侠双手握住滑翔翼的横杆",
+      "credit": "DC / Warner Bros. · The World’s Finest",
+      "sourcePage": "https://dcanimated.com/btas/bios/batman-the-animated-series-batglider/",
+      "imageUrl": "https://dcanimated.com/WF/batman/btas/bios/batglider/01.jpg",
+      "sha256": "ea8866e0975a98e86ad79cdec9796501971113127f7cf9f83ba833a1c0303cf9"
+    },
+    "signal-08": {
+      "file": "equipment/batsuit.jpg",
+      "width": 640,
+      "height": 480,
+      "alt": "灰色战衣胸前的黑色蝙蝠与黄色椭圆",
+      "credit": "DC / Warner Bros. · The World’s Finest",
+      "sourcePage": "https://dcanimated.com/WF/batman/btas/episodes/capecowlconspiracy/",
+      "imageUrl": "https://dcanimated.com/WF/batman/btas/episodes/capecowlconspiracy/08.jpg",
+      "sha256": "3130ae5265e11b76735854cefa01885aef538a72ffb56377eb69877ee3b50bb1"
+    }
+  }
+}

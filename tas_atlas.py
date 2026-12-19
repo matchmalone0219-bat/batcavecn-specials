@@ -6,6 +6,7 @@ from render_common import ROOT, esc, route, title_cards
 from tas_bills import episode_list, image, navigation
 from tas_skyline import skyline
 import tas_timeline
+import tas_equipment
 
 GRAPH = '/tas/relationships/'
 CITY = '/tas/gotham/'
@@ -20,7 +21,7 @@ def heading(code, title, intro):
 def menu(active):
     return navigation([f'<a href="{url}">{label}</a>' for url, label in (
         (GRAPH, '角色关系图谱'), (CITY, '哥谭地图'), (GALLERY, '标题卡画廊'), (tas_timeline.URL, '放映时间线'),
-        ('/tas/characters/', '角色档案'), ('/tas/catalog/', '分集目录')
+        (tas_equipment.URL, tas_equipment.TITLE), ('/tas/characters/', '角色档案'), ('/tas/catalog/', '分集目录')
     ) if url != active], '继续浏览')
 
 
@@ -134,7 +135,7 @@ def card_gallery(items, cards):
             f'<p class="atlas-credit"><a href="{esc(source["sourcePage"])}">{esc(source["credit"])}</a></p>')
 
 
-def build_atlas(data, shell, people, places):
+def build_atlas(data, shell, people, places, gear, gear_links):
     episodes = {e['id']: e for e in data['episodes'] + data['tnbaEpisodes']}
     cards = title_cards()
     frames = {a['id']: a for a in json.loads((ROOT / 'episode-media.json').read_text())['assets']}
@@ -145,8 +146,9 @@ def build_atlas(data, shell, people, places):
     def add(path, title, original, summary, content, tags, active):
         body = heading(original, title, summary) + content + menu(path) + '</section>'
         pages[path.strip('/') + '/index.html'] = shell(data, 'tas', title, body, active)
+        status = '地标档案' if path.startswith(CITY) else title
         records.append(dict(title=title, original=original, summary=summary, tags=tags,
-                            site='tas', status='地标档案' if path.startswith(CITY) else title, url=path))
+                            site='tas', status='蝙蝠装备' if active == 'equipment' else status, url=path))
 
     add(GRAPH, '角色关系图谱', 'Character connections',
         f'{len(people)} 位人物，{len(edges)} 段交集。选择头像切换中心人物，点开集名重温他们的故事。',
@@ -161,7 +163,7 @@ def build_atlas(data, shell, people, places):
         if place.get('alias'):
             tags.append(place['alias'])
         add(url, place['title'], place['original'], place['summary'],
-            location_file(slug, place, frames, people, episodes, cards), tags, 'gotham')
+            location_file(slug, place, frames, people, episodes, cards) + gear_links.get(slug, ''), tags, 'gotham')
         for key in place['episodes']:
             backlinks[key].append(f'<a href="{url}">{esc(place["title"])}</a>')
     add(GALLERY, '经典标题卡画廊', 'BTAS · Title cards',
@@ -174,4 +176,5 @@ def build_atlas(data, shell, people, places):
         ['放映时间线', '首播顺序', '播放顺序', '首播日期', '大事记', '角色初登场', '年表', '观看顺序'], 'timeline')
     for item in episodes.values():
         backlinks[item['id']].append(f'<a href="{tas_timeline.URL}#event-{item["id"]}">首播时间线</a>')
-    return pages, records, {key: navigation(links, '地标、标题卡与时间线') for key, links in backlinks.items()}
+    tas_equipment.publish(add, gear, episodes, people, places, cards, frames, backlinks)
+    return pages, records, {key: navigation(links, '地标、标题卡、时间线与装备') for key, links in backlinks.items()}

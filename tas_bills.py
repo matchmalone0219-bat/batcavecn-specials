@@ -182,7 +182,7 @@ def comparison_gallery(studies, characters, frames):
             + ''.join(sheets))
 
 
-def build_bills(data, shell, bills, places):
+def build_bills(data, shell, bills, places, gear_links):
     episodes = {e["id"]: e for e in data["episodes"] + data["tnbaEpisodes"]}
     frames = {a["id"]: a for a in json.loads((ROOT / "episode-media.json").read_text())["assets"]}
     cards = title_cards()
@@ -271,6 +271,8 @@ def build_bills(data, shell, bills, places):
                 debut = f'<a href="/tas/timeline/#event-{item["debut"]}">初登场时间线</a>'
                 body += navigation([f'<a href="/tas/relationships/#{slug}">角色关系图谱</a>', debut, *visits],
                                    "人物关系与地标")
+                if slug in gear_links:
+                    body += '<h2>相关装备</h2>' + gear_links[slug]
                 body += appearances(item, episodes, cards)
                 if slug in film_links:
                     body += '<h2>动画电影</h2>' + navigation(film_links[slug], "动画电影")

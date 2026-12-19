@@ -7,6 +7,7 @@ from content_pages import home, detail, caped_series
 from arkham_ui import arkham_screen, arkham_catalog
 from tas_pages import build_archive
 import tas_watch
+import tas_equipment
 from tas_atlas import build_atlas
 from tas_bills import build_bills, load_bills
 from merchandise_pages import build_collectibles
@@ -29,8 +30,10 @@ def render_pages(data):
     data = {**data, **{key: in_air_order(data[key]) for key in ("episodes", "tnbaEpisodes")}}
     bills = load_bills()
     places = json.loads((ROOT / 'tas-gotham.json').read_text())
-    pages, bill_records, bill_links = build_bills(data, shell, bills, places)
-    atlas_pages, atlas_records, atlas_links = build_atlas(data, shell, bills['characters'], places)
+    gear = json.loads((ROOT / 'tas-equipment.json').read_text())
+    gear_links = tas_equipment.related_links(gear['items'])
+    pages, bill_records, bill_links = build_bills(data, shell, bills, places, gear_links)
+    atlas_pages, atlas_records, atlas_links = build_atlas(data, shell, bills['characters'], places, gear, gear_links)
     pages.update(atlas_pages)
     credits = episode_credits(data, bills["characters"])
     for site in ("arkham", "tas"):
@@ -87,4 +90,4 @@ def render_pages(data):
     index.extend(interactive_records)
     index.extend(crossover_records)
     artbook_images = finish_artbooks(pages, index)
-    return pages, index, artbook_images + tas_images + merch_images + ark_images + conroy_media_assets() + finding_assets()
+    return pages, index, list(gear['assets'].values()) + artbook_images + tas_images + merch_images + ark_images + conroy_media_assets() + finding_assets()

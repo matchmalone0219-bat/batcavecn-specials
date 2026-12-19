@@ -74,7 +74,8 @@ class BuildChecks(unittest.TestCase):
         story_count = len(json.loads((builder.ROOT / 'arkham-archive-research.json').read_text())['stories'])
         bills = json.loads((builder.ROOT / 'tas-bills.json').read_text())
         bill_count = 1 + sum(1 + len(group) for group in bills.values())  # Includes the comparison gallery.
-        atlas_count = 4 + len(json.loads((builder.ROOT / 'tas-gotham.json').read_text()))
+        equipment_count = 2 + len(json.loads((builder.ROOT / 'tas-equipment.json').read_text())['items'])
+        atlas_count = 4 + equipment_count + len(json.loads((builder.ROOT / 'tas-gotham.json').read_text()))
         self.assertEqual((len(pages), len(records)), (160 + atlas_count + bill_count, 466 + atlas_count + bill_count + story_count + len(scan_packet['riddles']) + crossover_nodes - omitted_scenes + video_scenes + artbook_records + len(data['person']['sections'])))
         for route, html in pages.items():
             self.assertIn('/assets/style.css', html)

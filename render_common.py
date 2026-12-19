@@ -66,7 +66,7 @@ def actor_markup(item):
     return f'<a href="{esc(link)}">{actor}</a>' if link else actor
 
 
-BILL_NAV = '<nav class="bill-links" aria-label="放映室选片"><a href="/tas/characters/">角色档案</a><a href="/tas/programmes/">主题放映单</a><a href="/tas/characters/compare/">造型对照</a><a href="/tas/archive/films/">动画电影</a><a href="/tas/watch/">我的观影</a><a href="/tas/timeline/">放映时间线</a><a href="/tas/relationships/">角色关系图谱</a><a href="/tas/gotham/">哥谭地图</a><a href="/tas/title-cards/">标题卡画廊</a></nav>'
+BILL_NAV = '<nav class="bill-links" aria-label="放映室选片"><a href="/tas/characters/">角色档案</a><a href="/tas/equipment/">蝙蝠装备档案</a><a href="/tas/programmes/">主题放映单</a><a href="/tas/characters/compare/">造型对照</a><a href="/tas/archive/films/">动画电影</a><a href="/tas/watch/">我的观影</a><a href="/tas/timeline/">放映时间线</a><a href="/tas/relationships/">角色关系图谱</a><a href="/tas/gotham/">哥谭地图</a><a href="/tas/title-cards/">标题卡画廊</a></nav>'
 
 
 def watch_actions(key, title, detail=False):

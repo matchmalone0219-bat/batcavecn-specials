@@ -73,7 +73,9 @@ artbook_record_count = sum(len(load_artbook(site)[key]) for site in ("arkham", "
 bills = json.loads((CONTENT.parent / "tas-bills.json").read_text())
 bill_count = 1 + sum(1 + len(group) for group in bills.values())  # Includes the comparison gallery.
 locations = json.loads((CONTENT.parent / 'tas-gotham.json').read_text())
-assert len(search) == 5 + len(locations) + bill_count + len(data["games"]) + len(data["episodes"]) + len(data["tnbaEpisodes"]) + 2 + len(archive_records) + len(merch_records) + len(ark_records) + len(interactive_records) + len(crossover_records) + artbook_record_count
+equipment = json.loads((CONTENT.parent / 'tas-equipment.json').read_text())
+gear_count = 2 + len(equipment['items'])
+assert len(search) == 5 + gear_count + len(locations) + bill_count + len(data["games"]) + len(data["episodes"]) + len(data["tnbaEpisodes"]) + 2 + len(archive_records) + len(merch_records) + len(ark_records) + len(interactive_records) + len(crossover_records) + artbook_record_count
 for record in archive_records + merch_records + ark_records + interactive_records + crossover_records:
     url = urlsplit(record["url"])
     assert url.path in parsed
@@ -836,6 +838,42 @@ for series, group in [('BTAS', 'episodes'), ('TNBA', 'tnbaEpisodes')]:
         assert re.findall(r'href="([^"]+)"', pager) == [
             route(ordered[n]) for n in (i-1, i+1) if 0 <= n < len(ordered)]
 assert re.findall(r' data-watch="([^"]+)"', catalog_html) == broadcast_keys
+
+# The equipment files use the same episode IDs, public numbers and watch keys as the guide.
+gear_url = '/tas/equipment/'
+gear_compare = gear_url + 'compare/'
+assert {gear_url, gear_compare} <= tas_urls
+assert gear_url in parsed['/tas/catalog/'].links and gear_compare in parsed[gear_url].links
+gear_pages = {r['url']: r for r in search if r['url'].startswith(gear_url)}
+assert len(gear_pages) == gear_count
+assert len(equipment['items']) == 11
+for slug, row in equipment['items'].items():
+    path = gear_url + slug + '/'
+    html = pages[path.lstrip('/') + 'index.html']
+    record = gear_pages[path]
+    assert path in parsed[gear_url].links and record['site'] == 'tas'
+    assert record['summary'] == row['summary'] and record['original'] == row['original']
+    assert set(row['aliases']) <= set(record['tags'])
+    keys = sorted(row['episodes'], key=broadcast_keys.index)
+    assert keys and re.findall(r' data-watch="([^"]+)"', html) == keys
+    for target, ids in [('episodes', keys), ('characters', row['characters']), ('gotham', row['places'])]:
+        for key in ids:
+            url = f'/tas/{target}/{key}/'
+            assert url in parsed[path].links and path in parsed[url].links, (url, path)
+    if 'compare' in row:
+        assert set(row['compare']) == {'btas', 'tnba'}
+        assert gear_compare + '#' + slug in parsed[path].links and path in parsed[gear_compare].links
+    for key in row['images']:
+        if key in equipment['assets']:
+            assert '/assets/media/' + equipment['assets'][key]['file'] in parsed[path].links
+            assert equipment['assets'][key]['sourcePage'] in parsed[path].links
+gear_html = ''.join(pages[url.lstrip('/') + 'index.html'] for url in gear_pages)
+for asset in equipment['assets'].values():
+    assert asset['sourcePage'] and asset['imageUrl'] and asset['alt'] and asset['credit']
+    assert hashlib.sha256((DIST / 'assets/media' / asset['file']).read_bytes()).hexdigest() == asset['sha256']
+    assert f'src="/assets/media/{asset["file"]}" width="{asset["width"]}" height="{asset["height"]}"' in gear_html
+print(f'PASS: {gear_count} Dark Deco equipment pages, image credits, search, broadcasts and two-way links')
+
 for slug, profile in bills['characters'].items():
     key = profile['debut']
     assert calendar + '#event-' + key in parsed[directory + slug + '/'].links

@@ -21,6 +21,7 @@ NAVIGATION = {
         ("我的观影", "/tas/watch/", "watch"),
         ("放映时间线", "/tas/timeline/", "timeline"),
         ("角色档案", "/tas/characters/", "characters"),
+        ("蝙蝠装备档案", "/tas/equipment/", "equipment"),
         ("角色关系图谱", "/tas/relationships/", "relationships"),
         ("哥谭地图", "/tas/gotham/", "gotham"),
         ("标题卡画廊", "/tas/title-cards/", "title-cards"),
@@ -89,6 +90,8 @@ def shell(data, site, title, body, active=""):
         scripts += '<script src="/assets/tas-motion.js" defer></script><script src="/assets/tas-lightbox.js" defer></script>'
         if 'class="section atlas"' in body:
             scripts += '<link rel="stylesheet" href="/assets/tas-atlas.css"><script src="/assets/tas-atlas.js" defer></script>'
+        if active == 'equipment':
+            scripts += '<link rel="stylesheet" href="/assets/tas-equipment.css"><script src="/assets/tas-equipment.js" defer></script>'
         if active == 'timeline':
             scripts += '<link rel="stylesheet" href="/assets/tas-timeline.css"><script src="/assets/tas-timeline.js" defer></script>'
         if 'data-opening-puzzle' in body:
