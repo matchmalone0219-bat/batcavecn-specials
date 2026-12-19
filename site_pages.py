@@ -4,6 +4,7 @@ from site_layout import shell, SEARCH_OPTIONS
 from content_pages import home, detail, caped_series
 from arkham_ui import arkham_screen, arkham_catalog
 from tas_pages import build_archive
+from tas_bills import build_bills, load_bills
 from merchandise_pages import build_collectibles
 from arkham_pages import build_arkham_archive
 from arkham_interactions import build_interactions
@@ -21,8 +22,9 @@ def gates(intro, compact=False):
 
 
 def render_pages(data):
-    pages = {}
-    credits = episode_credits(data)
+    bills = load_bills()
+    pages, bill_records, bill_links = build_bills(data, shell, bills)
+    credits = episode_credits(data, bills["characters"])
     for site in ("arkham", "tas"):
         info = data["sites"][site]
         pages[f"{site}/index.html"] = home(data, site)
@@ -37,7 +39,7 @@ def render_pages(data):
         pages[f"{site}/search/index.html"] = shell(data, site, "搜索档案", f'<section class="section"><p class="label">{'<i data-arkham-icon="search"></i>' if site == "arkham" else ""}SEARCH / {esc(info["english"])}</p><h1>{"检索机要档案。" if site == "arkham" else "检索动画档案。"}</h1><form id="search-form" class="search-form"><label for="query">集名、作品名、人物或主题</label><div><input id="query" name="q" type="search" placeholder="试试：{search_placeholder}"><button class="button">搜索</button></div><label for="scope">检索范围</label><select id="scope"><option value="{site}">当前专题＋共同人物</option>{extra_scope}</select></form><p id="search-count" role="status"></p><div id="search-results" class="grid routes"></div></section>', "search")
         for item in items:
             if item["status"] == "详情样板":
-                pages[route(item).strip("/") + "/index.html"] = detail(data, item)
+                pages[route(item).strip("/") + "/index.html"] = detail(data, item, bill_links.get(item["id"], "") if site == "tas" else "")
     pages["tas/series/caped-crusader/index.html"] = caped_series(data)
     pages["arkham/menu/index.html"] = arkham_screen(data, True)
     pages["arkham/catalog/index.html"] = arkham_catalog(data)
@@ -67,6 +69,7 @@ def render_pages(data):
     index = [{"title": i["title"], "original": i["original"], "summary": i["summary"], "tags": credit_terms(i, credits[i["id"]]) if i["id"] in credits else i["tags"], "site": i["site"], "status": "作品档案" if i["site"] == "arkham" else ("系列档案" if i["id"] == "caped-crusader" else "分集导读" if i["status"] == "详情样板" else "分集条目"), "url": route(i)} for i in data["games"] + data["episodes"] + data["tnbaEpisodes"] + [data["capedCrusader"]]]
     index.append({"title": data["person"]["title"], "original": data["person"]["original"], "summary": data["person"]["intro"], "tags": ["蝙蝠侠之声", "Kevin Conroy", "共同演员"], "site": "shared", "status": "人物档案", "url": "/#kevin-conroy"})
     index.extend(tas_records)
+    index.extend(bill_records)
     index.extend(merch_records)
     index.extend(ark_records)
     index.extend(interactive_records)

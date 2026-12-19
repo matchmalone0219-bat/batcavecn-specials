@@ -60,7 +60,10 @@ def actor_markup(item):
     return f'<a href="{esc(link)}">{actor}</a>' if link else actor
 
 
-def episode_credits(data):
+BILL_NAV = '<nav class="bill-links" aria-label="放映室选片"><a href="/tas/characters/">角色档案</a><a href="/tas/programmes/">主题放映单</a></nav>'
+
+
+def episode_credits(data, characters):
     credits = json.loads((ROOT / "episode-credits.json").read_text())["episodes"]
     # Keep original TNBA billing intact. Only the individual writer names and
     # public antagonists need editorial indexing beyond the dossier fields.
@@ -73,6 +76,18 @@ def episode_credits(data):
             "directors": [episode["director"]],
             "studio": ["TMS"] if studio.startswith("TMS") else [s.strip() for s in studio.split("/")],
         }
+    # Resolve names from the public role index only. Cast lists and endings
+    # can disclose the identity behind an otherwise anonymous antagonist.
+    for episode in data["episodes"] + data["tnbaEpisodes"]:
+        key = episode["id"]
+        record = credits[key]
+        names = []
+        for profile in characters.values():
+            if key in profile["episodes"] or profile["title"] in record["villains"]:
+                names.extend(profile.get("episodeNames", {}).get(key, [
+                    profile["title"], profile["original"], *profile["aliases"]
+                ]))
+        record["names"] = names
     return credits
 
 
@@ -80,7 +95,7 @@ def credit_terms(item, record):
     studios = record["studio"] if isinstance(record["studio"], list) else [record["studio"]]
     return list(dict.fromkeys([
         item["series"], item["guideNumber"], *item["tags"], *record["writers"],
-        *record["directors"], *record["villains"], *studios, item["animation"], item["music"],
+        *record["directors"], *record["villains"], *record["names"], *studios, item["animation"], item["music"],
     ]))
 
 
@@ -158,7 +173,7 @@ def tas_catalog(data, credits):
     filters = f'<form id="episode-filter" class="episode-filter" hidden role="search" aria-label="筛选分集目录"><div><label for="episode-query">查找集名、编号、角色或主创</label><input id="episode-query" type="search" placeholder="试试急冻人、Paul Dini 或 TNBA 003"></div><div><label for="episode-series">所属系列</label><select id="episode-series"><option value="all">全部系列</option><option value="BTAS">BTAS · 85集</option><option value="TNBA">TNBA · 24集</option></select></div>{credit_filters}<button type="reset">重置筛选</button><p id="episode-count" role="status" aria-live="polite"></p></form><p id="episode-empty" hidden>没有匹配的分集。试试其他集名或重置筛选。</p>'
     registers = ''.join(f'<section data-episode-series="{series}"><h2 id="{series.lower()}">{series} · {len(items)}集</h2>{air_years(items)}{"".join(episode_run(number, name, run, credits) for number, (name, run) in enumerate(episode_runs(series, items), 1))}</section>' for series, items in (("BTAS", data["episodes"]), ("TNBA", data["tnbaEpisodes"])))
     registers = f'<div class="episode-browser"><div class="episode-runs">{registers}</div><aside class="episode-preview" data-episode-preview hidden aria-live="polite"></aside></div>'
-    return filters + '<nav class="episode-series-links" aria-label="系列目录"><a href="#btas">BTAS · 85集</a><a href="#tnba">TNBA · 24集</a></nav>' + registers
+    return BILL_NAV + filters + '<nav class="episode-series-links" aria-label="系列目录"><a href="#btas">BTAS · 85集</a><a href="#tnba">TNBA · 24集</a></nav>' + registers
 
 
 def image_gallery(site, item_id=None, role=None):

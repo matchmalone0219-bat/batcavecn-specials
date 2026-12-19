@@ -72,7 +72,9 @@ class BuildChecks(unittest.TestCase):
         from arkham_riddler import load_scans
         scan_packet = load_scans()
         story_count = len(json.loads((builder.ROOT / 'arkham-archive-research.json').read_text())['stories'])
-        self.assertEqual((len(pages), len(records)), (159, 465 + story_count + len(scan_packet['riddles']) + crossover_nodes - omitted_scenes + video_scenes + artbook_records + len(data['person']['sections'])))
+        bills = json.loads((builder.ROOT / 'tas-bills.json').read_text())
+        bill_count = sum(1 + len(group) for group in bills.values())
+        self.assertEqual((len(pages), len(records)), (159 + bill_count, 465 + bill_count + story_count + len(scan_packet['riddles']) + crossover_nodes - omitted_scenes + video_scenes + artbook_records + len(data['person']['sections'])))
         for route, html in pages.items():
             self.assertIn('/assets/style.css', html)
             if route in ('arkham/people/kevin-conroy/index.html', 'tas/people/kevin-conroy/index.html'):

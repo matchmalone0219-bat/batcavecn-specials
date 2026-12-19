@@ -69,7 +69,9 @@ from crossover_pages import build_crossover
 _, crossover_records = build_crossover(data, shell)
 from artbook_pages import load as load_artbook
 artbook_record_count = sum(len(load_artbook(site)[key]) for site in ("arkham", "tas") for key in ("chapters", "episodeAdditions"))
-assert len(search) == len(data["games"]) + len(data["episodes"]) + len(data["tnbaEpisodes"]) + 2 + len(archive_records) + len(merch_records) + len(ark_records) + len(interactive_records) + len(crossover_records) + artbook_record_count
+bills = json.loads((CONTENT.parent / "tas-bills.json").read_text())
+bill_count = sum(1 + len(group) for group in bills.values())
+assert len(search) == bill_count + len(data["games"]) + len(data["episodes"]) + len(data["tnbaEpisodes"]) + 2 + len(archive_records) + len(merch_records) + len(ark_records) + len(interactive_records) + len(crossover_records) + artbook_record_count
 for record in archive_records + merch_records + ark_records + interactive_records + crossover_records:
     url = urlsplit(record["url"])
     assert url.path in parsed
@@ -461,7 +463,7 @@ for episode in data["tnbaEpisodes"]:
     assert 'data-studio="' in row and 'data-villains="' in row
 freeze = catalog.split('id="tnba-cold-comfort"', 1)[1].split('</li>', 1)[0]
 assert all(word in freeze.split('data-query="')[1].split('"')[0] for word in
-           ("急冻人", "Hilary J. Bader", "Dan Riba", "Koko", "Dong Yang", "TNBA", "003"))
+           ("急冻人", "Mr. Freeze", "Victor Fries", "Hilary J. Bader", "Dan Riba", "Koko", "Dong Yang", "TNBA", "003"))
 assert 'data-studio="Koko|Dong Yang"' in freeze
 assert '急冻人 · 3集' in catalog
 assert credits_doc["source"]["url"] not in catalog
@@ -643,6 +645,24 @@ for link_key in ("arkham/catalog/index.html", "arkham/archive/asylum-history/ind
     assert pages[link_key].count('class="file-link"') == 1, link_key
 print('PASS: Arkham archive rail on 6 room pages; hub has 8 entries and listening counts; one patient entry, legacy redirect and no duplicate search records; list + preview browsing retained')
 
+# Curated routes preserve their order and link back from each episode.
+tas_urls = {r['url'] for r in search if r['site'] == 'tas'}
+for group, items in bills.items():
+    base = f'/tas/{group}/'
+    assert base in tas_urls and base in parsed['/tas/catalog/'].links
+    for slug, item in items.items():
+        url = base + slug + '/'
+        assert url in parsed[base].links and url in tas_urls
+        ids = item['episodes'] if group == 'characters' else [key for key, note in item['episodes']]
+        expected = [f'/tas/episodes/{key}/' for key in ids]
+        assert len(set(ids)) == len(ids) >= 2
+        assert [link for link in parsed[url].links if link.startswith('/tas/episodes/')] == expected
+        assert all(url in parsed[link].links for link in expected)
+        for key in item.get('characters', []):
+            profile = f'/tas/characters/{key}/'
+            assert profile in parsed[url].links and url in parsed[profile].links
+print('PASS: Dark Deco profiles, ordered programmes, search and reciprocal links')
+
 # TAS programme, screening halls and end-credit roster.
 catalog_html = (DIST / 'tas/catalog/index.html').read_text()
 assert catalog_html.count('data-episode-run') == 3 and 'class="air-years"' in catalog_html and 'data-episode-preview' in catalog_html
@@ -764,6 +784,8 @@ for episode in data['episodes'] + data['tnbaEpisodes']:
 for slug, forbidden in {'the-worry-men':('Mad Hatter','Roddy McDowall','疯帽匠'), 'make-em-laugh':('Mark Hamill','The Joker'), 'tnba-animal-act':('Mad Hatter','Roddy McDowall','疯帽匠'), 'tnba-chemistry':('Poison Ivy','Diane Pershing','毒藤女'), 'tnba-judgment-day':('Two-Face','Richard Moll','双面人')}.items():
     episode = next(e for e in data['episodes'] + data['tnbaEpisodes'] if e['id'] == slug)
     public = json.dumps({key:episode[key] for key in ('summary','guests','tags')}, ensure_ascii=False)
+    public += catalog.split(f'id="{slug}"', 1)[1].split('</li>', 1)[0]
+    public += json.dumps(next(r for r in search if r['url'] == f'/tas/episodes/{slug}/'), ensure_ascii=False)
     public += ''.join(s['body'] for s in episode['sections'] if not s.get('containsSpoilers'))
     assert all(term not in public for term in forbidden), slug
 batwoman = json.loads((CONTENT.parent / 'batwoman.json').read_text())

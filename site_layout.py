@@ -18,6 +18,8 @@ NAVIGATION = {
         ("首页", "/tas/", "home"),
         ("分集目录", "/tas/catalog/", "catalog"),
         ("档案馆", "/tas/archive/", "archive"),
+        ("角色档案", "/tas/characters/", "characters"),
+        ("主题放映单", "/tas/programmes/", "programmes"),
         ("披风斗士", "/tas/series/caped-crusader/", "caped"),
         ("蝙蝠侠之声", "/?route=tas", "person"),
         ("资料来源", "/tas/sources/", "sources"),

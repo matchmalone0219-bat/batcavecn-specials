@@ -646,3 +646,42 @@ a.preview-ticket:hover .preview-body{background:#ad3d3e}
 .preview-body::before,.preview-body::after{content:none}
 .preview-cue{border-top:0;background:radial-gradient(circle at 50% 1px,#f1d9b566 1px,#0000 1.5px) 0 0/8px 3px repeat-x;padding-top:16px}
 .episode-preview{filter:drop-shadow(0 18px 28px #2a1c1c30)}
+
+/* Dark Deco portrait gallery and seasonal programmes */
+.tas .bill-links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 20px;margin:24px auto;padding:0 12px}
+.tas .bill-links a{display:inline-flex;align-items:center;min-height:46px;padding:10px 22px;color:#863231;background:#faf3e6;border-block:3px double #ab8b6a;letter-spacing:.08em;text-align:center}
+.tas .bill-links a:is(:hover,:focus-visible){color:#fff4df;background:#842e30}
+.tas .bill{max-width:1140px}
+.tas .bill>h2{margin:52px 0 24px;text-align:center;letter-spacing:.15em;font-size:26px}
+.bill-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 26px}
+.bill-cover{display:block;background:#fcf5e7;border-bottom:4px double #aa8966}
+.bill-cover img,.bill-portrait img,.bill-order img{display:block;width:100%;height:auto;background:#140f11}
+.bill-cover img{aspect-ratio:4/3;object-fit:contain}
+.bill-cover div{padding:22px}
+.bill-cover h2,.bill-order h3,.bill-portrait h2{font-size:23px;line-height:1.5;letter-spacing:.06em;margin:8px 0}
+.bill-cover p,.bill-order p,.bill-portrait p{font-size:16px;line-height:1.9;color:#473932;margin:8px 0}
+.bill-cover:is(:hover,:focus-visible),.bill-order a:is(:hover,:focus-visible){background:#e8d8bd;outline:2px solid #8d3936;outline-offset:3px}
+.bill-portrait{display:grid;align-items:center;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,60px)}
+.bill-portrait figure{margin:0}
+.bill-portrait figcaption{font-size:13px;color:#655343;line-height:1.6;margin-top:12px}
+.bill-portrait a{text-decoration:underline;text-underline-offset:3px}
+.bill-portrait h2:not(:first-child){margin-top:24px}
+.bill-portrait .bill-voice,.bill-number{color:#923332}
+.bill-order{list-style:none;padding:0;margin:auto;max-width:920px;border-top:3px double #ad9175}
+.bill-order li{border-bottom:1px solid var(--line)}
+.bill-order a{display:grid;grid-template-columns:48px 26% minmax(0,1fr);align-items:center;gap:24px;padding:24px 16px}
+.bill-number{font-size:26px;text-align:center;letter-spacing:.08em}
+.bill-order h3{margin:4px 0}
+.bill-order p{margin-bottom:0}
+@media(max-width:940px){
+.bill-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+.bill-grid,.bill-portrait{grid-template-columns:minmax(0,1fr)}
+.bill-grid{gap:24px}
+.bill-order a{grid-template-columns:36px minmax(0,1fr);gap:16px;padding:20px 8px}
+.bill-order a div{grid-column:1/-1}
+.bill-order img{max-width:240px}
+.tas .bill-links{gap:10px;padding:0}
+.tas .bill-links a{padding:10px 14px;font-size:14px}
+}

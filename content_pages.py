@@ -1,7 +1,7 @@
 """Home, work and creator pages from archive.json."""
 import json
 
-from render_common import (ROOT, esc, route, paragraphs, actor_markup,
+from render_common import (ROOT, BILL_NAV, esc, route, paragraphs, actor_markup,
                            image_gallery, person_url)
 from site_layout import shell
 from arkham_ui import arkham_screen
@@ -19,6 +19,7 @@ def home(data, site):
         body = f'<section class="reel-cover reel-art-cover cinema-cover"><div class="reel-frame reel-art-frame"><p class="reel-overline">BATCAVECN PRESENTS // DARK DECO</p><svg class="cinema-ornament" viewBox="0 0 800 32" aria-hidden="true"><path d="M0 26H230V18H300V10H366M800 26H570V18H500V10H434M380 16L400 2L420 16L400 30Z"/></svg><img class="reel-key-art" src="/assets/tas-home-title.jpg" width="1200" height="675" fetchpriority="high" alt="Batman: The Animated Series；黑色背景上的蝙蝠侠与红色圆形"><div class="cinema-copy"><h1>蝙蝠侠 · 动画放映室</h1><p class="reel-quote">{esc(info["title"]).replace(chr(10), "<br>")}</p><div class="reel-rule"></div><p class="reel-intro">{esc(info["intro"])}</p><a class="reel-ticket" href="/tas/catalog/">入场 · 浏览分集节目单</a><p class="reel-caption">故事 / 美术 / 声音 / 创作</p></div></div></section>'
         body += '<section class="section cinema-features"><a class="cinema-feature" href="/tas/archive/"><img src="/assets/media/btas-ensemble.jpg" width="900" height="587" alt="经典TAS蝙蝠侠侧面画面" loading="lazy"><div><p class="label">动画档案馆 / BEHIND THE ANIMATION</p><h2>画稿、声音与经典篇章的诞生始末。</h2><p>制作与美术 · 角色配音 · 动画电影 · 漫画与出版 · 配乐档案</p></div></a><a class="cinema-feature cinema-collectibles" href="/tas/collectibles/"><img src="/assets/media/merch-mondo-redux-1.jpg" width="1200" height="1200" alt="Mondo Batman Redux人偶厂商宣传图" loading="lazy"><div><p class="label">屏幕之外 / COLLECTIBLES</p><h2>定格光影：经典造物与实体收藏。</h2><p>人偶与雕像 · 动画蝙蝠车 · 哥谭积木 · 单集衍生桌游</p></div></a></section>'
         body += f'<section class="section programme-intro"><p class="label">本期放映 / OPENING PROGRAMME</p><h2>一卷光影胶片，<br>照见整座哥谭的暗夜。</h2><p>{esc(info["prologue"])}</p></section>'
+        body += BILL_NAV
         body += '<section class="section programme"><div class="programme-heading"><h2>精选节目单</h2><p>BTAS / 精选篇目</p></div>'
         for index, item in enumerate(items[:3]):
             tag = "a" if item["status"] == "详情样板" else "article"
@@ -29,11 +30,11 @@ def home(data, site):
         modern = data["capedCrusader"]
         body += f'<section class="section"><p class="label">延续与再诠释 / MODERN GOTHAM</p><a class="route-card" href="{route(modern)}"><h2>{esc(modern["title"])}</h2><p>{esc(modern["summary"])}</p><span class="fine">系列概览 · 两季二十集节目单</span></a></section>'
         body += f'<section class="section"><a href="{person_url("tas", "voice")}" class="radio-column"><div class="radio-mark" aria-hidden="true"><span>ON AIR</span><strong>KC</strong><small>1955—2022</small></div><div><p class="label">声音专栏 / THE VOICE BEHIND THE MASK</p><h2>{esc(info["conroyTitle"])}</h2><p>{esc(info["conroyText"])}</p><span>凯文·康罗伊 · 动画人物档案</span></div></a></section>'
-        body += '<section class="section programme-tail"><a href="/tas/episodes/nothing-to-fear/"><p class="label">主题放映 / FEAR & WILL</p><h3>恐惧与意志</h3><p>从《Nothing to Fear》看面具下的坚定与脆弱。</p></a><a href="/tas/sources/"><p class="label">放映资料 / SOURCE NOTES</p><h3>片尾署名与制作档案</h3><p>查阅英文原名、制作署名与分集资料出处。</p></a></section>'
+        body += '<section class="section programme-tail"><a href="/tas/programmes/fear/"><p class="label">主题放映 / FEAR & WILL</p><h3>恐惧与意志</h3><p>从《Nothing to Fear》到《Never Fear》，四场放映重访稻草人的实验。</p></a><a href="/tas/sources/"><p class="label">放映资料 / SOURCE NOTES</p><h3>片尾署名与制作档案</h3><p>查阅英文原名、制作署名与分集资料出处。</p></a></section>'
     return shell(data, site, "动画放映室", body, "home")
 
 
-def detail(data, item):
+def detail(data, item, bill_links=""):
     site = item["site"]
     title_block = f'<div class="detail-title"><p class="label">{'<i data-arkham-icon="games"></i>GAME DOSSIER' if site == "arkham" else "EPISODE DOSSIER"} / {"作品档案" if site == "arkham" else "分集档案"}</p><p class="original">{esc(item["original"])}</p><h1>{esc(item["title"])}</h1><p class="lead">{esc(item["summary"])}</p></div>'
     body = f'<div class="section{" episode-feature" if site == "tas" else ""}"><a class="breadcrumb" href="/{site}/catalog/">{"作品档案" if site == "arkham" else "分集目录"}</a>'
@@ -94,6 +95,8 @@ def detail(data, item):
     if item["actorLink"]:
         continuation = "继续阅读相关的作品与表演资料。" if site == "arkham" else "继续阅读动画作品与表演资料。"
         body += f'<section><h2>继续沿着声音阅读</h2><a class="route-card" href="{person_url(site, "works")}"><span class="label">演员档案 / 表演路线</span><h3>凯文·康罗伊：蝙蝠侠之声</h3><p>打开凯文·康罗伊的人物档案，{continuation}</p></a></section>'
+    if bill_links:
+        body += '<section><h2>角色与放映单</h2>' + bill_links + '</section>'
     body += pager(data, item)
     body += '</div></div>'
     return shell(data, site, item["title"], body, "catalog")

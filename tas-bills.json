@@ -1,0 +1,142 @@
+{
+  "characters": {
+    "batman": {
+      "title": "蝙蝠侠",
+      "original": "Batman",
+      "aliases": ["布鲁斯·韦恩", "Bruce Wayne"],
+      "voice": "Kevin Conroy",
+      "frame": "i-am-the-night-01",
+      "summary": "在电视机前追看灰色幽灵的男孩，长大后也成了哥谭孩子口耳相传的故事。",
+      "portrait": "《我是黑夜》让蝙蝠侠独自坐在暗处。披风盖住身体，留下低垂的头和两道白色眼缝。到了《黑暗骑士传奇》，孩子们轮流讲故事，同一副尖耳轮廓一会儿轻巧，一会儿厚重，连他的年龄也随讲述者改变。",
+      "sound": "凯文·康罗伊给社交场合的布鲁斯留出轻快的上扬语调。独处时，布鲁斯的声音又会落回蝙蝠侠的低音区。《梦境之间》里，听他说话就能察觉他对眼前生活的疑虑。",
+      "episodes": ["beware-the-gray-ghost", "i-am-the-night", "perchance-to-dream", "tnba-legends-of-the-dark-knight"]
+    },
+    "robin": {
+      "title": "罗宾与夜翼",
+      "original": "Robin / Nightwing",
+      "aliases": ["迪克·格雷森", "Dick Grayson", "提姆·德雷克", "Tim Drake"],
+      "episodeNames": {
+        "robin-s-reckoning-part-1": ["罗宾", "Robin", "迪克·格雷森", "Dick Grayson"],
+        "robin-s-reckoning-part-2": ["罗宾", "Robin", "迪克·格雷森", "Dick Grayson"],
+        "tnba-sins-of-the-father": ["罗宾", "Robin", "提姆·德雷克", "Tim Drake"],
+        "tnba-animal-act": ["夜翼", "Nightwing", "迪克·格雷森", "Dick Grayson", "罗宾", "Robin", "提姆·德雷克", "Tim Drake"]
+      },
+      "voice": "Loren Lester（迪克） · Mathew Valencia（提姆）",
+      "frame": "robin-s-reckoning-part-2-02",
+      "summary": "一身红衣先后穿在两个少年身上。等提姆问起第一任罗宾，回答他的已经是夜翼。",
+      "portrait": "迪克的罗宾把马戏团的轻盈带上屋顶，红色上衣和黄色披风在夜色里十分醒目。到了 TNBA，夜翼胸前的蓝色鸟翼沿手臂展开，披风消失了。红黑相间的新制服则留给了个头更小的提姆。",
+      "sound": "《旧伤》让两代罗宾坐在一起。马修·瓦伦西亚的提姆急着追问，洛伦·莱斯特的迪克却会停下来，掂量哪些往事值得说出口。",
+      "episodes": ["robin-s-reckoning-part-1", "robin-s-reckoning-part-2", "tnba-sins-of-the-father", "tnba-old-wounds", "tnba-animal-act"]
+    },
+    "freeze": {
+      "title": "急冻人",
+      "original": "Mr. Freeze",
+      "aliases": ["维克多·弗里斯", "Victor Fries"],
+      "voice": "Michael Ansara",
+      "frame": "heart-of-ice-02",
+      "summary": "玻璃罩隔开弗里斯与哥谭的空气，雪花球又把他珍视的生活封进另一层玻璃。",
+      "portrait": "《冰之心》先让一双红色镜片浮在黑暗里。头盔的弧线与雪花球彼此呼应，观众很难从镜片后读到他的表情。到《冰冷慰藉》，黑色装甲占据了更大的画面，红光依旧是辨认他的第一条线索。",
+      "sound": "迈克尔·安萨拉把重音压得很轻，句与句之间留出空白。弗里斯对诺拉说话和向对手发出警告时，音量变化很小，停顿却让两种感情清晰可辨。",
+      "episodes": ["heart-of-ice", "deep-freeze", "tnba-cold-comfort"]
+    },
+    "two-face": {
+      "title": "双面人",
+      "original": "Two-Face",
+      "aliases": ["哈维·丹特", "Harvey Dent"],
+      "voice": "Richard Moll",
+      "frame": "two-face-part-1-01",
+      "summary": "在那枚硬币出现以前，布鲁斯已经认识了哈维。他们一起出席庆典，也会在病床前相见。",
+      "portrait": "《双面人》上篇把哈维放在竞选场合的灯光下，闪电忽然把脸割成明暗两半。下篇里，对半分开的西装和掌心的硬币把这道分界带到了每一次行动中。",
+      "sound": "理查德·莫尔在同一段对话里来回切换。检察官说话时吐字圆润，怒意涌上来时，喉音变粗，连一句话的节奏也被打断。",
+      "episodes": ["pretty-poison", "two-face-part-1", "two-face-part-2", "second-chance", "tnba-sins-of-the-father"]
+    },
+    "joker": {
+      "title": "小丑",
+      "original": "The Joker",
+      "aliases": ["Joker"],
+      "voice": "Mark Hamill",
+      "frame": "the-laughing-fish-03",
+      "summary": "从圣诞电视节目到鱼市里的商标纠纷，小丑总能为自己找到舞台，也总要给蝙蝠侠留一个座位。",
+      "portrait": "早期的小丑有鲜红的唇线和一排黄牙，笑容远远就能认出来。TNBA 收掉了红唇，把眼睛画成深黑的凹洞，白色瞳孔轻轻一移，笑话的语气就跟着改变。",
+      "sound": "马克·哈米尔常把笑声放在一句话的半途。《小丑的人情》里，他对查理保持着近乎礼貌的语气，什么时候笑、笑多久，都得由他决定。",
+      "episodes": ["christmas-with-the-joker", "joker-s-favor", "the-laughing-fish", "tnba-joker-s-millions", "tnba-mad-love"]
+    },
+    "harley": {
+      "title": "哈莉·奎茵",
+      "original": "Harley Quinn",
+      "aliases": ["哈莉", "哈琳·奎泽尔", "Harleen Quinzel"],
+      "voice": "Arleen Sorkin",
+      "frame": "harley-and-ivy-02",
+      "summary": "离开小丑的舞台，哈莉有自己的搭档、自己的假日，还有一场想独自完成的演出。",
+      "portrait": "红黑菱格把哈莉的动作分成几块鲜明的色面。她在汽车里探身、转头、挥手，帽尖总会慢半拍才跟上。《哈莉的假日》让她换上便装，观众照样能从走路的节奏认出她。",
+      "sound": "阿琳·索金让哈莉的尾音忽高忽低。和毒藤女拌嘴时，两个人几乎抢着说完对方的话。《疯狂的爱》回到诊室，哈琳医生却给来访者留出了很长的说话时间。",
+      "episodes": ["joker-s-favor", "harley-and-ivy", "harley-s-holiday", "tnba-girls-nite-out", "tnba-mad-love"]
+    }
+  },
+  "programmes": {
+    "winter": {
+      "title": "雪花球里的诺拉", "original": "A World Under Glass", "frame": "heart-of-ice-01",
+      "summary": "三次重逢，三种关于失去的选择。弗里斯把什么留在了玻璃罩里？",
+      "characters": ["freeze"],
+      "episodes": [
+        ["heart-of-ice", "从雪花球开始。舞者在玻璃里旋转，弗里斯隔着头盔看她。"],
+        ["deep-freeze", "换一个人来追求永生。有人愿意花尽财富，换取弗里斯赖以生存的身体。"],
+        ["tnba-cold-comfort", "这次被盯上的是别人珍藏的东西。再听弗里斯如何谈论失去。"]
+      ]
+    },
+    "dent": {
+      "title": "硬币落地之前", "original": "Before the Toss", "frame": "two-face-part-2-03",
+      "summary": "从布鲁斯的朋友到哥谭的双面人，四集连起来看，哈维每次遇险都牵动着同一个人。",
+      "characters": ["two-face", "batman"],
+      "episodes": [
+        ["pretty-poison", "先认识恋爱中的哈维。布鲁斯在餐桌旁的位置，很快换到了病床边。"],
+        ["two-face-part-1", "竞选越接近胜利，哈维越难维持公众熟悉的笑容。"],
+        ["two-face-part-2", "硬币替哈维做决定，布鲁斯仍在寻找能和老朋友说话的机会。"],
+        ["second-chance", "一次手术带来了重新开始的可能。等待哈维的人，各自盼望着怎样的结果？"]
+      ]
+    },
+    "partners": {
+      "title": "罗宾长大以后", "original": "Out of the Shadow", "frame": "robin-s-reckoning-part-1-03",
+      "summary": "从马戏团的高空秋千到夜翼的独立行动，跟着迪克看一段师徒关系怎样改变。",
+      "characters": ["robin", "batman"],
+      "episodes": [
+        ["robin-s-reckoning-part-1", "一个熟悉的名字让蝙蝠侠突然要求罗宾退出调查。回忆从这里开始。"],
+        ["robin-s-reckoning-part-2", "两辆车各自驶进夜色。迪克要自己决定怎样面对旧案。"],
+        ["tnba-sins-of-the-father", "镜头转向街头的提姆。另一个少年也走到了蝙蝠侠面前。"],
+        ["tnba-old-wounds", "提姆问出观众的问题。过去由迪克讲述，布鲁斯的沉默也有了另一种含义。"],
+        ["tnba-animal-act", "最后回到马戏团。站在旧友面前的迪克，如今已经有了自己的名字。"]
+      ]
+    },
+    "holiday": {
+      "title": "哥谭的圣诞夜", "original": "Gotham Holidays", "frame": "christmas-with-the-joker-01",
+      "summary": "从一台被劫持的电视机到跨年夜的哥谭街头，两个节日特辑隔着五年遥相呼应。",
+      "characters": ["joker", "harley", "robin"],
+      "episodes": [
+        ["christmas-with-the-joker", "罗宾想在家看电影，小丑却抢走了电视节目。留意这一晚谁最想过个平安夜。"],
+        ["tnba-holiday-knights", "三段短篇从购物季走向新年。狂欢过后，哥谭还有人要值夜班。"]
+      ]
+    },
+    "harley-solo": {
+      "title": "哈莉的独角戏", "original": "Harley Takes the Stage", "frame": "harley-s-holiday-01",
+      "summary": "按登场、结伴、独行、回忆的顺序，把聚光灯慢慢移向哈莉。",
+      "characters": ["harley", "joker"],
+      "episodes": [
+        ["joker-s-favor", "先在小丑的计划里寻找哈莉。短短几句应答，已经能听出她的喜剧节拍。"],
+        ["harley-and-ivy", "毒藤女坐到她身边，笑料变成两个搭档之间的来回接招。"],
+        ["harley-s-holiday", "一件衣服和一次误报，足以把平常的购物日变成一场追逐。"],
+        ["tnba-mad-love", "回到阿卡姆的诊室，重听哈莉讲述这段关系的开端。"]
+      ]
+    },
+    "fear": {
+      "title": "恐惧与意志", "original": "Fear & Will", "frame": "perchance-to-dream-01",
+      "summary": "稻草人先放大恐惧，后来又试着拿走恐惧。两场实验之间，蝙蝠侠靠什么判断危险？",
+      "characters": ["batman", "robin"],
+      "episodes": [
+        ["nothing-to-fear", "恐惧有了父亲的声音，布鲁斯必须回答自己最不愿听到的指责。"],
+        ["fear-of-victory", "把镜头转到赛场。罗宾熟悉的高空动作也开始变得危险。"],
+        ["dreams-in-darkness", "从阿卡姆的病房回望整座城市，蝙蝠侠也难以说服旁人相信自己。"],
+        ["tnba-never-fear", "当危险不再令人害怕，搭档就要承担提醒和阻止的责任。"]
+      ]
+    }
+  }
+}
