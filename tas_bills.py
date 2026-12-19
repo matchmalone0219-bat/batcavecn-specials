@@ -25,12 +25,13 @@ def navigation(links, label):
     return f'<nav class="bill-links" aria-label="{label}">{"".join(links)}</nav>'
 
 
-def episode_list(entries, episodes, cards):
+def episode_list(entries, episodes, cards, *, numbered=True):
     rows = []
     for number, (slug, note) in enumerate(entries, 1):
         item = episodes[slug]
+        position = f'<span class="bill-number">{number:02}</span>' if numbered else ''
         rows.append(
-            f'<li><a href="{route(item)}"><span class="bill-number">{number:02}</span>'
+            f'<li><a href="{route(item)}">{position}'
             f'{image(cards[slug])}<div><span class="label">{esc(item["series"])} · '
             f'{esc(item["airNumber"])}</span><h3>{esc(item["title"])}</h3>'
             f'<span class="fine">{esc(item["original"])}</span>'

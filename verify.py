@@ -846,13 +846,34 @@ assert {gear_url, gear_compare} <= tas_urls
 assert gear_url in parsed['/tas/catalog/'].links and gear_compare in parsed[gear_url].links
 gear_pages = {r['url']: r for r in search if r['url'].startswith(gear_url)}
 assert len(gear_pages) == gear_count
-assert len(equipment['items']) == 17
+assert len(equipment['items']) == 24
 assert sum('compare' in row for row in equipment['items'].values()) == 6
-episode_by_key = {e['id']: e for e in data['episodes'] + data['tnbaEpisodes']}
+episode_by_key = {e['id']: e for e in btas + in_air_order(data['tnbaEpisodes'])}
+shelf = pages['tas/equipment/index.html'].split('<ol class="gear-reel" hidden>', 1)[1].split('</ol>', 1)[0]
+scene_keys = [k for k in broadcast_keys if any(k in item['episodes'] for item in equipment['items'].values())]
+scenes = shelf.split('</li>')[:-1]
+assert len(scenes) == len(scene_keys) == 19
+for key, scene in zip(scene_keys, scenes):
+    episode = episode_by_key[key]
+    assert f'href="{route(episode)}"' in scene
+    assert f'{episode["series"]} · {episode["airNumber"]}' in scene
+    expected_items = [k for k, item in equipment['items'].items() if key in item['episodes']]
+    assert re.findall(r'data-gear="([^"]+)"', scene) == expected_items
 for slug, row in equipment['items'].items():
     path = gear_url + slug + '/'
     html = pages[path.lstrip('/') + 'index.html']
     record = gear_pages[path]
+    assert 'class="bill-number"' not in html
+    for vehicle in row.get('vehicles', []):
+        carrier = gear_url + vehicle + '/'
+        assert carrier in parsed[path].links and path in parsed[carrier].links
+    if 'successor' in row:
+        successor = gear_url + row['successor'] + '/'
+        assert successor + '#evolution' in parsed[path].links and path in parsed[successor].links
+    if 'evolution' in row:
+        assert 'evolution' in parsed[path].ids
+        for title, key, caption in row['evolution']:
+            assert title in html and caption in html and equipment['assets'][key]['file'] in html
     assert path in parsed[gear_url].links and record['site'] == 'tas'
     assert record['summary'] == row['summary'] and record['original'] == row['original']
     assert set(row['aliases']) <= set(record['tags'])

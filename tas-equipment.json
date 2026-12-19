@@ -1,9 +1,15 @@
 {
   "items": {
     "batmobile": {
-      "title": "蝙蝠车", "original": "Batmobile", "group": "载具", "aliases": ["蝙蝠战车"],
+      "title": "蝙蝠车", "original": "Batmobile", "group": "载具", "aliases": ["蝙蝠战车", "蝙蝠车造型沿革", "厄尔·库珀", "Earl Cooper"],
       "summary": "低矮的车灯掠过路面。引擎盖下的秘密，得等车开进厄尔·库珀的修理间才能看清。",
       "note": "片头先给车灯一个特写，再让整辆车冲出隧道。到了《机械师》，这辆跑得比谁都快的车停在了修理间。厄尔和女儿能接触到的每一处机关，也成了企鹅人动手脚的机会。",
+      "evolution": [
+        ["雪夜旧车", "first-car", "两盏圆灯高高架起，车头中间的尖角向下探出。"],
+        ["库珀的草图", "car-sketch", "车灯收进格栅两侧，尾翼的折线从后轮上方挑起。"],
+        ["新车揭幕", "car-reveal", "罩布落下，车顶几乎只到厄尔的腰间。"],
+        ["TNBA 改款", "new-batmobile-01", "轮拱向前伸出，掠过街角时，车头像一对尖锐的黑翼。"]
+      ],
       "images": ["batmobile-11", "batmobile-18", "batmobile-05", "t21-car", "t03-car"],
       "characters": ["batman", "robin", "penguin"], "places": ["batcave"],
       "episodes": {
@@ -20,9 +26,10 @@
       "title": "蝙蝠翼", "original": "Batwing", "group": "载具", "aliases": ["Batplane", "蝙蝠战机", "蝙蝠飞机"],
       "summary": "从地面望去，机翼在夜空里划出黑色弧线。靠近目标时，机腹下还会伸出一只机械爪。",
       "note": "蝙蝠翼能把搜寻范围从哥谭的屋顶一路延伸到荒漠。阿尔弗雷德也坐过驾驶席，跟机载电脑争论该在哪里降落。布鲁斯·蒂姆和谢恩·波因德克斯特画出的机翼占去了机身两侧的大部分空间，拉塞尔·钟用一线亮色标出座舱。",
-      "images": ["t21-wing", "batplane-07", "new-batplane-08"],
+      "images": ["t21-wing", "batplane-07", "wing-claw", "new-batplane-08"],
       "characters": ["batman", "alfred", "robin"], "places": ["batcave"],
       "episodes": {
+        "feat-of-clay-part-1": "蝙蝠翼从上方截住贝尔的车。机翼之间伸出一只机械爪，追逐变成了空中的问话。",
         "the-forgotten": "布鲁斯失去音讯。阿尔弗雷德登上蝙蝠翼，循着线索飞向远离市区的矿场。",
         "terror-in-the-sky": "追踪从积雪的街面转到半空，蝙蝠翼接替了摩托车的位置。",
         "blind-as-a-bat": "戴上感应头盔，蝙蝠侠驾驶蝙蝠翼追踪被企鹅人劫走的武装直升机。",
@@ -70,7 +77,10 @@
       "note": "短程侦察时，蝙蝠侠可以带着折叠的滑翔翼登上高处，再借高度滑向目标。近景能看清握杆与支架，镜头一拉远，月亮前只剩一只张开翅膀的黑蝙蝠。",
       "images": ["batglider-05", "batglider-01"],
       "characters": ["batman"], "places": ["batcave"],
-      "episodes": {"heart-of-steel-part-1": "追查高科技窃案时，蝙蝠侠从高处展开滑翔翼，悄悄接近目标。"}
+      "episodes": {
+        "heart-of-steel-part-1": "追查高科技窃案时，蝙蝠侠从高处展开滑翔翼，悄悄接近目标。",
+        "the-mechanic": "蝙蝠侠和罗宾的座椅各藏有一副滑翔翼。两片黑影在夜色里并肩滑过。"
+      }
     },
     "nightcycle": {
       "title": "夜翼摩托", "original": "Nightcycle", "group": "载具", "aliases": ["夜翼机车", "迪克·格雷森", "摩托车"],
@@ -80,6 +90,15 @@
       "characters": ["robin", "catwoman"], "places": ["harbor"],
       "episodes": {"tnba-you-scratch-my-back": "从迪克在摩托旁忙碌的片刻，到他与猫女联手查走私，曾经的罗宾有了自己的办案习惯。"},
       "related": "batcycle"
+    },
+    "early-batmobile": {
+      "successor": "batmobile", "title": "早期蝙蝠车", "original": "Early Batmobile", "group": "载具",
+      "aliases": ["旧蝙蝠车", "初代蝙蝠车", "厄尔·库珀", "Earl Cooper", "Original Batmobile"],
+      "summary": "雪落在两盏圆灯之间。厄尔·库珀初遇蝙蝠侠时，停在路边的车还有一道高高的前格栅。",
+      "note": "《机械师》的回忆段落几乎褪去了颜色。雪花掠过车头，两盏圆灯、分开的翼子板和中间的尖角格外醒目。等厄尔拿出新车的图纸，车头压低了，车轮也渐渐藏进了车身。后来那辆冲出蝙蝠洞的长车，就从这里开始成形。",
+      "images": ["first-car", "car-sketch", "car-plans", "car-reveal"],
+      "characters": ["batman"], "places": [],
+      "episodes": {"the-mechanic": "修车间里的厄尔回想起那个雪夜，也想起自己怎样接下了为蝙蝠侠造车的委托。"}
     },
     "batsuit": {
       "title": "蝙蝠战衣", "original": "Batsuit", "group": "随身装备", "aliases": ["蝙蝠装", "披风", "头罩", "制服"],
@@ -177,6 +196,45 @@
       "characters": ["batman", "joker", "bullock"], "places": [],
       "episodes": {"the-laughing-fish": "追查小丑的笑脸鱼时，蝙蝠侠循着线索进入水族馆，亮起手电搜寻布洛克。"}
     },
+    "jet-turbine": {
+      "title": "蝙蝠车喷气推进器", "original": "Batmobile Jet Turbine", "group": "载具装置",
+      "aliases": ["涡轮引擎", "喷气引擎", "尾喷口", "加速器", "Jet Engine", "Afterburner"],
+      "summary": "两片尾翼之间，一个圆形喷口亮了起来。车还没驶出洞口，地面已经被映成了橙色。",
+      "note": "《皮翼之下》把出车拆成几个短镜头。布鲁斯坐进驾驶舱，车尾喷出火光，下一眼看见的已是迎面而来的车灯。到了《机械师》，镜头从正后方盯着同一个喷口。驾驶席上的两个人都想让车慢下来，火光却越烧越亮。",
+      "images": ["turbine-start", "turbine-rear"],
+      "vehicles": ["batmobile"], "characters": ["batman", "robin", "penguin"], "places": ["batcave"],
+      "episodes": {
+        "on-leather-wings": "调查实验室遇袭案之前，蝙蝠侠从洞中出发。喷口的光先照亮车尾，再沿着地面铺开。",
+        "the-mechanic": "蝙蝠车失去控制，喷口朝着镜头亮起。蝙蝠侠与罗宾得弄清是谁在操纵车速。"
+      }
+    },
+    "ejection-seats": {
+      "title": "弹射座椅", "original": "Ejection Seats", "group": "载具装置",
+      "aliases": ["蝙蝠车弹射座椅", "逃生座椅", "弹射滑翔翼", "Ejector Seat"],
+      "summary": "座舱盖飞离车顶。等镜头移到哥谭上空，蝙蝠车里的两名乘员各自撑开了一副黑翼。",
+      "note": "蝙蝠车的驾驶席和乘客席都配有折叠滑翔翼。《机械师》先拍座舱里的两张脸，再把两个人缩成夜空中并排的剪影。近景里能看清蝙蝠侠握着横杆，身后的翼面已经完全展开。",
+      "images": ["seat-launch", "seat-glide", "seat-close"],
+      "vehicles": ["batmobile", "glider"], "characters": ["batman", "robin"], "places": [],
+      "episodes": {"the-mechanic": "车轮离开路面的一刻，座舱盖向上翻起。接下来的远景里，两副滑翔翼各自接住一名乘员。"}
+    },
+    "batwing-claw": {
+      "title": "蝙蝠翼机械爪", "original": "Batwing Mechanical Claw", "group": "载具装置",
+      "aliases": ["机腹机械爪", "机械臂", "机械夹爪", "Batplane Claw", "雷蒙德·贝尔", "Raymond Bell"],
+      "summary": "从空中俯瞰，一辆蓝色小车恰好夹在两片黑翼之间。下一次伸出夹爪时，它只扣住了一只手腕。",
+      "note": "蝙蝠侠追问雷蒙德·贝尔那晚发生了什么。隔着一层座舱玻璃，他连坐姿都不用改变，贝尔却已经悬在哥谭湾上空。每当蝙蝠翼压低机头，水面就朝贝尔迎上来，问话的节奏全掌握在驾驶员手里。",
+      "images": ["wing-claw", "wing-car"],
+      "vehicles": ["batwing"], "characters": ["batman", "clayface"], "places": ["harbor"],
+      "episodes": {"feat-of-clay-part-1": "为了查清卢修斯·福克斯遇袭案，蝙蝠侠驾机截住贝尔，把这场问话带到了海湾上空。"}
+    },
+    "tire-studs": {
+      "title": "蝙蝠摩托防滑钉", "original": "Batcycle Tire Studs", "group": "载具装置",
+      "aliases": ["雪地轮胎", "防滑轮胎", "轮胎钉", "雪地钉胎", "Studded Tires"],
+      "summary": "车灯还没照亮雪地，前轮边缘的一枚小钉已经闪了一下。",
+      "note": "《空中惊魂》给前轮留了一个很近的镜头。轮胎外缘多出一排细短的金属钉，画面里只有一枚反着光。等到蝙蝠侠俯身冲进雪地，前轮已经被飞雪遮住，观众却知道车轮靠什么咬住路面。",
+      "images": ["cycle-studs", "cycle-tire", "batcycle-09"],
+      "vehicles": ["batcycle"], "characters": ["batman", "man-bat"], "places": [],
+      "episodes": {"terror-in-the-sky": "飞行怪物从哥谭上空掠过。蝙蝠侠先让轮胎上的防滑钉伸出来，再沿着积雪的街道追赶。"}
+    },
     "batcomputer": {
       "title": "蝙蝠电脑", "original": "Batcomputer", "group": "支援设施", "aliases": ["Bat Computer", "蝙蝠计算机", "蝙蝠洞电脑"],
       "summary": "一小块刺青也能成为检索线索。蝙蝠洞的屏幕上，一排排图案等待比对。",
@@ -187,6 +245,24 @@
         "on-leather-wings": "蝙蝠侠把夜间录下的声音带回洞中分析，试着从叫声里辨认飞行怪物。",
         "read-my-lips": "追查疤面的团伙时，蝙蝠侠把纹身当成索引，在犯罪档案里缩小搜寻范围。"
       }
+    },
+    "robin-display": {
+      "title": "罗宾战衣陈列柜", "original": "Robin Suit Display Case", "group": "支援设施",
+      "aliases": ["罗宾制服", "玻璃展柜", "战衣柜", "提姆·德雷克", "Tim Drake", "Robin Costume"],
+      "summary": "提姆把手贴上玻璃。眼罩悬在领口上方，红色制服胸前的字母 R 正好和他视线齐平。",
+      "note": "蝙蝠洞大半隐在黑暗里，只有这座陈列柜从头到脚亮着。提姆走近时，玻璃把他的脸和制服隔在两侧。等镜头拉远，空着的眼罩、垂下的披风和一双长靴，刚好拼出一个和他差不多高的身影。",
+      "images": ["robin-case", "robin-case-wide"],
+      "characters": ["robin", "alfred", "batman"], "places": ["batcave"],
+      "episodes": {"tnba-sins-of-the-father": "第一次来到蝙蝠洞，提姆在一套罗宾制服前停下脚步，阿尔弗雷德就在不远处。"}
+    },
+    "medical-bay": {
+      "title": "蝙蝠洞急救台", "original": "Batcave Medical Station", "group": "支援设施",
+      "aliases": ["急救站", "医疗区", "治疗台", "医疗台", "医务室", "First Aid", "Medical Bay"],
+      "summary": "工作灯下摆着绷带和器材。蝙蝠侠还穿着战衣，阿尔弗雷德已经俯身替他处理伤口。",
+      "note": "提姆刚来到蝙蝠洞，迎接他的是穿着晚礼服的阿尔弗雷德。镜头转到急救台上，披风的一角从台边垂下，旁边摆着台灯、瓶子和几卷绷带。平日从后方接应布鲁斯的人，此刻站在画面正中。",
+      "images": ["medical-bay", "tim-arrival"],
+      "characters": ["alfred", "batman", "robin"], "places": ["batcave"],
+      "episodes": {"tnba-sins-of-the-father": "阿尔弗雷德一边照看受伤的蝙蝠侠，一边还得招呼跟着回到洞里的小客人。"}
     },
     "bat-signal": {
       "title": "蝙蝠信号灯", "original": "Bat-Signal", "group": "支援设施", "aliases": ["蝙蝠灯", "探照灯", "Bat Signal", "Batsignal"],
@@ -275,7 +351,7 @@
       "file": "equipment/batplane-07.jpg",
       "width": 640,
       "height": 480,
-      "alt": "蝙蝠翼的机械爪在机腹下张开",
+      "alt": "蝙蝠翼贴近高处的管道，尾部亮起一线橙光",
       "credit": "DC / Warner Bros. · The World’s Finest",
       "sourcePage": "https://dcanimated.com/btas/bios/batman-the-animated-series-batplane/",
       "imageUrl": "https://dcanimated.com/WF/batman/btas/bios/batplane/07.jpg",
@@ -490,6 +566,176 @@
       "sourcePage": "https://dcanimated.com/btas/batman-the-animated-series-episodes/batman-the-animated-series-episode-001-on-leather-wings/",
       "imageUrl": "https://dcanimated.com//WF/batman/btas/episodes/onleatherwings/54.jpg",
       "sha256": "ac73fd45a6e164451e7789d14e2184985f46170b0c91c26420c72e96f341d17e"
+    },
+    "first-car": {
+      "file": "equipment/first-car.jpg",
+      "width": 640,
+      "height": 480,
+      "alt": "雪中的旧蝙蝠车，圆形车灯分列在高耸的前格栅两旁",
+      "credit": "DC / Warner Bros. · The World’s Finest",
+      "sourcePage": "https://dcanimated.com/btas/bios/batman-the-animated-series-batmobile/",
+      "imageUrl": "https://dcanimated.com/WF/batman/btas/bios/batmobile/23.jpg",
+      "sha256": "27fca7772a2cef71f66bd13f17208f4eeb0082475478ac286a6442156b7c1587"
+    },
+    "car-sketch": {
+      "file": "equipment/car-sketch.jpg",
+      "width": 640,
+      "height": 480,
+      "alt": "厄尔的设计草图里，车头与两侧翼子板连成一条低矮的曲线",
+      "credit": "DC / Warner Bros. · The World’s Finest",
+      "sourcePage": "https://dcanimated.com/btas/bios/batman-the-animated-series-batmobile/",
+      "imageUrl": "https://dcanimated.com/WF/batman/btas/bios/batmobile/24.jpg",
+      "sha256": "2b1ddb6e84b14381b78fe8cae5b628753640df84cacfe0cec48a58820fc2ccfa"
+    },
+    "car-plans": {
+      "file": "equipment/car-plans.jpg",
+      "width": 640,
+      "height": 480,
+      "alt": "图纸将蝙蝠车的侧面、内部结构和俯视图排在一页上",
+      "credit": "DC / Warner Bros. · The World’s Finest",
+      "sourcePage": "https://dcanimated.com/btas/bios/batman-the-animated-series-batmobile/",
+      "imageUrl": "https://dcanimated.com/WF/batman/btas/bios/batmobile/26.jpg",
+      "sha256": "4758d54b410ccd9464a88f48796ec28fcab9ab81bd3716afdc3d5b9b082339d0"
+    },
+    "car-reveal": {
+      "file": "equipment/car-reveal.jpg",
+      "width": 640,
+      "height": 480,
+      "alt": "厄尔揭开罩布，交给蝙蝠侠的新车露出宽阔的格栅",
+      "credit": "DC / Warner Bros. · The World’s Finest",
+      "sourcePage": "https://dcanimated.com/btas/bios/batman-the-animated-series-batmobile/",
+      "imageUrl": "https://dcanimated.com/WF/batman/btas/bios/batmobile/27.jpg",
+      "sha256": "1291899e147a5fda60fd6bb79ca368ff5b32349710894974191a8786cb423c44"
+    },
+    "turbine-start": {
+      "file": "equipment/turbine-start.jpg",
+      "width": 640,
+      "height": 480,
+      "alt": "车尾的圆形喷口亮起，火光映出两片竖起的尾翼",
+      "credit": "DC / Warner Bros. · The World’s Finest",
+      "sourcePage": "https://dcanimated.com/btas/bios/batman-the-animated-series-batmobile/",
+      "imageUrl": "https://dcanimated.com/WF/batman/btas/bios/batmobile/04.jpg",
+      "sha256": "92f17520458d284d73249de5ddf424df671252db57023b55ae0a455d58ec9222"
+    },
+    "turbine-rear": {
+      "file": "equipment/turbine-rear.jpg",
+      "width": 640,
+      "height": 480,
+      "alt": "正后方看去，明亮的喷口位于两侧排气管之间",
+      "credit": "DC / Warner Bros. · The World’s Finest",
+      "sourcePage": "https://dcanimated.com/WF/batman/btas/episodes/mechanic/",
+      "imageUrl": "https://dcanimated.com/WF/batman/btas/episodes/mechanic/23.jpg",
+      "sha256": "92df08ab15f74627eef988b46b01e8727cfdc4109785a6fcc49c20d35fdb5b05"
+    },
+    "seat-launch": {
+      "file": "equipment/seat-launch.jpg",
+      "width": 640,
+      "height": 480,
+      "alt": "蝙蝠车跃出高处，座舱盖飞离车身",
+      "credit": "DC / Warner Bros. · The World’s Finest",
+      "sourcePage": "https://dcanimated.com/btas/bios/batman-the-animated-series-batmobile/",
+      "imageUrl": "https://dcanimated.com/WF/batman/btas/bios/batmobile/31.jpg",
+      "sha256": "4dd82456a4b93e29bf59ae375b78a1b694ddd1fee327aa90a98cf40a481e0c8a"
+    },
+    "seat-glide": {
+      "file": "equipment/seat-glide.jpg",
+      "width": 640,
+      "height": 480,
+      "alt": "哥谭上空并排展开两副蝙蝠状滑翔翼",
+      "credit": "DC / Warner Bros. · The World’s Finest",
+      "sourcePage": "https://dcanimated.com/WF/batman/btas/episodes/mechanic/",
+      "imageUrl": "https://dcanimated.com/WF/batman/btas/episodes/mechanic/26.jpg",
+      "sha256": "d561c7062464528601390d1de046931e7869c9f0ee1882881bb726a2340e41a7"
+    },
+    "seat-close": {
+      "file": "equipment/seat-close.png",
+      "width": 1440,
+      "height": 1080,
+      "alt": "滑翔翼下，蝙蝠侠双手握住横杆",
+      "credit": "DC / Warner Bros. · The World’s Finest",
+      "sourcePage": "https://dcanimated.com/WF/batman/btas/episodes/mechanic/",
+      "imageUrl": "https://dcanimated.com/WF/batman/btas/episodes/mechanic/27.jpg",
+      "sha256": "abdd98b420be0a21f064fc64d95812cfa564b5de63f54391861943444cc57436"
+    },
+    "wing-car": {
+      "file": "equipment/wing-car.png",
+      "width": 1436,
+      "height": 1080,
+      "alt": "从上方看，蝙蝠翼两翼之间的机械装置托着一辆蓝色小车",
+      "credit": "DC / Warner Bros. · The World’s Finest",
+      "sourcePage": "https://dcanimated.com/btas/batman-the-animated-series-episodes/batman-the-animated-series-episode-020-feat-of-clay-part-1/",
+      "imageUrl": "https://dcanimated.com//WF/batman/btas/episodes/featofclayp1/86.jpg",
+      "sha256": "47c3631d4afdb541f89920cc72a359f4ec1610a0ca1943275f714ebc37b3ea8e"
+    },
+    "wing-claw": {
+      "file": "equipment/wing-claw.png",
+      "width": 1436,
+      "height": 1080,
+      "alt": "蝙蝠翼伸出的金属夹爪扣住贝尔的手腕，身后是敞开的车门",
+      "credit": "DC / Warner Bros. · The World’s Finest",
+      "sourcePage": "https://dcanimated.com/btas/batman-the-animated-series-episodes/batman-the-animated-series-episode-020-feat-of-clay-part-1/",
+      "imageUrl": "https://dcanimated.com//WF/batman/btas/episodes/featofclayp1/88.jpg",
+      "sha256": "5fb6e6e6f40c79d9396b1f7fb9d40ded031b7d214bceefbd34fd51c6d4f626c4"
+    },
+    "cycle-studs": {
+      "file": "equipment/cycle-studs.jpg",
+      "width": 640,
+      "height": 480,
+      "alt": "摩托车的前轮特写，轮胎上的金属钉反射出一道亮光",
+      "credit": "DC / Warner Bros. · The World’s Finest",
+      "sourcePage": "https://dcanimated.com/btas/bios/batman-the-animated-series-batcycle/",
+      "imageUrl": "https://dcanimated.com/WF/batman/btas/bios/batcycle/07.jpg",
+      "sha256": "cb553e33f1a2bbe141104595312fc9aad83b1997a9869c41c9d44f1cf3acdb1f"
+    },
+    "cycle-tire": {
+      "file": "equipment/cycle-tire.jpg",
+      "width": 640,
+      "height": 480,
+      "alt": "蝙蝠摩托靠墙停放，前轮露出一排防滑钉",
+      "credit": "DC / Warner Bros. · The World’s Finest",
+      "sourcePage": "https://dcanimated.com/btas/bios/batman-the-animated-series-batcycle/",
+      "imageUrl": "https://dcanimated.com/WF/batman/btas/bios/batcycle/08.jpg",
+      "sha256": "e006b05c235854624c34f930f189bd35cccffe9583a553c0d25523f6bd86b214"
+    },
+    "robin-case": {
+      "file": "equipment/robin-case.png",
+      "width": 1436,
+      "height": 1080,
+      "alt": "提姆把手贴在玻璃上，面前是红黑相间的罗宾制服",
+      "credit": "DC / Warner Bros. · The World’s Finest",
+      "sourcePage": "https://dcanimated.com/tnba/tnba-episodes/tnba-ep-02sinsofthefather/",
+      "imageUrl": "https://dcanimated.com/WF/batman/tnba/episodes/02sinsofthefather/47.jpg",
+      "sha256": "efcb67de0cf2e84f198c681f9b392c1f68e26ee95187e3ca10386b3b2e6d66a7"
+    },
+    "robin-case-wide": {
+      "file": "equipment/robin-case-wide.png",
+      "width": 1436,
+      "height": 1080,
+      "alt": "蝙蝠洞中，陈列柜的冷光照出罗宾的眼罩、披风和长靴",
+      "credit": "DC / Warner Bros. · The World’s Finest",
+      "sourcePage": "https://dcanimated.com/tnba/tnba-episodes/tnba-ep-02sinsofthefather/",
+      "imageUrl": "https://dcanimated.com/WF/batman/tnba/episodes/02sinsofthefather/48.jpg",
+      "sha256": "19386494beeb323b893420789bd164c7eec6eaf3303825471b65878a9d9b86c0"
+    },
+    "medical-bay": {
+      "file": "equipment/medical-bay.png",
+      "width": 1436,
+      "height": 1080,
+      "alt": "阿尔弗雷德俯身照料躺在急救台上的蝙蝠侠，工作灯照着一旁的器材",
+      "credit": "DC / Warner Bros. · The World’s Finest",
+      "sourcePage": "https://dcanimated.com/tnba/tnba-episodes/tnba-ep-02sinsofthefather/",
+      "imageUrl": "https://dcanimated.com/WF/batman/tnba/episodes/02sinsofthefather/45.jpg",
+      "sha256": "469a3e34fb30723078b615ada350c76d592cf3f2a1b618ec8815fbb71eb3e50e"
+    },
+    "tim-arrival": {
+      "file": "equipment/tim-arrival.png",
+      "width": 1436,
+      "height": 1080,
+      "alt": "提姆坐在座位上向阿尔弗雷德抬手示意",
+      "credit": "DC / Warner Bros. · The World’s Finest",
+      "sourcePage": "https://dcanimated.com/tnba/tnba-episodes/tnba-ep-02sinsofthefather/",
+      "imageUrl": "https://dcanimated.com/WF/batman/tnba/episodes/02sinsofthefather/43.jpg",
+      "sha256": "9554e80dd1a7a61f9809eeacff65a341ade380055a31b6f0be717ad622d790cf"
     }
   }
 }
