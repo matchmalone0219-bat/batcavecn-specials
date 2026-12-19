@@ -1,5 +1,5 @@
 """Assemble page routes and the search index without writing output."""
-from render_common import esc, route, cards, sources, tas_catalog, image_gallery
+from render_common import episode_credits, credit_terms, esc, route, cards, sources, tas_catalog, image_gallery
 from site_layout import shell, SEARCH_OPTIONS
 from content_pages import home, detail, caped_series
 from arkham_ui import arkham_screen, arkham_catalog
@@ -22,6 +22,7 @@ def gates(intro, compact=False):
 
 def render_pages(data):
     pages = {}
+    credits = episode_credits(data)
     for site in ("arkham", "tas"):
         info = data["sites"][site]
         pages[f"{site}/index.html"] = home(data, site)
@@ -29,7 +30,7 @@ def render_pages(data):
         detail_count = sum(e["status"] == "详情样板" for e in data["episodes"])
         tnba_count = sum(e["status"] == "详情样板" for e in data["tnbaEpisodes"])
         note = "按原作年份排列；移植与合集不计为新故事。" if site == "arkham" else f"BTAS · 85集，其中{detail_count}篇分集导读；TNBA · 24集，其中{tnba_count}篇分集导读。两份目录按各自的The World’s Finest指南编号排列，动画电影单独编目。"
-        pages[f"{site}/catalog/index.html"] = shell(data, site, "作品档案" if site == "arkham" else "分集目录", f'<section class="section"><p class="label">ARCHIVE INDEX</p><h1>{"作品档案" if site == "arkham" else "分集目录"}</h1><p class="lead">{note}</p>{tas_catalog(data) if site == "tas" else chr(60) + 'div class="grid">' + cards(items, True) + '</div>'}</section>', "catalog")
+        pages[f"{site}/catalog/index.html"] = shell(data, site, "作品档案" if site == "arkham" else "分集目录", f'<section class="section"><p class="label">ARCHIVE INDEX</p><h1>{"作品档案" if site == "arkham" else "分集目录"}</h1><p class="lead">{note}</p>{tas_catalog(data, credits) if site == "tas" else chr(60) + 'div class="grid">' + cards(items, True) + '</div>'}</section>', "catalog")
         pages[f"{site}/sources/index.html"] = shell(data, site, "资料来源", f'<section class="section"><p class="label">{'<i data-arkham-icon="sources"></i>' if site == "arkham" else ""}SOURCES / EDITORIAL NOTES</p><h1>参考资料与文献出处</h1><p class="lead">收录官方发行公告、主创访谈实录与考据文献，提供系统化的查证索引。</p>{sources(data, {sid for i in items + [data["person"]] + ([data["capedCrusader"]] if site == "tas" else []) for sid in i["sources"]})}</section>', "sources")
         pages[f"{site}/gallery/index.html"] = shell(data, site, "图片资料", f'<section class="section"><p class="label">{'<i data-arkham-icon="gallery"></i>' if site == "arkham" else ""}IMAGE ARCHIVE</p><h1>图片资料</h1><p class="lead">按作品收录的高清截图、艺术设定原画与官方宣传图。</p>' + image_gallery(site) + '</section>', "gallery")
         search_placeholder, extra_scope = SEARCH_OPTIONS[site]
@@ -63,7 +64,7 @@ def render_pages(data):
     for site in ("arkham", "tas"):
         pages[f"{site}/sources/index.html"] = pages[f"{site}/sources/index.html"].replace("</main>", merch_sources[site] + "</main>")
         pages[f"{site}/gallery/index.html"] = pages[f"{site}/gallery/index.html"].replace("</main>", merch_galleries[site] + "</main>")
-    index = [{"title": i["title"], "original": i["original"], "summary": i["summary"], "tags": i["tags"], "site": i["site"], "status": "作品档案" if i["site"] == "arkham" else ("系列档案" if i["id"] == "caped-crusader" else "分集导读" if i["status"] == "详情样板" else "分集条目"), "url": route(i)} for i in data["games"] + data["episodes"] + data["tnbaEpisodes"] + [data["capedCrusader"]]]
+    index = [{"title": i["title"], "original": i["original"], "summary": i["summary"], "tags": credit_terms(i, credits[i["id"]]) if i["id"] in credits else i["tags"], "site": i["site"], "status": "作品档案" if i["site"] == "arkham" else ("系列档案" if i["id"] == "caped-crusader" else "分集导读" if i["status"] == "详情样板" else "分集条目"), "url": route(i)} for i in data["games"] + data["episodes"] + data["tnbaEpisodes"] + [data["capedCrusader"]]]
     index.append({"title": data["person"]["title"], "original": data["person"]["original"], "summary": data["person"]["intro"], "tags": ["蝙蝠侠之声", "Kevin Conroy", "共同演员"], "site": "shared", "status": "人物档案", "url": "/#kevin-conroy"})
     index.extend(tas_records)
     index.extend(merch_records)

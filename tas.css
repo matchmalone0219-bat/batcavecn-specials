@@ -351,9 +351,7 @@
 .episode-filter label{display:block;margin-bottom:8px;font-size:14px}
 .episode-filter input[type=search],.episode-filter select{width:100%;padding:12px;border:1px solid #97846c;background:#f8f0df;color:#292426;font-size:16px}
 .episode-filter input::placeholder{color:#716353}
-.episode-filter .episode-guided{display:flex;align-items:center;gap:10px;margin:0}
-.episode-filter input[type=checkbox]{flex:none;width:20px;height:20px;accent-color:#9e3536}
-.episode-filter button{justify-self:end;padding:10px 16px;background:transparent;border:1px solid #97846c;color:#87393a;font-size:14px;cursor:pointer}
+.episode-filter button{grid-column:1/-1;justify-self:start;padding:10px 16px;background:transparent;border:1px solid #97846c;color:#87393a;font-size:14px;cursor:pointer}
 .episode-credit-filter{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0;padding:18px 0 0;border:0;border-top:1px solid #c9b796;min-width:0}
 .episode-credit-filter legend{float:left;grid-column:1/-1;width:100%;padding:0;margin:0 0 2px;font-size:12px;letter-spacing:.08em;color:#655647}
 .episode-register .episode-credits{margin:8px 0 0;font-size:13px;line-height:1.6;color:#4f4339}

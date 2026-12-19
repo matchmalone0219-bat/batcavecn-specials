@@ -351,7 +351,6 @@ function episodeCatalogPage() {
   if (!form) return;
   const query = form.querySelector('#episode-query');
   const series = form.querySelector('#episode-series');
-  const guided = form.querySelector('#episode-guided');
   const credits = [...form.querySelectorAll('[data-credit]')];
   const rows = [...document.querySelectorAll('[data-episode]')];
   const groups = [...document.querySelectorAll('[data-episode-series]')];
@@ -361,7 +360,6 @@ function episodeCatalogPage() {
     let count = 0;
     rows.forEach(row => {
       const matches = (series.value === 'all' || row.dataset.series === series.value) &&
-        (!guided.checked || row.dataset.guided === 'true') &&
         credits.every(select => select.value === 'all' || (row.dataset[select.dataset.credit] || '').split('|').includes(select.value)) &&
         words.every(word => normalise(row.dataset.query).includes(word));
       row.hidden = !matches;
@@ -382,7 +380,7 @@ function episodeCatalogPage() {
   document.querySelectorAll('.episode-series-links a').forEach(link => {
     link.addEventListener('click', event => {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      query.value = ''; guided.checked = false;
+      query.value = '';
       credits.forEach(select => { select.value = 'all'; });
       series.value = link.hash.slice(1).toUpperCase();
       filter();

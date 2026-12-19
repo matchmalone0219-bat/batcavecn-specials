@@ -453,11 +453,21 @@ assert all(r["writer"] and r["director"] and r["studio"] and r["url"].startswith
 catalog = pages["tas/catalog/index.html"]
 for field in ("episode-villain", "episode-writer", "episode-director", "episode-studio"):
     assert f'id="{field}"' in catalog
-assert catalog.count('class="episode-credits"') == 85 and catalog.count("data-villains=") == 85
+assert catalog.count('class="episode-credits"') == 109 and catalog.count("data-villains=") == 109
+assert "episode-guided" not in catalog
+for episode in data["tnbaEpisodes"]:
+    row = catalog.split(f'id="{episode["id"]}"', 1)[1].split('</li>', 1)[0]
+    assert episode["director"] in row and 'data-writers="' in row
+    assert 'data-studio="' in row and 'data-villains="' in row
+freeze = catalog.split('id="tnba-cold-comfort"', 1)[1].split('</li>', 1)[0]
+assert all(word in freeze.split('data-query="')[1].split('"')[0] for word in
+           ("急冻人", "Hilary J. Bader", "Dan Riba", "Koko", "Dong Yang", "TNBA", "003"))
+assert 'data-studio="Koko|Dong Yang"' in freeze
+assert '急冻人 · 3集' in catalog
 assert credits_doc["source"]["url"] not in catalog
 assert credits_doc["source"]["url"].startswith("https://")
 assert not episode_credits["p-o-v"]["villains"] and not episode_credits["tyger-tyger"]["villains"]
-assert '腹语者与疤面 · 4集' in catalog and '疯帽匠 · 2集' in catalog
+assert '腹语者与疤面 · 5集' in catalog and '疯帽匠 · 2集' in catalog
 for episode_id, record in episode_credits.items():
     row = catalog.split(f'id="{episode_id}"', 1)[1].split('</li>', 1)[0]
     for name in record.get("spoilerVillains", []):
