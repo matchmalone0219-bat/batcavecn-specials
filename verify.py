@@ -658,9 +658,27 @@ for group, items in bills.items():
         assert len(set(ids)) == len(ids) >= 2
         assert [link for link in parsed[url].links if link.startswith('/tas/episodes/')] == expected
         assert all(url in parsed[link].links for link in expected)
+        if "design" in item:
+            plate = next(a for a in load_artbook('tas')['images'] if a['id'] == item['design'])
+            assert not plate['spoiler'] and '/assets/media/' + plate['file'] in parsed[url].links
+            assert any(link.startswith('/tas/archive/') and '#artbook-' in link for link in parsed[url].links)
         for key in item.get('characters', []):
             profile = f'/tas/characters/{key}/'
             assert profile in parsed[url].links and url in parsed[profile].links
+# A link in either direction can reveal the solution before the reader opens the spoiler.
+for role, hidden in {
+    'clayface': ['tnba-growing-pains'],
+    'mad-hatter': ['perchance-to-dream', 'the-worry-men', 'tnba-animal-act'],
+}.items():
+    profile = f'/tas/characters/{role}/'
+    for key in hidden:
+        episode = f'/tas/episodes/{key}/'
+        assert profile not in parsed[episode].links and episode not in parsed[profile].links
+        row = catalog.split(f'id="{key}"', 1)[1].split('</li>', 1)[0]
+        keywords = next(r['tags'] for r in search if r['url'] == episode)
+        person = bills['characters'][role]
+        for term in (person['title'], person['original'], *person['aliases']):
+            assert term not in row and term not in keywords, (role, key, term)
 print('PASS: Dark Deco profiles, ordered programmes, search and reciprocal links')
 
 # TAS programme, screening halls and end-credit roster.

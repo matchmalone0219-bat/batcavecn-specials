@@ -2,6 +2,7 @@
 import json
 from collections import defaultdict
 
+from artbook_pages import load as load_artbook, picture
 from render_common import ROOT, esc, route, title_cards
 
 SECTIONS = {
@@ -41,10 +42,38 @@ def load_bills():
     return json.loads((ROOT / "tas-bills.json").read_text())
 
 
+def design_plates(characters):
+    """Reuse the artbook's attribution, chapter links and public illustrations."""
+    wanted = {row["design"] for row in characters.values() if "design" in row}
+    packet = load_artbook("tas")
+    book = packet["book"]
+    images = {row["id"]: row for row in packet["images"] if not row["spoiler"]}
+    plates = {}
+    for chapter in packet["chapters"]:
+        url = chapter["target"] + "#" + chapter["id"]
+        for block in chapter["blocks"]:
+            if block["containsSpoilers"]:
+                continue
+            for key in block["imageIds"]:
+                if key not in wanted:
+                    continue
+                asset = images[key]
+                credit = f'{book["title"]} ({book["year"]})'
+                if asset["creator"]:
+                    credit += " · " + asset["creator"]
+                plates[key] = (
+                    f'<h2>{esc(asset["kind"])}</h2><div class="bill-design">'
+                    f'{picture(asset)}<p class="fine">{esc(credit)}</p>'
+                    f'<a href="{esc(url)}">制作图册 · {esc(block["title"])}</a></div>'
+                )
+    return plates
+
+
 def build_bills(data, shell, bills):
     episodes = {e["id"]: e for e in data["episodes"] + data["tnbaEpisodes"]}
     frames = {a["id"]: a for a in json.loads((ROOT / "episode-media.json").read_text())["assets"]}
     cards = title_cards()
+    plates = design_plates(bills["characters"])
     pages, records = {}, []
     backlinks = defaultdict(list)
 
@@ -82,6 +111,8 @@ def build_bills(data, shell, bills):
                     f'<h2>声音</h2><p class="bill-voice">{esc(item["voice"])}</p>'
                     f'<p>{esc(item["sound"])}</p></div></div>'
                 )
+                if "design" in item:
+                    body += plates[item["design"]]
             else:
                 names = {key: bills["characters"][key]["title"] for key in item["characters"]}
                 related = [bill_link("characters", key, name) for key, name in names.items()]

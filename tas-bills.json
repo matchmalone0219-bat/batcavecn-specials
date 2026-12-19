@@ -137,6 +137,78 @@
       "portrait": "《蝙蝠之影》里，芭芭拉要让远处的人认出那对尖耳朵。《蝙蝠女归来》再把她放到屋顶上，风一吹，披风像一面旗帜向身后展开。到了 TNBA，制服改成黑底，鲜黄的蝙蝠标志和红色长发让她在夜色里一眼可辨。",
       "sound": "梅丽莎·吉尔伯特为早期的芭芭拉留着一股急切，尤其是她得说服别人相信父亲的时候。《女孩之夜》里，塔拉·查伦多夫让蝙蝠女一边向女超人交代现场，一边应付这位新搭档的即兴发挥。如今，轮到她带别人熟悉哥谭了。",
       "episodes": ["shadow-of-the-bat-part-1", "shadow-of-the-bat-part-2", "batgirl-returns", "tnba-sins-of-the-father", "tnba-cold-comfort", "tnba-over-the-edge", "tnba-old-wounds", "tnba-girls-nite-out"]
+    },
+    "alfred": {
+      "title": "阿尔弗雷德",
+      "original": "Alfred Pennyworth",
+      "aliases": ["阿尔弗雷德·潘尼沃斯", "阿尔弗雷德·潘尼沃思", "阿福", "Alfred"],
+      "voice": "Clive Revill（BTAS 早期） · Efrem Zimbalist Jr.（BTAS 后续及 TNBA）",
+      "frame": "tnba-old-wounds-02",
+      "design": "t04-alfred",
+      "summary": "布鲁斯失踪，阿尔弗雷德亲自去找。等到管家回英国探望老朋友，布鲁斯才发现，家里还有一个人也守着秘密。",
+      "portrait": "《旧伤》里，阿尔弗雷德穿着晚礼服，侧过脸听芭芭拉说话。画面只给了他半张脸，一侧眉毛就够他发表意见。模型纸上，画师反复调整眉峰、眼皮和下巴的角度，让他连正襟危坐时也能悄悄挖苦人。",
+      "sound": "《皮翼之下》和《小丑的圣诞节》里，克莱夫·雷维尔用短促的应答接住布鲁斯的吩咐。小埃弗雷姆·津巴利斯特接演后，往往等上一拍才说出妙处。《最后一笑》里，最懂得克制笑意的人突然笑个不停，布鲁斯立刻听出了危险。",
+      "episodes": ["on-leather-wings", "christmas-with-the-joker", "the-last-laugh", "the-underdwellers", "the-forgotten", "eternal-youth", "the-lion-and-the-unicorn", "tnba-old-wounds"]
+    },
+    "gordon": {
+      "title": "戈登局长",
+      "original": "Commissioner Gordon",
+      "aliases": ["詹姆斯·戈登", "吉姆·戈登", "戈登警长", "James Gordon", "Jim Gordon", "James W. Gordon"],
+      "voice": "Bob Hastings",
+      "frame": "the-strange-secret-of-bruce-wayne-02",
+      "design": "t20-gordon",
+      "summary": "警局的同僚要逮捕蝙蝠侠，戈登却愿意先听他说完。多年后，芭芭拉也盼着有人肯这样听父亲说话。",
+      "portrait": "早在 1990 年的提案片模型纸上，戈登就有了长风衣、方眼镜和浓密的胡须。《布鲁斯·韦恩的奇异秘密》把他和蝙蝠侠放在窗边，亮处留给戈登，暗处只见一双尖耳朵。两人谈起案子来，隔着窗框也像隔着一张办公桌。",
+      "sound": "鲍勃·黑斯廷斯让戈登的嗓音带着一点熬夜后的沙哑。平日他会压低声音，给蝙蝠侠留出回答的空当。《危机边缘》开场，同一个声音在台阶上接连发出命令，这回他没打算等老搭档回话。",
+      "episodes": ["on-leather-wings", "the-strange-secret-of-bruce-wayne", "i-am-the-night", "what-is-reality", "shadow-of-the-bat-part-1", "shadow-of-the-bat-part-2", "tnba-holiday-knights", "tnba-over-the-edge"]
+    },
+    "clayface": {
+      "title": "泥脸",
+      "original": "Clayface",
+      "aliases": ["马特·哈根", "马特·哈金", "泥面人", "Matt Hagen", "Matthew Hagen"],
+      "voice": "Ron Perlman",
+      "frame": "mudslide-03",
+      "design": "t15-clay",
+      "summary": "银幕上的马特·哈根永远定格在最好的年纪。银幕外，他能变成任何人，偏偏留不住自己的脸。",
+      "portrait": "《泥流》把哈根昔日的明星形象留在斯特拉的收藏里。再看他眼前的身体，手指刚刚伸出去，边缘就开始往下淌。BTAS 的动作稿让整团泥浆顺着手臂向前冲，TNBA 则把肩膀和腹部画得更圆，站着不动也能看出那副身体有多沉。",
+      "sound": "朗·普尔曼把一个演员对声音的控制留给了哈根。《泥塑之躯》里，哈根还能清楚地安排一句台词的轻重。等到《泥流》里向斯特拉求助，沙哑的气声挤进句子中间，连一次呼吸都显得吃力。",
+      "episodes": ["feat-of-clay-part-1", "feat-of-clay-part-2", "mudslide", "tnba-holiday-knights"]
+    },
+    "mad-hatter": {
+      "title": "疯帽匠",
+      "original": "Mad Hatter",
+      "aliases": ["杰维斯·泰奇", "杰维斯·塔奇", "Jervis Tetch", "The Mad Hatter"],
+      "voice": "Roddy McDowall",
+      "frame": "mad-as-a-hatter-02",
+      "design": "t15-hatter",
+      "summary": "泰奇为爱丽丝安排了一场完美的约会。他能让街上的每个人照着剧本演，却不肯把选择结局的权利留给她。",
+      "portrait": "《疯狂如帽匠》里，白大褂、玫瑰和桌上的照片先把杰维斯留在一间寻常的办公室。等礼帽戴上，突出的门牙和长鼻子就有了童话插画的味道。TNBA 的设计又把身体缩小，帽檐几乎能把整个人罩住。",
+      "sound": "罗迪·麦克道尔念起童谣时，声音会随着韵脚轻快地跳起来。泰奇一着急，客气的称呼还挂在嘴边，话音已经变得尖利。《审判》把他放进七嘴八舌的阿卡姆法庭，那种一板一眼的咬字仍然很好认。",
+      "episodes": ["mad-as-a-hatter", "trial"]
+    },
+    "killer-croc": {
+      "title": "杀手鳄",
+      "original": "Killer Croc",
+      "aliases": ["鳄鱼杀手", "Croc"],
+      "voice": "Aron Kincaid（BTAS） · Brooks Gardner（TNBA）",
+      "frame": "sideshow-02",
+      "design": "t15-croc",
+      "summary": "逃进树林的杀手鳄遇见一群退休的马戏演员。他们看到他的脸，先想到的是给他留个住处。",
+      "portrait": "《复仇旧账》的动作分镜里，杀手鳄像个摔角手，先站稳双脚，再用肩背把对手举起来。《马戏余生》把镜头推到他脸前，一排尖牙挤出了画框。TNBA 拉长双臂，把皮肤换成更鲜明的绿色，连低头走路的姿势都带上了爬行动物的影子。",
+      "sound": "阿伦·金凯德在《马戏余生》里放慢语速，杀手鳄讲起自己的遭遇，连孩子也愿意靠过来听。《鳄鱼之恋》换由布鲁克斯·加德纳出演，娃娃脸兴冲冲地说起两人的未来，他三两句就把话题带回了眼前的买卖。",
+      "episodes": ["vendetta", "almost-got-im", "sideshow", "trial", "bane", "tnba-love-is-a-croc", "tnba-judgment-day"]
+    },
+    "bane": {
+      "title": "贝恩",
+      "original": "Bane",
+      "aliases": ["班恩"],
+      "voice": "Henry Silva",
+      "frame": "bane-03",
+      "design": "t15-bane",
+      "summary": "索恩请贝恩来对付蝙蝠侠。贝恩花时间观察猎物，也顺便估量了一下，雇主的那把椅子值多少钱。",
+      "portrait": "《贝恩》里，沙袋在拳头和肩膀之间来回摆动。黑白分明的背心勾出胸肩的宽度，一根管线把目光引向头罩。《危机边缘》换上大片黑色皮装和铆钉，红色的连接件在暗处格外显眼。",
+      "sound": "亨利·席尔瓦把贝恩的威胁说得很慢。和索恩谈条件时，他有足够的耐心听完报价，再开口给自己定价。到了交手时，那道始终压低的声音突然冲成一声怒吼，听得出他有多不习惯局面脱离掌握。",
+      "episodes": ["bane", "tnba-over-the-edge"]
     }
   },
   "programmes": {
@@ -176,7 +248,7 @@
     "holiday": {
       "title": "哥谭的圣诞夜", "original": "Gotham Holidays", "frame": "christmas-with-the-joker-01",
       "summary": "从一台被劫持的电视机到跨年夜的哥谭街头，两个节日特辑隔着五年遥相呼应。",
-      "characters": ["joker", "harley", "robin", "poison-ivy"],
+      "characters": ["joker", "harley", "robin", "poison-ivy", "alfred", "gordon", "clayface"],
       "episodes": [
         ["christmas-with-the-joker", "罗宾想在家看电影，小丑却抢走了电视节目。留意这一晚谁最想过个平安夜。"],
         ["tnba-holiday-knights", "三段短篇从购物季走向新年。狂欢过后，哥谭还有人要值夜班。"]
@@ -223,6 +295,40 @@
         ["birds-of-a-feather", "企鹅人终于走进了向往的社交圈。餐桌上，谁把这份邀请当了真？"],
         ["house-and-garden", "毒藤女请蝙蝠侠看看她的新家。隔着花园的篱笆，侦探和主人看见了两种生活。"],
         ["riddler-s-reform", "尼格玛把谜题摆上玩具柜台。顾客看见一件新玩具，蝙蝠侠却开始寻找线索。"]
+      ]
+    },
+    "night-watch": {
+      "title": "等他回来的人", "original": "The Night Watch", "frame": "the-laughing-fish-02",
+      "summary": "庄园和警局各有一盏为蝙蝠侠留着的灯。轮到阿尔弗雷德和戈登遇险时，布鲁斯才知道等待有多难。",
+      "characters": ["alfred", "gordon", "batman", "batgirl"],
+      "episodes": [
+        ["the-forgotten", "布鲁斯没有按时回家。阿尔弗雷德走出庄园，沿着少爷留下的痕迹找人。"],
+        ["i-am-the-night", "一次迟到让布鲁斯把戈登的伤全怪在自己身上。这一夜，谁能劝他重新站起来？"],
+        ["shadow-of-the-bat-part-1", "戈登蒙冤，芭芭拉希望父亲信任的那个人能在众目睽睽之下露面。"],
+        ["shadow-of-the-bat-part-2", "女儿披上斗篷，沿着警局内部的线索追查父亲的案子。"],
+        ["the-lion-and-the-unicorn", "最后离开哥谭。阿尔弗雷德在英国失去音讯，这回换布鲁斯动身找人。"]
+      ]
+    },
+    "cast-of-characters": {
+      "title": "谁在替谁演戏", "original": "Playing a Part", "frame": "mad-as-a-hatter-01",
+      "summary": "哈根靠扮演别人谋生，泰奇让别人扮演自己笔下的角色。四场放映，看看谁有权喊停。",
+      "characters": ["clayface", "mad-hatter"],
+      "episodes": [
+        ["feat-of-clay-part-1", "一场秘密会面留下了目击证人。要弄清他们看到了谁，先得认识一位久违的电影明星。"],
+        ["feat-of-clay-part-2", "电视演播室里，达格特准备向观众介绍新产品。哈根也想争取一点播出时间。"],
+        ["mad-as-a-hatter", "换一位导演。杰维斯为爱丽丝布置了一整条街的惊喜，连路人的台词也得照他的意思说。"],
+        ["mudslide", "斯特拉珍藏的老电影让哈根重新出现在银幕上。放映结束，他还得面对镜子里的自己。"]
+      ]
+    },
+    "heavyweights": {
+      "title": "哥谭重量级", "original": "Gotham Heavyweights", "frame": "tnba-judgment-day-03",
+      "summary": "一位熟悉哥谭水道，一位习惯在动手前研究对手。杀手鳄和贝恩在同一座城里，挑了不同的擂台。",
+      "characters": ["killer-croc", "bane", "batman"],
+      "episodes": [
+        ["vendetta", "码头接连出事，嫌疑落在布洛克身上。蝙蝠侠沿着水路追查，渐渐离开自己熟悉的屋顶。"],
+        ["sideshow", "追逐转入荒野。杀手鳄只用一段身世，就让一群陌生人愿意替他挡住蝙蝠侠。"],
+        ["bane", "两位重量级选手终于碰面。对远道而来的贝恩来说，这场交手只是热身。"],
+        ["tnba-over-the-edge", "警局与蝙蝠侠决裂，贝恩再度登场。这一次，谁在替他打开通往蝙蝠侠的大门？"]
       ]
     }
   }

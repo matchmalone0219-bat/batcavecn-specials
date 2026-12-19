@@ -662,6 +662,10 @@ a.preview-ticket:hover .preview-body{background:#ad3d3e}
 .bill-cover p,.bill-order p,.bill-portrait p{font-size:16px;line-height:1.9;color:#473932;margin:8px 0}
 .bill-cover:is(:hover,:focus-visible),.bill-order a:is(:hover,:focus-visible){background:#e8d8bd;outline:2px solid #8d3936;outline-offset:3px}
 .bill-portrait{display:grid;align-items:center;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,60px)}
+.bill-design{max-width:760px;margin:0 auto;text-align:center}
+.bill-design .artbook-image img{max-height:520px;cursor:zoom-in}
+.bill-design .fine{margin:16px 0 4px}
+.bill-design>a{display:inline-block;color:var(--accent);padding:10px 0;text-decoration:underline;text-underline-offset:4px}
 .bill-portrait figure{margin:0}
 .bill-portrait figcaption{font-size:13px;color:#655343;line-height:1.6;margin-top:12px}
 .bill-portrait a{text-decoration:underline;text-underline-offset:3px}
