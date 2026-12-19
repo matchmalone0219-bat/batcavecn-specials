@@ -799,6 +799,30 @@ for slug, number, date in (('tnba-sins-of-the-father', '002', '1997-09-20'), ('t
 assert 'Mathew Valencia' in tnba['tnba-sins-of-the-father']['guests']
 assert 'George Dzundza' in tnba['tnba-double-talk']['guests']
 assert 'Michael Ansara' in tnba['tnba-cold-comfort']['guests']
+# Feature films use the TV character pages, but their own English cast and scores.
+from tas_films import load_films, composer
+lobby = '/tas/archive/films/'
+assert lobby in parsed['/tas/catalog/'].links
+for film in load_films():
+    film_url = lobby + film['id'] + '/'
+    assert film_url in parsed[lobby].links
+    assert {'cast', 'voice', 'design', 'references', 'ending'} <= parsed[film_url].ids
+    row, = [r for r in search if r['url'] == film_url]
+    assert row['status'] == '电影档案' and composer(film) in row['tags']
+    if film['id'] == 'mask-of-the-phantasm':
+        assert '幻影之面' in row['tags'] and 'restoration' in parsed[film_url].ids
+    for slug, name, actor, note in film['cast']:
+        profile = f'/tas/characters/{slug}/'
+        assert profile in parsed[film_url].links and film_url + '#cast' in parsed[profile].links
+        assert actor in row['tags'] and name and note
+    ending = next(part for part in film['sections'] if part.get('containsSpoilers'))
+    audit = SectionSpoilers(ending['id'])
+    audit.feed(pages[film_url.strip('/') + '/index.html'])
+    assert audit.folded and audit.depth == 0
+    for line in ending['body'].splitlines():
+        assert line not in ''.join(audit.outside) and line not in json.dumps(row, ensure_ascii=False)
+print('PASS: three film scores, character links, cast credits, alternate title and protected endings')
+
 subzero = json.loads((CONTENT.parent / 'subzero.json').read_text())
 film_url = '/tas/archive/films/subzero/'
 film_page = pages['tas/archive/films/subzero/index.html']

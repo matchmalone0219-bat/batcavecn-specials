@@ -60,7 +60,7 @@ def actor_markup(item):
     return f'<a href="{esc(link)}">{actor}</a>' if link else actor
 
 
-BILL_NAV = '<nav class="bill-links" aria-label="放映室选片"><a href="/tas/characters/">角色档案</a><a href="/tas/programmes/">主题放映单</a><a href="/tas/characters/compare/">造型对照</a></nav>'
+BILL_NAV = '<nav class="bill-links" aria-label="放映室选片"><a href="/tas/characters/">角色档案</a><a href="/tas/programmes/">主题放映单</a><a href="/tas/characters/compare/">造型对照</a><a href="/tas/archive/films/">动画电影</a></nav>'
 
 
 def appearance_ids(profile):

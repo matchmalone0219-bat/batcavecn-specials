@@ -9,6 +9,36 @@
     "Batwoman",
     "身份谜案"
   ],
+  "year": 2003,
+  "release": "家庭影像长片",
+  "cover": "batwoman-roof",
+  "heroCaption": "《蝙蝠女侠之谜》发行宣传海报",
+  "cast": [
+    [
+      "batman",
+      "蝙蝠侠 · 布鲁斯",
+      "Kevin Conroy",
+      "有人借用了蝙蝠的标志，布鲁斯得先弄清她打算把事情做多远。"
+    ],
+    [
+      "robin",
+      "罗宾 · 提姆",
+      "Eli Marienthal",
+      "提姆和蝙蝠侠一起追查新义警，也没忘记打趣布鲁斯的约会。"
+    ],
+    [
+      "penguin",
+      "企鹅人",
+      "David Ogden Stiers",
+      "军火运输接连遇袭，科波特开始担心合伙人能否保住这笔生意。"
+    ],
+    [
+      "bane",
+      "贝恩",
+      "Héctor Elizondo",
+      "当生意人请来贝恩，追查幕后身份的时间也变得更加紧迫。"
+    ]
+  ],
   "facts": [
     {
       "label": "原作年份",
@@ -55,11 +85,6 @@
     "batwoman-blu"
   ],
   "hero": "batwoman-poster",
-  "gallery": [
-    "batwoman-truck",
-    "batwoman-flight",
-    "batwoman-roof"
-  ],
   "sections": [
     {
       "id": "viewing",
@@ -80,12 +105,35 @@
       ]
     },
     {
+      "id": "design",
+      "title": "先看清一件披风",
+      "body": "艾伦·伯内特构思故事，迈克尔·里夫斯执笔剧本，柯特·格达执导，Jennifer Graves 和 Tim Maltby 担任段落导演，动画由 D.R. Movie 制作。片头很快就摆出了故事的难题。观众得在一瞥之间认出蝙蝠的符号，却又不能看清面罩下的人。\n这段追逐先交代货车的路线，再把视线引向高处，最后从空中俯视车顶。镜头一次比一次靠近目标，面孔却始终藏在灰色头罩里。",
+      "sourceRefs": [
+        "batwoman-film"
+      ],
+      "frames": [
+        [
+          "batwoman-truck",
+          "货车沿着黄色路标驶来。车灯照亮路面，楼群仍藏在黑暗里。"
+        ],
+        [
+          "batwoman-flight",
+          "玻璃幕墙映着蓝色街灯，飞行的亮光沿楼面划过，露出义警接近车队的方向。"
+        ],
+        [
+          "batwoman-roof",
+          "俯视车顶，浅色篷布成了衬底。披风的尖角和张开的双臂先勾出了蝙蝠的轮廓。"
+        ]
+      ]
+    },
+    {
       "id": "voice",
       "title": "声音、爵士色彩与制作",
-      "body": "Kevin Conroy出演蝙蝠侠，Kyra Sedgwick出演蝙蝠女侠；提姆／罗宾由Eli Marienthal出演，企鹅人由David Ogden Stiers出演，贝恩由Héctor Elizondo出演。电影中的罗宾仍是提姆。\nCurt Geda执导，Alan Burnett提供故事，Michael Reaves编写剧本；Andrea Romano负责选角与声音指导，Margaret Hou剪辑。Lolita Ritmanis创作并配器，作曲家作品页另列John Yoakum演奏萨克斯独奏。调查、夜间社交与动作段落因此具有不同的声音质地。",
+      "body": "凯拉·塞奇威克为面罩下的蝙蝠女侠配音。把她在行动中的几句短话和布鲁斯在社交场合听到的谈笑放在一起，声音也成了辨认身份的一条线索。安德烈娅·罗马诺负责选角与声音指导，Margaret Hou 担任剪辑。\n洛丽塔·里特马尼斯（Lolita Ritmanis）作曲并配器，John Yoakum 演奏萨克斯独奏。夜晚的哥谭有两种步调。车队穿过街道时，动作跟着短促的节拍向前赶。到了夜间约会，一口气吹出的长音便能留住谈话间的停顿。\n随碟短片《Chase Me》把对白整个抽掉。同一位作曲家这次要替一次回头、一段追赶和一次犹豫安排时间。",
       "sourceRefs": [
         "batwoman-film",
-        "batwoman-dmp"
+        "batwoman-dmp",
+        "batwoman-chase"
       ]
     },
     {
@@ -134,6 +182,14 @@
     {
       "title": "冰点危机：另一部影像发行长片",
       "url": "/tas/archive/films/subzero/"
+    },
+    {
+      "title": "放映单 · 临时搭档",
+      "url": "/tas/programmes/unlikely-allies/"
+    },
+    {
+      "title": "猫女档案 · 随碟短片 Chase Me",
+      "url": "/tas/characters/catwoman/"
     }
   ],
   "sources": [

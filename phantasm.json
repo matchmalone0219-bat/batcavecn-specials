@@ -1,0 +1,69 @@
+{
+  "id": "mask-of-the-phantasm",
+  "title": "幽灵的面具",
+  "original": "Batman: Mask of the Phantasm",
+  "tags": ["电影", "幻影之面", "蝙蝠侠：幻影之面", "安德莉亚", "Andrea Beaumont", "Dana Delany", "雪莉·沃克", "4K修复"],
+  "year": 1993,
+  "release": "院线长片",
+  "cover": "mask-of-phantasm",
+  "hero": "image-3",
+  "heroCaption": "2023 年 4K 修复版封套",
+  "summary": "哥谭的黑帮头目接连遇害，目击者却把矛头指向蝙蝠侠。安德莉亚重回故乡，也把布鲁斯带回那个尚未戴上面罩、一度想过结婚的年纪。",
+  "facts": [
+    {"label": "原片院线上映", "value": "1993-12-25"},
+    {"label": "导演", "value": "Eric Radomski · Bruce Timm"},
+    {"label": "故事", "value": "Alan Burnett"},
+    {"label": "剧本", "value": "Alan Burnett · Paul Dini · Martin Pasko · Michael Reaves"},
+    {"label": "配乐", "value": "Shirley Walker"},
+    {"label": "英语主要配音", "value": "Kevin Conroy · Dana Delany · Mark Hamill"}
+  ],
+  "cast": [
+    ["batman", "蝙蝠侠 · 布鲁斯", "Kevin Conroy", "安德莉亚记得的布鲁斯，还没有决定要把一生交给哥谭。"],
+    ["alfred", "阿尔弗雷德", "Efrem Zimbalist Jr.", "第一次看见少爷披上斗篷时，管家的表情替观众说出了那份震动。"],
+    ["joker", "小丑", "Mark Hamill", "顺着哥谭黑帮的旧账查下去，线索渐渐指向了一张熟悉的笑脸。"]
+  ],
+  "sections": [
+    {
+      "id": "viewing",
+      "title": "两个披风，一桩旧案",
+      "body": "烟雾里走来一个披斗篷的人。警察听完目击者的描述，认定蝙蝠侠终于越过了那条界线。要洗清嫌疑，布鲁斯得先弄明白，几个看似早已退隐的黑帮人物当年做过什么。\n另一条线从墓园开始。年轻的布鲁斯在那里遇见了同样来探望亲人的安德莉亚·博蒙特。达娜·德拉尼让安德莉亚带着笑意接住布鲁斯的窘迫。两人聊起各自失去的亲人，竟然比在社交场合更自在。"
+    },
+    {
+      "id": "production",
+      "title": "侦探故事穿过两段时间",
+      "body": "这部原定发行录像带的长片，在制作前期转向院线。银幕变宽，原先按电视画面安排的分镜也得重做。埃里克·拉多姆斯基和布鲁斯·蒂姆把开场留给了整座城。镜头从高楼之间穿行，观众先认出哥谭，过一会儿才见到住在这里的人。\n艾伦·伯内特给起源故事换了一个问题。假如年轻的布鲁斯真的有机会过上幸福的生活，他还要怎么面对自己在父母墓前许下的诺言？每当眼前的案件牵出一个旧名字，电影就有了回到过去的理由。",
+      "notes": ["burnett-origin", "burnett-rating"]
+    },
+    {
+      "id": "design",
+      "title": "面罩摘下之后",
+      "body": "头罩垂在肩后，尖耳从布鲁斯的头顶移到了背上。大片深蓝仍然裹住身体，脸却完全暴露在光里。把这张画面和他穿着便服走进博览会的回忆放在一起，便能看出服装怎样改变一个人低头时的分量。",
+      "frames": [["mask-of-phantasm", "布鲁斯低下头，手掌遮住半张脸。披风的蓝色亮边从肩头一直垂到画外。"]]
+    },
+    {
+      "id": "voice",
+      "title": "合唱响起，哥谭开场",
+      "body": "雪莉·沃克为长片动用了百人乐团和二十五人的合唱队。片头的楼群不断向后退，合唱却把一个个音节拖得很长。等到墓园里只剩两个人轻声交谈，方才铺满银幕的城市忽然离他们很远。\n保罗·迪尼在《Batman Animated》里讲过合唱词的来历。团队把蒂姆、拉多姆斯基、伯内特和几位作曲者的名字倒过来唱。听起来像古老圣咏的一段音乐，也是一张藏在片头里的演职员表。"
+    },
+    {
+      "id": "ending",
+      "title": "博览会的另一面 · 含剧透",
+      "containsSpoilers": true,
+      "body": "安德莉亚就是追杀黑帮成员的幽灵。布鲁斯把失去父母的痛苦变成一条不能杀人的戒律，安德莉亚却要亲手为父亲复仇。两人再度相遇的地方，偏偏是当年一起参观过的未来之城。\n废弃展馆里，昔日的家庭生活只剩一套还会运转的布景。布鲁斯想带她离开，她却带着小丑消失在烟雾里。后来船上的安德莉亚说自己是一个人。电影把两个人的未来拆成两个相隔很远的夜景。"
+    },
+    {
+      "id": "restoration",
+      "title": "从原片到 4K 修复版",
+      "body": "华纳在 2023 年 7 月 26 日公布 4K 修复版，发行日定为 9 月 12 日。修复使用 1993 年原始剪辑摄影底片扫描，公告列出片长 76 分钟，画幅为 1.85:1。\n附录收录凯文·康罗伊纪念短片和一集《Justice League Unlimited》。封套背面的版本信息对应这次家庭影像发行。",
+      "frames": [["image-4", "2023 年 4K 修复版封套背面 · Warner Bros."]],
+      "notes": ["historical-release"]
+    }
+  ],
+  "readingLinks": [
+    {"url": "/tas/episodes/perchance-to-dream/", "title": "《梦境之间》里的另一种人生"},
+    {"url": "/tas/episodes/i-am-the-night/", "title": "《我是黑夜》里的犯罪巷与悼念仪式"},
+    {"url": "/tas/archive/music/#artbook-t07", "title": "雪莉·沃克的配器与长片合唱"},
+    {"url": "/tas/programmes/inside-batmans-mind/", "title": "放映单 · 蝙蝠侠的心理迷宫"}
+  ],
+  "sourceRefs": ["phantasm-dc", "burnett-interview", "phantasm-2014", "phantasm-4k"]
+}

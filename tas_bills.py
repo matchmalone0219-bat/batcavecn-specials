@@ -2,6 +2,7 @@
 import json
 from collections import defaultdict
 
+import tas_films
 from artbook_pages import load as load_artbook, picture
 from render_common import ROOT, appearance_ids, esc, route, title_cards
 
@@ -188,6 +189,13 @@ def build_bills(data, shell, bills):
     archive = json.loads((ROOT / "tas-characters.json").read_text())
     studies = archive["comparisons"]
     connections = role_context(characters, archive["relationships"])
+    film_links = defaultdict(list)
+    for film in tas_films.load_films():
+        for key, name, _, _ in film["cast"]:
+            film_links[key].append(
+                f'<a href="{tas_films.BASE}{film["id"]}/#cast">{film["year"]} · {esc(film["title"])}'
+                f' · {esc(name)}</a>'
+            )
     pages, records = {}, []
     backlinks = defaultdict(list)
 
@@ -255,6 +263,8 @@ def build_bills(data, shell, bills):
                 backlinks[episode].append(bill_link(group, slug, caption))
             if character:
                 body += appearances(item, episodes, cards)
+                if slug in film_links:
+                    body += '<h2>动画电影</h2>' + navigation(film_links[slug], "动画电影")
                 body += ('<h2>关联人物</h2><nav class="role-links" aria-label="关联人物">'
                          + ''.join(connections[slug]) + '</nav>')
             else:

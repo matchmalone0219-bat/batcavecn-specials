@@ -4,13 +4,14 @@ import json
 from pathlib import Path
 from render_common import paragraphs, external_link_icon
 from artbook_pages import chapters as artbook_chapters, navigation as artbook_navigation, role_visual, production_preview as artbook_preview
+import tas_films
 from tas_opening import render as opening_table, search_record as opening_record
 
 ROOT = Path(__file__).resolve().parent
 SECTIONS = [
     ('production', '制作与美术', '角色设定稿、分镜台本、黑卡纸绘制片头与未制作剧目档案。'),
     ('voices', '角色与声音', '十五组核心角色与英语原版配音，重现全员现场同棚合录传统。'),
-    ('films', '动画电影', '查阅《幽灵的面具》及关联长片的制作故事、发行版本与4K修复资料。'),
+    ('films', '动画电影', '从《幽灵的面具》到《蝙蝠女侠之谜》，走进三部长片的制作现场，听见哥谭的三种声音。'),
     ('publications', '漫画与出版', '衍生漫画、动画分集改编与全彩合集书目版本分类考据。'),
     ('music', '配乐档案', '暗夜交响：雪莉·沃克管弦配乐、经典片头主题与厂牌唱片收录署名。'),
     ('history', '创作与延续', 'Dark Deco美学起源、角色演化史与精神续作深度档案。'),
@@ -51,10 +52,10 @@ def build_archive(data, shell):
     first, second = load()
     sources = {s['id']:s for p in (first,second) for s in p['sources']}
     images = {i['id']:i for p in (first,second) for i in p['images']}
-    films = [json.loads((ROOT / file).read_text()) for file in ('subzero.json', 'batwoman.json')]
+    films = tas_films.load_films()
     for film in films:
-        sources.update({s['id']: s for s in film['sources']})
-        images.update({i['id']: i for i in film['images']})
+        sources.update({s['id']: s for s in film.get('sources', [])})
+        images.update({i['id']: i for i in film.get('images', [])})
     records, pages = [], {}
 
     def picture(id, folio=False):
@@ -79,12 +80,16 @@ def build_archive(data, shell):
         nav='<nav class="archive-nav" aria-label="档案馆分类">'+''.join(f'<a href="/tas/archive/{s}/" {"aria-current=page" if s==slug else ""}>{t}</a>' for s,t,_ in SECTIONS)+'</nav>'
         heading=esc(title).replace('幕后光影：Dark Deco 动画档案', '幕后光影：<br class="archive-title-break">Dark Deco 动画档案')
         breadcrumb = '<a class="breadcrumb" href="/tas/archive/">TAS档案馆</a>' if slug else ''
-        artbook_toc = artbook_navigation(base)
+        is_movie = slug.startswith('films/')
+        if is_movie:
+            breadcrumb = '<a class="breadcrumb" href="/tas/archive/films/">动画电影</a>'
+        artbook_toc = '' if is_movie else artbook_navigation(base)
+        chapters = '' if is_movie else artbook_chapters(base)
         if slug == 'production':
             artbook_toc = '<a href="#opening-edit">片头剪辑台 · 分镜互动</a>' + artbook_toc
         chapter_nav = '<nav class="chapter-nav" aria-label="设计与制作章节">' + artbook_toc + '</nav>' if artbook_toc else ''
         interactive = opening_table() if slug == 'production' else ''
-        body=f'<section class="section archive-room">{breadcrumb}<div class="archive-heading"><p class="label">DARK DECO / 档案馆</p><h1>{heading}</h1><p class="lead">{esc(intro)}</p></div>{nav}{interactive}{chapter_nav}{artbook_chapters(base)}{content}</section>'
+        body=f'<section class="section archive-room">{breadcrumb}<div class="archive-heading"><p class="label">DARK DECO / 档案馆</p><h1>{heading}</h1><p class="lead">{esc(intro)}</p></div>{nav}{interactive}{chapter_nav}{chapters}{content}</section>'
         pages[base.strip('/')+'/index.html']=shell(data,'tas',title,body,'archive')
         records.append(dict(title=title,original='Dark Deco / Archive',summary=intro,tags=['资料站','档案馆'],site='tas',status='专题档案',url=base))
 
@@ -111,35 +116,25 @@ def build_archive(data, shell):
     content+='</div>'+record(second['notes'][3],base)+picture('harley-tas')+'<a class="route-card" href="/?route=tas#voice"><h2>凯文·康罗伊：黑暗骑士的传世之声</h2><p>双重声线演绎、主创试音回忆与生平文献归档。</p></a></div>'
     page('voices','角色与声音','十五组核心角色英语原版声优名册，重温现场群录的黄金时代。',content)
 
-    base='/tas/archive/films/'
-    content='<div class="archive-reading"><a class="archive-shelf film-feature" href="/tas/archive/films/mask-of-the-phantasm/"><p class="label">1993 / FEATURE FILM</p><h2>幽灵的面具</h2><p>院线悲剧史诗：面具下的宿命抉择、制作内幕与4K修复档案。</p></a>'
-    content+='<a class="archive-shelf film-feature" href="/tas/archive/films/subzero/"><p class="label">1998 / DIRECT TO VIDEO</p><h2>冰点危机</h2><p>营救与生命的代价：人物、声音、导演访谈与录像带、DVD、蓝光版本。</p></a>'
-    content+='<a class="archive-shelf film-feature" href="/tas/archive/films/mystery-of-the-batwoman/"><p class="label">2003 / DIRECT TO VIDEO</p><h2>蝙蝠女侠之谜</h2><p>一场身份与复仇的调查：人物、声音、发行版本与随碟短片Chase Me。</p></a>'
+    base = tas_films.BASE
+    # The DC still is already managed by the main media catalogue.
+    still = next(a for a in json.loads((ROOT / 'media.json').read_text())['assets']
+                 if a['id'] == 'mask-of-phantasm')
+    film_images = {**images, still['id']: still}
+    content = tas_films.listing(films, film_images)
+    content += '<div class="archive-reading"><h2>发行书目</h2>'
     for w in first['works']:
-        if w['id'] in ('subzero','batwoman'): content+=work(w,base,w['id'])
-    page('films','动画电影','院线长片与影像发行电影：故事、制作及版本资料。',content+'</div>')
+        if w['id'] in ('subzero', 'batwoman'):
+            content += work(w, base, w['id'])
+    page('films', '动画电影', '十年间，哥谭从电影院走进家庭放映室。三部长片，三位作曲家，三次重新审视蝙蝠的标志。', content + '</div>')
+    notes = {note['id']: note for note in second['notes']}
     for film in films:
-        content='<div class="archive-reading"><p class="original">'+esc(film['original'])+'</p>'+picture(film['hero'])+'<h2>电影基础档案</h2><dl class="archive-facts">'
-        content+=''.join(f'<div><dt>{esc(f["label"])}</dt><dd>{esc(f["value"])}</dd></div>' for f in film['facts'])+'</dl>'
-        content+='<nav class="chapter-nav" aria-label="电影章节">'+''.join(f'<a href="#{esc(s["id"])}">{esc(s["title"])}</a>' for s in film['sections'])+'</nav>'
-        for n, section in enumerate(film['sections']):
-            text=paragraphs(section['body'])
-            if section.get('containsSpoilers'):
-                text='<details class="spoiler section-spoiler"><summary>剧情与结局分析 · 含剧透，展开阅读</summary>'+text+'</details>'
-            content+=f'<section id="{esc(section["id"])}"><h2>{esc(section["title"])}</h2>{text}</section>'
-            if n == 0:
-                content+='<div class="research-gallery">'+''.join(picture(id) for id in film['gallery'])+'</div>'
-        content+='<section><h2>关联阅读</h2>'+''.join(f'<a class="route-card" href="{esc(link["url"])}"><h3>{esc(link["title"])}</h3></a>' for link in film['readingLinks'])+'</section></div>'
-        page('films/'+film['id'],film['title'],film['summary'],content)
-        records[-1].update(original=film['original'],tags=film.get('tags',['电影','急冻人','SubZero']),status='电影档案')
-    base='/tas/archive/films/mask-of-the-phantasm/'
-    content='<div class="archive-reading">'+picture('image-3')+'<h2>电影基础档案</h2><dl class="archive-facts">'
-    for label,value in [('原片院线上映','1993-12-25'),('导演','Eric Radomski · Bruce Timm'),('故事','Alan Burnett'),('剧本','Alan Burnett · Paul Dini · Martin Pasko · Michael Reaves'),('英语主要配音','Kevin Conroy · Dana Delany · Mark Hamill')]:content+=f'<div><dt>{label}</dt><dd>{value}</dd></div>'
-    content+='</dl>'
-    for n in second['notes'][:3]:content+=record(n,base)
-    content+='<article class="archive-entry" id="restoration"><p class="label">2023 / RESTORATION</p><h2>从原片到4K修复版</h2><p>2023年7月26日华纳公告计划于9月12日发行4K版；公告版时长76分钟、画幅1.85:1，自1993原始剪辑摄影底片扫描。原片上映与修复版发行分开记录。</p><p>附录包含康罗伊纪念短片及一集Justice League Unlimited。</p>'+picture('image-4')+'</article></div>'
-    page('films/mask-of-the-phantasm','幽灵的面具','Batman: Mask of the Phantasm · 银幕悲剧史诗与起源补完；剧作解析与4K修复版本考据。',content)
-    records.append(dict(title='幽灵的面具 · 2023修复版',original='Mask of the Phantasm 4K',summary='修复版本、画幅与公告附录。',tags=['电影','修复','4K'],site='tas',status='版本档案',url=base+'#restoration'))
+        content = tas_films.detail(film, film_images, sources, notes, picture, record)
+        page('films/' + film['id'], film['title'], film['summary'], content)
+        records[-1].update(original=film['original'], tags=tas_films.film_tags(film), status='电影档案')
+    records.append(dict(title='幽灵的面具 · 2023修复版', original='Mask of the Phantasm 4K',
+                        summary='修复版本、画幅与公告附录。', tags=['电影','修复','4K','幻影之面'],
+                        site='tas', status='版本档案', url=base + 'mask-of-the-phantasm/#restoration'))
 
     base='/tas/archive/publications/'
     content='<div class="archive-reading"><p>经典原创篇章、动画改编刊物与权威合辑分别独立编目。详细载录出版年份、编绘主创与收录期数口径。</p>'

@@ -4,6 +4,44 @@
   "original": "Batman & Mr. Freeze: SubZero",
   "nameNote": "中文常用译名",
   "summary": "急冻人为挽救诺拉绑架芭芭拉，蝙蝠侠与罗宾必须在手术开始前找到她。这部1998年动画长片将营救行动、亲密关系与救人的代价放在同一场追逐中。",
+  "year": 1998,
+  "release": "家庭影像长片",
+  "cover": "subzero-film-freeze",
+  "heroCaption": "《冰点危机》片名画面",
+  "tags": [
+    "电影",
+    "急冻人",
+    "SubZero",
+    "诺拉",
+    "芭芭拉",
+    "迈克尔·麦奎斯顿"
+  ],
+  "cast": [
+    [
+      "freeze",
+      "急冻人 · 弗里斯",
+      "Michael Ansara",
+      "诺拉的生命维持装置受损，弗里斯只好离开北极，向哥谭的老同事求助。"
+    ],
+    [
+      "batgirl",
+      "芭芭拉·戈登",
+      "Mary Kay Bergman",
+      "离开蝙蝠女的制服和装备，她仍然在观察对手、寻找出口。"
+    ],
+    [
+      "robin",
+      "罗宾 · 迪克",
+      "Loren Lester",
+      "被带走的人刚才还和他在一起。追踪线索时，迪克很难像往常那样耐心。"
+    ],
+    [
+      "batman",
+      "蝙蝠侠 · 布鲁斯",
+      "Kevin Conroy",
+      "布鲁斯得从医院档案和失踪现场之间，找出两名陌生人命运交会的地方。"
+    ]
+  ],
   "facts": [
     {
       "label": "原作年份",
@@ -60,9 +98,28 @@
       ]
     },
     {
+      "id": "design",
+      "title": "从手绘冰穴到海上平台",
+      "body": "华纳在 1996 年委托制作长片时，希望蝙蝠侠、罗宾和蝙蝠女一起登场。博伊德·柯克兰和兰迪·罗格尔先考虑过贝恩，后来选中了急冻人。这个选择把《深度冰封》之后的北极生活，和芭芭拉在哥谭的一个寻常晚上接在了一起。\n片中潜艇和蝙蝠翼的运动用到了电脑动画。回到人物身边，场面却常常靠两张脸之间的距离来推动。下面三个镜头分别把人放在玻璃两侧、走廊尽头和同一张地图前。",
+      "frames": [
+        [
+          "subzero-film-freeze",
+          "红色镜片对着医生的眼睛。玻璃罩的弧线把两张靠得很近的脸隔开。"
+        ],
+        [
+          "subzero-film-barbara",
+          "走廊两侧的壁灯和脚下的地毯把视线引向深处，布鲁斯和迪克正朝镜头走来。"
+        ],
+        [
+          "subzero-film-investigation",
+          "两人换上制服，俯拍镜头把地图放在中间。迪克的手撑在桌边，蝙蝠侠的指尖落在图上。"
+        ]
+      ]
+    },
+    {
       "id": "voice",
       "title": "声音、配乐与制作署名",
-      "body": "Kevin Conroy、Michael Ansara与Loren Lester分别出演蝙蝠侠、急冻人和迪克／罗宾；芭芭拉／蝙蝠女由Mary Kay Bergman出演。电影中的罗宾是迪克，与TNBA的提姆条目分别辨认。\nBoyd Kirkland执导，并与Randy Rogel共同编剧。Michael McCuistion的作品页列出本片配乐署名，同时列Andrea Romano负责选角、Al Breitenbach负责剪辑。熟悉的角色声音与电影的配乐和剪辑，一起组织这次较长篇幅的营救。",
+      "body": "迈克尔·安萨拉说话时把每个字压得很稳。弗里斯和医生谈论手术的口气越平静，越显得他已经替另一个人做了决定。玛丽·凯·伯格曼配音的芭芭拉却不停地追问，她想知道这些人准备拿她怎么办。\n迈克尔·麦奎斯顿（Michael McCuistion）的配乐贯穿两条同时推进的行动。留意迪克追赶绑匪时的急促节奏，再听镜头切回诺拉身边时，乐句怎样慢下来。营救者和绑架者都在和时间赛跑，音乐却让人听见他们各自担心失去谁。\n安德烈娅·罗马诺负责选角，Al Breitenbach 担任剪辑。",
       "sourceRefs": [
         "tas-subzero",
         "subzero-dmp",
@@ -113,6 +170,10 @@
     {
       "url": "/tas/archive/films/mask-of-the-phantasm/",
       "title": "幽灵的面具：另一部TAS动画长片"
+    },
+    {
+      "title": "放映单 · 雪花球里的诺拉",
+      "url": "/tas/programmes/winter/"
     }
   ],
   "sources": [
@@ -193,8 +254,8 @@
     {
       "id": "subzero-film-barbara",
       "file": "tas-film-subzero-film-barbara.jpg",
-      "title": "走廊中的芭芭拉",
-      "caption": "走廊中的芭芭拉",
+      "title": "走廊里的布鲁斯与迪克",
+      "caption": "走廊里的布鲁斯与迪克",
       "width": 1920,
       "height": 1080,
       "sha256": "fd162f7391a4162810f3affcaf1dd5c2d2655074a79537b5f224100d3704df1c",
@@ -223,10 +284,5 @@
       "checked": "2026-10-22"
     }
   ],
-  "hero": "subzero-film-title",
-  "gallery": [
-    "subzero-film-freeze",
-    "subzero-film-barbara",
-    "subzero-film-investigation"
-  ]
+  "hero": "subzero-film-title"
 }
