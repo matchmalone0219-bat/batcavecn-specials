@@ -846,7 +846,9 @@ assert {gear_url, gear_compare} <= tas_urls
 assert gear_url in parsed['/tas/catalog/'].links and gear_compare in parsed[gear_url].links
 gear_pages = {r['url']: r for r in search if r['url'].startswith(gear_url)}
 assert len(gear_pages) == gear_count
-assert len(equipment['items']) == 11
+assert len(equipment['items']) == 17
+assert sum('compare' in row for row in equipment['items'].values()) == 6
+episode_by_key = {e['id']: e for e in data['episodes'] + data['tnbaEpisodes']}
 for slug, row in equipment['items'].items():
     path = gear_url + slug + '/'
     html = pages[path.lstrip('/') + 'index.html']
@@ -855,6 +857,13 @@ for slug, row in equipment['items'].items():
     assert record['summary'] == row['summary'] and record['original'] == row['original']
     assert set(row['aliases']) <= set(record['tags'])
     keys = sorted(row['episodes'], key=broadcast_keys.index)
+    for key in keys:
+        episode = episode_by_key[key]
+        assert {episode['title'], episode['original']} <= set(record['tags'])
+    companions = {gear_url + other + '/' for other, entry in equipment['items'].items()
+                  if other != slug and row['episodes'].keys() & entry['episodes'].keys()}
+    related = html.partition('<ul class="gear-companions">')[2].split('</ul>', 1)[0]
+    assert companions == set(re.findall(r'href="([^"]+)"', related)), slug
     assert keys and re.findall(r' data-watch="([^"]+)"', html) == keys
     for target, ids in [('episodes', keys), ('characters', row['characters']), ('gotham', row['places'])]:
         for key in ids:

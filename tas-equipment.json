@@ -25,6 +25,7 @@
       "episodes": {
         "the-forgotten": "布鲁斯失去音讯。阿尔弗雷德登上蝙蝠翼，循着线索飞向远离市区的矿场。",
         "terror-in-the-sky": "追踪从积雪的街面转到半空，蝙蝠翼接替了摩托车的位置。",
+        "blind-as-a-bat": "戴上感应头盔，蝙蝠侠驾驶蝙蝠翼追踪被企鹅人劫走的武装直升机。",
         "tnba-never-fear": "稻草人的新药让人失去恐惧。蝙蝠侠和罗宾同坐进驾驶舱，对危险却有了截然不同的判断。"
       },
       "compare": {
@@ -114,6 +115,67 @@
       "images": ["opening-batarang", "ep2-batgirl-whip"],
       "characters": ["batman", "batgirl", "catwoman"], "places": ["university"],
       "episodes": {"batgirl-returns": "大学博物馆里，猫女和蝙蝠女隔着展品交手。两人还没靠近，长鞭与飞镖已经碰到一起。"}
+    },
+    "grapnel-gun": {
+      "title": "抓钩枪与蝙蝠索", "original": "Grapnel Gun & Batrope", "group": "随身装备",
+      "aliases": ["钩爪枪", "爪钩枪", "钩索枪", "蝙蝠抓钩", "绳枪", "绳索", "Grappling Gun", "Grappling Hook", "Bat Rope"],
+      "summary": "一手护住身边的人，一手把钩索送向高处。绳子绷直的一刻，下坠变成了摆荡。",
+      "note": "《皮翼之下》里，蝙蝠侠把带钩的绳索抡过头顶，观众有时间看清绳圈是怎样张开的。《危机边缘》把这段预备动作缩到一瞬。抓钩枪口冒出两缕白烟，斜线已经伸出画框，另一只手还紧紧揽着罗宾。",
+      "images": ["grapnel-gun", "grapnel-line"],
+      "characters": ["batman", "robin", "gordon"], "places": ["batcave"],
+      "episodes": {
+        "on-leather-wings": "实验室的追捕中，蝙蝠侠腾出一只手抡起钩索，另一只手护住身旁的警员。",
+        "tnba-over-the-edge": "蝙蝠侠带着罗宾避开追兵，两个人的重量都落在了射向高处的那根绳索上。"
+      },
+      "compare": {
+        "btas": ["grapnel-line", "《皮翼之下》里，钩爪在蝙蝠侠头顶露出弯尖。松弛的绳圈绕过两个人，和展开的蓝色披风刚好凑成一道弧线。"],
+        "tnba": ["grapnel-gun", "《危机边缘》里，抓钩枪和手套几乎融为一体。两缕白烟点出了枪口的位置，绷紧的细线把视线带向右上方。"]
+      }
+    },
+    "inspection-visor": {
+      "title": "侦查目镜", "original": "Magnifying Visor", "group": "随身装备",
+      "aliases": ["放大目镜", "侦察目镜", "放大镜", "护目镜", "现场勘查", "取证", "Visor"],
+      "summary": "医药实验室里，镜头忽然染成一片红。右上角的十倍标记，告诉观众蝙蝠侠正盯着多小的东西。",
+      "note": "蝙蝠侠放下目镜，白色眼缝被横贯面部的红色镜片盖住。画面切到他的视野，原本不起眼的细毛显出轮廓。再切回来，手里的小镊子把观众带回现场，也让人看清这副目镜离样本有多近。",
+      "images": ["magnifier", "magnified-view"],
+      "characters": ["batman", "man-bat"], "places": [],
+      "episodes": {"on-leather-wings": "蝙蝠侠回到遭袭的实验室，仔细搜寻入侵者在现场留下的痕迹。"}
+    },
+    "sensor-helmet": {
+      "title": "感应头盔", "original": "Sensor Helmet", "group": "随身装备",
+      "aliases": ["辅助视觉头盔", "声呐头盔", "声纳头盔", "视觉辅助", "Sonar Helmet"],
+      "summary": "布鲁斯暂时失明后，蝙蝠头罩下熟悉的两道白色眼缝亮起红光。",
+      "note": "企鹅人夺走武装直升机，莱斯莉却要求布鲁斯让眼睛好好休息。工作台上的头盔把两个人的难题摆在一起。镜片亮起来时，布鲁斯还没戴上它。等他坐进蝙蝠翼，观众一眼就能看出他正靠什么辨认前方的景物。",
+      "images": ["sensor-helmet", "helmet-test"],
+      "characters": ["batman", "alfred", "penguin"], "places": ["batcave"],
+      "episodes": {"blind-as-a-bat": "布鲁斯得在双眼仍需包扎的情况下追踪直升机。莱斯莉俯身调试头盔，红光照亮了镜片。"}
+    },
+    "gas-mask": {
+      "title": "防毒面具", "original": "Gas Mask", "group": "随身装备",
+      "aliases": ["防毒面罩", "呼吸面罩", "防护面具", "呼吸器", "Respirator"],
+      "summary": "小丑的笑气顺着河道飘进城里。蝙蝠侠遮住口鼻，整张脸只剩两道白色眼缝。",
+      "note": "蝙蝠侠的头罩平时露着半张脸，嘴角一动就能看出他的心情。戴上面具之后，滤盒一直盖到两颊。周围的人笑得前仰后合，只有他低下头，透过那两道眼缝打量眼前的病人。",
+      "images": ["gas-mask", "mask-sight"],
+      "characters": ["batman", "joker", "alfred"], "places": ["harbor"],
+      "episodes": {"the-last-laugh": "蝙蝠侠戴着面具查看受笑气影响的市民，再循着河道寻找毒气的源头。"}
+    },
+    "binoculars": {
+      "title": "双筒望远镜", "original": "Binoculars", "group": "随身装备",
+      "aliases": ["望远镜", "双筒镜", "监视", "侦察"],
+      "summary": "两片镜头反着月光。镜头移开，哥谭的港口和守在高处的罗宾才一一入画。",
+      "note": "《罗宾的清算·上篇》开场，望远镜挡住了蝙蝠侠的眼睛。画面从脸部特写切到远处的工地，又回到搭档身边。两个人明明守着同一个目标，听见一个熟悉的名字后，蝙蝠侠却想独自查下去。",
+      "images": ["robin-s-reckoning-part-1-01", "robin-s-reckoning-part-1-02", "robin-s-reckoning-part-1-03"],
+      "characters": ["batman", "robin"], "places": ["harbor"],
+      "episodes": {"robin-s-reckoning-part-1": "蝙蝠侠与罗宾在高处守候，等待来工地收取保护费的人现身。"}
+    },
+    "flashlight": {
+      "title": "手电筒", "original": "Flashlight", "group": "随身装备",
+      "aliases": ["手电", "手持照明", "电筒", "Torch"],
+      "summary": "《笑鱼》里的水族馆一片幽暗。手边那一点黄光，把蝙蝠侠的位置也暴露了出来。",
+      "note": "刚进水族馆时，破窗边的天光还能勾出披风的轮廓。再往里走，头罩和肩膀几乎消失在暗处，只剩两道白眼和一盏小灯。观众能看见他正往哪里找，却看不清光圈以外还有什么。",
+      "images": ["flashlight", "fish-window"],
+      "characters": ["batman", "joker", "bullock"], "places": [],
+      "episodes": {"the-laughing-fish": "追查小丑的笑脸鱼时，蝙蝠侠循着线索进入水族馆，亮起手电搜寻布洛克。"}
     },
     "batcomputer": {
       "title": "蝙蝠电脑", "original": "Batcomputer", "group": "支援设施", "aliases": ["Bat Computer", "蝙蝠计算机", "蝙蝠洞电脑"],
@@ -328,6 +390,106 @@
       "sourcePage": "https://dcanimated.com/WF/batman/btas/episodes/capecowlconspiracy/",
       "imageUrl": "https://dcanimated.com/WF/batman/btas/episodes/capecowlconspiracy/08.jpg",
       "sha256": "3130ae5265e11b76735854cefa01885aef538a72ffb56377eb69877ee3b50bb1"
+    },
+    "fish-window": {
+      "file": "equipment/fish-window.png",
+      "width": 1440,
+      "height": 1080,
+      "alt": "水族馆的破窗边，残留的碎玻璃围住蝙蝠侠的剪影",
+      "credit": "DC / Warner Bros. · The World’s Finest",
+      "sourcePage": "https://dcanimated.com/WF/batman/btas/episodes/laughingfish/",
+      "imageUrl": "https://dcanimated.com/WF/batman/btas/episodes/laughingfish/18.jpg",
+      "sha256": "9ffebb2e3bc33841d2e94b61d99ff8526be83333cedcdef8c051c57c37941556"
+    },
+    "grapnel-gun": {
+      "file": "equipment/grapnel-gun.png",
+      "width": 1436,
+      "height": 1080,
+      "alt": "蝙蝠侠一手抱住罗宾，另一手朝斜上方射出钩索",
+      "credit": "DC / Warner Bros. · The World’s Finest",
+      "sourcePage": "https://dcanimated.com/tnba/tnba-episodes/tnba-ep-12overtheedge/",
+      "imageUrl": "https://dcanimated.com/WF/batman/tnba/episodes/12overtheedge/28.jpg",
+      "sha256": "ee4ed35d8dbb1218dfe58f363b338288cd10a9357c509e06c8aeb95790af0671"
+    },
+    "grapnel-line": {
+      "file": "equipment/grapnel-line.png",
+      "width": 1436,
+      "height": 1080,
+      "alt": "蝙蝠侠护住一名警员，举过头顶的钩索在空中绕出一个圈",
+      "credit": "DC / Warner Bros. · The World’s Finest",
+      "sourcePage": "https://dcanimated.com/btas/batman-the-animated-series-episodes/batman-the-animated-series-episode-001-on-leather-wings/",
+      "imageUrl": "https://dcanimated.com//WF/batman/btas/episodes/onleatherwings/72.jpg",
+      "sha256": "3fef1e88f4712a7fe0dd23906a436e36fc445edd06bbfc14e7661cfba90f9bd2"
+    },
+    "sensor-helmet": {
+      "file": "equipment/sensor-helmet.png",
+      "width": 1440,
+      "height": 1080,
+      "alt": "蝙蝠侠坐在驾驶舱里，头罩下透出两道红光",
+      "credit": "DC / Warner Bros. · The World’s Finest",
+      "sourcePage": "https://dcanimated.com/WF/batman/btas/episodes/blindasabat/",
+      "imageUrl": "https://dcanimated.com/WF/batman/btas/episodes/blindasabat/19.jpg",
+      "sha256": "26b1805d9faf16400f79759d9e60c26fbd8cb884b60ac84ece5c1bc1d337e9d7"
+    },
+    "helmet-test": {
+      "file": "equipment/helmet-test.png",
+      "width": 1440,
+      "height": 1080,
+      "alt": "莱斯莉手持工具调试头盔，工作台上亮起两块红色镜片",
+      "credit": "DC / Warner Bros. · The World’s Finest",
+      "sourcePage": "https://dcanimated.com/WF/batman/btas/episodes/blindasabat/",
+      "imageUrl": "https://dcanimated.com/WF/batman/btas/episodes/blindasabat/11.jpg",
+      "sha256": "b10ffcdfad7f2f44d0687be01cfff88d5839e894140ad734bdb587372b99c666"
+    },
+    "gas-mask": {
+      "file": "equipment/gas-mask.png",
+      "width": 1440,
+      "height": 1080,
+      "alt": "蝙蝠侠戴着覆盖口鼻的面具俯身查看一名大笑的男子",
+      "credit": "DC / Warner Bros. · The World’s Finest",
+      "sourcePage": "https://dcanimated.com/WF/batman/btas/episodes/lastlaugh/",
+      "imageUrl": "https://dcanimated.com/WF/batman/btas/episodes/lastlaugh/09.jpg",
+      "sha256": "9e631ae3c287afeb586e09c8ae2f96daa857125d1436bcfbdebbfa290fc42ced"
+    },
+    "mask-sight": {
+      "file": "equipment/mask-sight.png",
+      "width": 1440,
+      "height": 1080,
+      "alt": "十字准星对准蝙蝠侠，面具两侧的圆形滤盒隐在暗处",
+      "credit": "DC / Warner Bros. · The World’s Finest",
+      "sourcePage": "https://dcanimated.com/WF/batman/btas/episodes/lastlaugh/",
+      "imageUrl": "https://dcanimated.com/WF/batman/btas/episodes/lastlaugh/11.jpg",
+      "sha256": "8727029126754260b0e3df8998a14167781b60187224360255a5a0584d648620"
+    },
+    "flashlight": {
+      "file": "equipment/flashlight.png",
+      "width": 1436,
+      "height": 1080,
+      "alt": "水族馆里，蝙蝠侠手中亮起一小圈黄光",
+      "credit": "DC / Warner Bros. · The World’s Finest",
+      "sourcePage": "https://dcanimated.com/WF/batman/btas/episodes/laughingfish/",
+      "imageUrl": "https://dcanimated.com/WF/batman/btas/episodes/laughingfish/19.jpg",
+      "sha256": "917342b394207aed1ca5cbd4a9f96f938914f0edbd7407d5be4be5d7b2574982"
+    },
+    "magnifier": {
+      "file": "equipment/magnifier.png",
+      "width": 1436,
+      "height": 1080,
+      "alt": "蝙蝠侠戴着横贯双眼的红色目镜，手中捏着取样工具",
+      "credit": "DC / Warner Bros. · The World’s Finest",
+      "sourcePage": "https://dcanimated.com/btas/batman-the-animated-series-episodes/batman-the-animated-series-episode-001-on-leather-wings/",
+      "imageUrl": "https://dcanimated.com//WF/batman/btas/episodes/onleatherwings/55.jpg",
+      "sha256": "f59aec8d92c27418a74c6fcfad8c619c9db47e4cb5c99e6cffbbb35f30638ae2"
+    },
+    "magnified-view": {
+      "file": "equipment/magnified-view.png",
+      "width": 1436,
+      "height": 1080,
+      "alt": "目镜里的红色画面，右上角标着十倍放大倍率",
+      "credit": "DC / Warner Bros. · The World’s Finest",
+      "sourcePage": "https://dcanimated.com/btas/batman-the-animated-series-episodes/batman-the-animated-series-episode-001-on-leather-wings/",
+      "imageUrl": "https://dcanimated.com//WF/batman/btas/episodes/onleatherwings/54.jpg",
+      "sha256": "ac73fd45a6e164451e7789d14e2184985f46170b0c91c26420c72e96f341d17e"
     }
   }
 }

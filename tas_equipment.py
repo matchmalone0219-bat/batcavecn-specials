@@ -48,13 +48,25 @@ def figure(asset):
             f'{esc(asset["credit"])}</a></figcaption></figure>')
 
 
-def directory(items, pictures, people):
+def search_terms(row, people, episodes):
+    terms = [row['group'], *row['aliases']]
+    for key in row['characters']:
+        person = people[key]
+        terms.extend([person['title'], person['original']])
+    for key in row['episodes']:
+        episode = episodes[key]
+        terms.extend([episode['title'], episode['original']])
+    return terms
+
+
+def directory(items, pictures, people, episodes):
     groups = dict.fromkeys(row['group'] for row in items.values())
     buttons = ''.join(f'<button type="button" data-group="{name}" aria-pressed="false">{name}</button>'
                       for name in groups)
     cards = []
     for slug, row in items.items():
-        terms = [row['title'], row['original'], *row['aliases'], *[people[k]['title'] for k in row['characters']]]
+        terms = [row['title'], row['original'], *search_terms(row, people, episodes)]
+        terms.extend(f'{episodes[k]["series"]} {episodes[k]["airNumber"]}' for k in row['episodes'])
         cards.append(
             f'<a class="gear-card" href="{URL}{slug}/" data-kind="{esc(row["group"])}" '
             f'data-terms="{esc(" ".join(terms))}">{image(pictures[row["images"][0]])}'
@@ -64,7 +76,7 @@ def directory(items, pictures, people):
         '<div id="gear-index"><div class="gear-bar">'
         '<div class="atlas-tools" hidden role="search" aria-label="查找装备">'
         f'<button type="button" data-group="" aria-pressed="true">全部</button>{buttons}'
-        '<input type="search" aria-label="装备名称或关联角色" placeholder="装备名称或关联角色">'
+        '<input type="search" aria-label="装备、角色或集名" placeholder="装备、角色或集名">'
         '<span role="status"></span></div>'
         f'<a class="gear-compare-link" href="{COMPARE}">BTAS × TNBA　造型对照 →</a></div>'
         '<p hidden id="gear-empty">没有匹配的装备。<button type="button">重置筛选</button></p>'
@@ -93,10 +105,15 @@ def publish(add, packet, episodes, people, places, cards, frames, backlinks):
     items = packet['items']
     pictures = illustrations(packet['assets'], frames)
     add(URL, TITLE, 'Vehicles & equipment', '从驶出蝙蝠洞的第一束车灯，到警局楼顶的蝙蝠信号，沿着装备重看哥谭的夜巡。',
-        directory(items, pictures, people), ['装备库', '武器', '载具', *[r['title'] for r in items.values()]], 'equipment')
+        directory(items, pictures, people, episodes), ['装备库', '武器', '载具', *[r['title'] for r in items.values()]], 'equipment')
     add(COMPARE, '装备造型对照', 'BTAS × TNBA / Design studies',
         '车头的弧线变成尖角，胸徽褪去一圈明黄。并排细看两部动画里的载具与战衣。',
         comparisons(items, pictures), [TITLE, '载具对照', 'BTAS', 'TNBA'], 'equipment')
+    by_episode = defaultdict(list)
+    for slug, row in items.items():
+        for key in row['episodes']:
+            by_episode[key].append(slug)
+
     for slug, row in items.items():
         path = URL + slug + '/'
         entries = [(key, row['episodes'][key]) for key in episodes if key in row['episodes']]
@@ -112,11 +129,19 @@ def publish(add, packet, episodes, people, places, cards, frames, backlinks):
         if comparison:
             jumps.append(f'<a href="{COMPARE}#{comparison}">BTAS × TNBA 造型对照</a>')
         plates = [figure(pictures[k]) for k in row['images']]
+        companion_rows = []
+        for key, _ in entries:
+            others = [bill_link('equipment', other, items[other]['title'])
+                      for other in by_episode[key] if other != slug]
+            if others:
+                companion_rows.append(f'<li><span>《{esc(episodes[key]["title"])}》</span>{"".join(others)}</li>')
         content = (f'<div class="gear-file">{plates[0]}<div>{navigation(jumps, "装备导航")}'
                    f'<h2>{esc(row["group"])}　/　{esc(row["title"])}</h2><p>{esc(row["note"])}</p>'
                    f'{navigation(links, "关联档案")}</div></div>'
                    f'<div class="gear-plates">{"".join(plates[1:])}</div>'
                    '<h2 class="atlas-sub">相关分集</h2>' + episode_list(entries, episodes, cards))
-        tags = [TITLE, row['group'], *row['aliases'], *[people[k]['title'] for k in row['characters']],
-                *[episodes[k]['title'] for k, _ in entries]]
+        if companion_rows:
+            content += ('<h2 class="atlas-sub">同集装备</h2><ul class="gear-companions">'
+                        + ''.join(companion_rows) + '</ul>')
+        tags = [TITLE, *search_terms(row, people, episodes)]
         add(path, row['title'], row['original'], row['summary'], content, tags, 'equipment')
