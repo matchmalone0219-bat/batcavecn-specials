@@ -71,6 +71,72 @@
       "portrait": "红黑菱格把哈莉的动作分成几块鲜明的色面。她在汽车里探身、转头、挥手，帽尖总会慢半拍才跟上。《哈莉的假日》让她换上便装，观众照样能从走路的节奏认出她。",
       "sound": "阿琳·索金让哈莉的尾音忽高忽低。和毒藤女拌嘴时，两个人几乎抢着说完对方的话。《疯狂的爱》回到诊室，哈琳医生却给来访者留出了很长的说话时间。",
       "episodes": ["joker-s-favor", "harley-and-ivy", "harley-s-holiday", "tnba-girls-nite-out", "tnba-mad-love"]
+    },
+    "catwoman": {
+      "title": "猫女",
+      "original": "Catwoman",
+      "aliases": ["赛琳娜·凯尔", "塞琳娜·凯尔", "Selina Kyle"],
+      "voice": "Adrienne Barbeau",
+      "frame": "tnba-cult-of-the-cat-01",
+      "summary": "布鲁斯想约赛琳娜再见一面，蝙蝠侠却想在下一次交手时逮住猫女。《猫与爪》里，他还不知道自己等的是同一个人。",
+      "portrait": "《猫步》里，灰色紧身衣把赛琳娜的轮廓从夜色里勾出来，黑手套和长靴随着她的动作划过屋顶。《猫之教团》换上通体黑色的猫装。树影下，她一回头，先亮起来的是面罩下露出的半张白脸和一点红唇。",
+      "sound": "《蝙蝠女归来》里，猫女明明是嫌疑人，却能把问话变成一次合作邀约。艾德里安娜·巴比欧把尾音轻轻拖长，像是早已知道芭芭拉会怎么回答。到了《猫抓热》，赛琳娜连说完一句话都要费些力气，那份游刃有余也跟着消失了。",
+      "episodes": ["the-cat-and-the-claw-part-1", "the-cat-and-the-claw-part-2", "cat-scratch-fever", "tyger-tyger", "catwalk", "batgirl-returns", "tnba-you-scratch-my-back", "tnba-cult-of-the-cat"]
+    },
+    "poison-ivy": {
+      "title": "毒藤女",
+      "original": "Poison Ivy",
+      "aliases": ["帕梅拉·艾斯利", "帕米拉·艾斯利", "Pamela Isley", "Pamela Lillian Isley"],
+      "voice": "Diane Pershing",
+      "frame": "tnba-holiday-knights-02",
+      "summary": "哈维·丹特记得的是一场开发庆典，帕梅拉记得的却是那片土地上最后几株野花。",
+      "portrait": "《致命毒香》开场，一株濒危的野花几乎淹没在工地的尘土里。到了《家庭与花园》，植物长进了修剪整齐的郊区庭院，帕梅拉也换上了日常衣裙。TNBA 又给她添了一层近乎灰白的肤色，衬得那头红发在《节日骑士》的雪夜里格外醒目。",
+      "sound": "黛安·潘兴让帕梅拉谈起植物时带着照料孩子般的耐心。《哈莉与毒藤女》给了她一位随时会打断自己的搭档。哈莉越说越快，她偏要等上一拍，才慢悠悠地补上最扫兴的一句。",
+      "episodes": ["pretty-poison", "eternal-youth", "harley-and-ivy", "house-and-garden", "tnba-holiday-knights", "tnba-girls-nite-out"]
+    },
+    "scarecrow": {
+      "title": "稻草人",
+      "original": "Scarecrow",
+      "aliases": ["乔纳森·克莱恩", "Jonathan Crane", "The Scarecrow"],
+      "voice": "Henry Polic II（BTAS） · Jeffrey Combs（TNBA）",
+      "frame": "tnba-never-fear-03",
+      "summary": "克莱恩先让罗宾不敢再迈出高空中的一步。几年后，他把实验倒过来，让哥谭人忘了为什么该停下脚步。",
+      "portrait": "《无所畏惧》里的稻草人像是刚从田里走下来的假人，脸上蒙着一块粗布。到了《无惧》，宽檐黑帽遮住了眼睛，咧开的嘴里露出两排牙齿，绳结垂在胸口。即使收起发射装置，这个细长的身影也像刚刚走出一场噩梦。",
+      "sound": "亨利·波利克二世的克莱恩喜欢把一个字拉长，等听众意识到危险，再抬高声音。《无惧》里杰弗里·库姆斯降低了音量，话与话之间隔得更远。周围的人越是兴奋，他就越显得平静。",
+      "episodes": ["nothing-to-fear", "fear-of-victory", "dreams-in-darkness", "lock-up", "tnba-never-fear"]
+    },
+    "riddler": {
+      "title": "谜语人",
+      "original": "The Riddler",
+      "aliases": ["爱德华·尼格玛", "爱德华·奈格玛", "Edward Nygma", "Edward Nigma", "Riddler"],
+      "voice": "John Glover",
+      "frame": "riddler-s-reform-02",
+      "summary": "迷宫能困住老板，虚拟世界能困住戈登。可尼格玛最在意的，始终是蝙蝠侠有没有解出他留的那道题。",
+      "portrait": "绿色圆顶礼帽、紫色手套，领带上还印着一个端端正正的问号。《谜语人的改过》让尼格玛穿着这身行头去推销玩具。同一双手摊开来，既像魔术师请观众检查道具，又像在等对手交出答案。",
+      "sound": "约翰·格洛弗把出题的过程演得像一场主持人的独白。他逐字念清规则，在关键处停下来，给人一点抢答的时间。蝙蝠侠一旦反过来提问，尼格玛那套从容的节拍就乱了。",
+      "episodes": ["if-you-re-so-smart-why-aren-t-you-rich", "what-is-reality", "riddler-s-reform", "tnba-judgment-day"]
+    },
+    "penguin": {
+      "title": "企鹅人",
+      "original": "The Penguin",
+      "aliases": ["奥斯瓦尔德·科波特", "奥斯瓦尔德·科布尔波特", "Oswald Cobblepot", "Oswald Chesterfield Cobblepot", "Penguin"],
+      "voice": "Paul Williams",
+      "frame": "birds-of-a-feather-03",
+      "summary": "企鹅人备有能对付蝙蝠车的机关。可当一位女士邀请他出席晚宴时，他得先弄明白，满桌的人究竟在笑什么。",
+      "portrait": "《物以类聚》把企鹅人请到餐桌前。高礼帽、单片眼镜和硕大的领结样样齐全，他却还要抬起头来观察宾客的表情。到了 TNBA，原先披散的黑发梳得一丝不乱，礼服依旧笔挺，仿佛下一笔地下交易也约在宴会厅。",
+      "sound": "保罗·威廉姆斯给企鹅人一副略带沙哑的嗓音，偏偏每个词都咬得讲究。《机械师》里这份客气听来像威胁，到了《物以类聚》，一句郑重的问候却让人听出他有多盼望对方回礼。",
+      "episodes": ["i-ve-got-batman-in-my-basement", "birds-of-a-feather", "the-mechanic", "blind-as-a-bat", "tnba-the-ultimate-thrill", "tnba-judgment-day"]
+    },
+    "batgirl": {
+      "title": "蝙蝠女",
+      "original": "Batgirl",
+      "aliases": ["芭芭拉·戈登", "芭芭拉·高登", "Barbara Gordon"],
+      "voice": "Melissa Gilbert（BTAS） · Tara Charendoff（TNBA）",
+      "frame": "batgirl-returns-03",
+      "summary": "戈登局长蒙冤时，芭芭拉只盼蝙蝠侠能在人群面前露一次脸。等不到他，她自己披上了斗篷。",
+      "portrait": "《蝙蝠之影》里，芭芭拉要让远处的人认出那对尖耳朵。《蝙蝠女归来》再把她放到屋顶上，风一吹，披风像一面旗帜向身后展开。到了 TNBA，制服改成黑底，鲜黄的蝙蝠标志和红色长发让她在夜色里一眼可辨。",
+      "sound": "梅丽莎·吉尔伯特为早期的芭芭拉留着一股急切，尤其是她得说服别人相信父亲的时候。《女孩之夜》里，塔拉·查伦多夫让蝙蝠女一边向女超人交代现场，一边应付这位新搭档的即兴发挥。如今，轮到她带别人熟悉哥谭了。",
+      "episodes": ["shadow-of-the-bat-part-1", "shadow-of-the-bat-part-2", "batgirl-returns", "tnba-sins-of-the-father", "tnba-cold-comfort", "tnba-over-the-edge", "tnba-old-wounds", "tnba-girls-nite-out"]
     }
   },
   "programmes": {
@@ -110,7 +176,7 @@
     "holiday": {
       "title": "哥谭的圣诞夜", "original": "Gotham Holidays", "frame": "christmas-with-the-joker-01",
       "summary": "从一台被劫持的电视机到跨年夜的哥谭街头，两个节日特辑隔着五年遥相呼应。",
-      "characters": ["joker", "harley", "robin"],
+      "characters": ["joker", "harley", "robin", "poison-ivy"],
       "episodes": [
         ["christmas-with-the-joker", "罗宾想在家看电影，小丑却抢走了电视节目。留意这一晚谁最想过个平安夜。"],
         ["tnba-holiday-knights", "三段短篇从购物季走向新年。狂欢过后，哥谭还有人要值夜班。"]
@@ -119,7 +185,7 @@
     "harley-solo": {
       "title": "哈莉的独角戏", "original": "Harley Takes the Stage", "frame": "harley-s-holiday-01",
       "summary": "按登场、结伴、独行、回忆的顺序，把聚光灯慢慢移向哈莉。",
-      "characters": ["harley", "joker"],
+      "characters": ["harley", "joker", "poison-ivy"],
       "episodes": [
         ["joker-s-favor", "先在小丑的计划里寻找哈莉。短短几句应答，已经能听出她的喜剧节拍。"],
         ["harley-and-ivy", "毒藤女坐到她身边，笑料变成两个搭档之间的来回接招。"],
@@ -130,12 +196,33 @@
     "fear": {
       "title": "恐惧与意志", "original": "Fear & Will", "frame": "perchance-to-dream-01",
       "summary": "稻草人先放大恐惧，后来又试着拿走恐惧。两场实验之间，蝙蝠侠靠什么判断危险？",
-      "characters": ["batman", "robin"],
+      "characters": ["batman", "robin", "scarecrow"],
       "episodes": [
         ["nothing-to-fear", "恐惧有了父亲的声音，布鲁斯必须回答自己最不愿听到的指责。"],
         ["fear-of-victory", "把镜头转到赛场。罗宾熟悉的高空动作也开始变得危险。"],
         ["dreams-in-darkness", "从阿卡姆的病房回望整座城市，蝙蝠侠也难以说服旁人相信自己。"],
         ["tnba-never-fear", "当危险不再令人害怕，搭档就要承担提醒和阻止的责任。"]
+      ]
+    },
+    "unlikely-allies": {
+      "title": "临时搭档", "original": "Unlikely Allies", "frame": "harley-and-ivy-03",
+      "summary": "昨天还在追捕的人，今天就坐在了身边。猫女、蝙蝠女和哈莉各有一套选择搭档的办法。",
+      "characters": ["catwoman", "batgirl", "poison-ivy", "harley", "robin"],
+      "episodes": [
+        ["harley-and-ivy", "一场各有目标的盗窃，让毒藤女和哈莉坐进了同一辆车。"],
+        ["batgirl-returns", "一尊猫形文物失窃。蝙蝠女找到头号嫌疑人，却多了一位查案的伙伴。"],
+        ["tnba-you-scratch-my-back", "这回猫女找上了夜翼。蝙蝠侠的怀疑，让这对搭档不得不考虑第三个人的意见。"],
+        ["tnba-girls-nite-out", "哈莉和毒藤女已经是老搭档，赶来拦截的蝙蝠女和女超人还在摸索怎样配合。"]
+      ]
+    },
+    "respectable-gotham": {
+      "title": "哥谭的体面人", "original": "Polite Society", "frame": "birds-of-a-feather-02",
+      "summary": "一封晚宴邀请、一座郊区住宅、一份玩具公司的工作。哥谭愿意给昔日的罪犯怎样的第二次机会？",
+      "characters": ["penguin", "poison-ivy", "riddler"],
+      "episodes": [
+        ["birds-of-a-feather", "企鹅人终于走进了向往的社交圈。餐桌上，谁把这份邀请当了真？"],
+        ["house-and-garden", "毒藤女请蝙蝠侠看看她的新家。隔着花园的篱笆，侦探和主人看见了两种生活。"],
+        ["riddler-s-reform", "尼格玛把谜题摆上玩具柜台。顾客看见一件新玩具，蝙蝠侠却开始寻找线索。"]
       ]
     }
   }
