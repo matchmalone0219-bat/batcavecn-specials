@@ -60,7 +60,11 @@ def actor_markup(item):
     return f'<a href="{esc(link)}">{actor}</a>' if link else actor
 
 
-BILL_NAV = '<nav class="bill-links" aria-label="放映室选片"><a href="/tas/characters/">角色档案</a><a href="/tas/programmes/">主题放映单</a></nav>'
+BILL_NAV = '<nav class="bill-links" aria-label="放映室选片"><a href="/tas/characters/">角色档案</a><a href="/tas/programmes/">主题放映单</a><a href="/tas/characters/compare/">造型对照</a></nav>'
+
+
+def appearance_ids(profile):
+    return [profile["debut"], *profile["episodes"], *profile.get("other", [])]
 
 
 def episode_credits(data, characters):
@@ -83,7 +87,7 @@ def episode_credits(data, characters):
         record = credits[key]
         names = []
         for profile in characters.values():
-            if key in profile["episodes"] or profile["title"] in record["villains"]:
+            if key in appearance_ids(profile) or profile["title"] in record["villains"]:
                 names.extend(profile.get("episodeNames", {}).get(key, [
                     profile["title"], profile["original"], *profile["aliases"]
                 ]))

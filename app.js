@@ -346,6 +346,70 @@ function episodePreview() {
   sync();
 }
 
+function characterDirectory() {
+  const form = document.querySelector('#role-filter');
+  if (!form) return;
+  const query = form.querySelector('#role-query');
+  const buttons = [...form.querySelectorAll('[data-group]')];
+  const normalise = value => value.normalize('NFKC').toLowerCase().replace(/[\s·.・’'\-]/g, '');
+  const cards = [...document.querySelectorAll('.bill-cover[data-category]')].map(card =>
+    ({card, terms: normalise(card.dataset.terms)}));
+  const status = document.querySelector('#role-count');
+  const url = new URL(location.href);
+  let category = buttons.find(button => button.dataset.group === url.searchParams.get('group'))?.dataset.group || '';
+  query.value = url.searchParams.get('q') || '';
+  function update() {
+    const words = query.value.split(/\s+/).map(normalise).filter(Boolean);
+    let count = 0;
+    for (const {card, terms} of cards) {
+      card.hidden = (category && category !== card.dataset.category) || !words.every(word => terms.includes(word));
+      if (!card.hidden) count++;
+    }
+    buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.group === category)));
+    status.textContent = `显示 ${count} / ${cards.length} 组角色`;
+    document.querySelector('#role-empty').hidden = count !== 0;
+    for (const [key, value] of [['group', category], ['q', query.value.trim()]]) {
+      if (value) url.searchParams.set(key, value);
+      else url.searchParams.delete(key);
+    }
+    if (url.href !== location.href) history.replaceState(history.state, '', url);
+  }
+  buttons.forEach(button => button.addEventListener('click', () => {
+    category = button.dataset.group;
+    update();
+  }));
+  form.addEventListener('submit', event => event.preventDefault());
+  query.addEventListener('input', update);
+  form.addEventListener('reset', event => {
+    event.preventDefault();
+    query.value = category = '';
+    update();
+    query.focus();
+  });
+  form.hidden = status.hidden = false;
+  update();
+}
+
+function characterStudies() {
+  const nav = document.querySelector('.study-index');
+  if (!nav) return;
+  const panels = [...document.querySelectorAll('.study-book .study')];
+  function show(move) {
+    const selected = panels.find(panel => panel.id === location.hash.slice(1)) || panels[0];
+    panels.forEach(panel => { panel.hidden = panel !== selected; });
+    nav.querySelectorAll('a').forEach(link => {
+      if (link.hash.slice(1) === selected.id) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+    if (move) {
+      selected.focus({preventScroll: true});
+      selected.scrollIntoView({block:'start'});
+    }
+  }
+  show(false);
+  window.addEventListener('hashchange', () => show(true));
+}
+
 function episodeCatalogPage() {
   const form = document.querySelector('#episode-filter');
   if (!form) return;
@@ -657,7 +721,7 @@ function collectiblesPage() {
 
 function pageToc() {
   const main = document.querySelector('main');
-  if (!main || main.querySelector('.chapter-nav, [data-merch-filter], .clue-zones, #episode-filter, .crossover, [data-patient-terminal], [data-transmissions-terminal]')) return;
+  if (!main || main.querySelector('.chapter-nav, [data-merch-filter], .clue-zones, #episode-filter, #role-filter, .study-book, .crossover, [data-patient-terminal], [data-transmissions-terminal]')) return;
   const headings = [...main.querySelectorAll('h2')].filter(h => !h.closest('nav, details:not([open]), [hidden]'));
   if (headings.length < 8 || document.body.scrollHeight < innerHeight * 4.5) return;
   const targets = headings.map((heading, index) => {
@@ -897,6 +961,8 @@ function voiceRoutes() {
 function initialiseReadingPage() {
   voiceRoutes();
   searchPage();
+  characterDirectory();
+  characterStudies();
   episodeCatalogPage();
   episodePreview();
   collectiblesPage();

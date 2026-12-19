@@ -70,7 +70,7 @@ _, crossover_records = build_crossover(data, shell)
 from artbook_pages import load as load_artbook
 artbook_record_count = sum(len(load_artbook(site)[key]) for site in ("arkham", "tas") for key in ("chapters", "episodeAdditions"))
 bills = json.loads((CONTENT.parent / "tas-bills.json").read_text())
-bill_count = sum(1 + len(group) for group in bills.values())
+bill_count = 1 + sum(1 + len(group) for group in bills.values())  # Includes the comparison gallery.
 assert len(search) == bill_count + len(data["games"]) + len(data["episodes"]) + len(data["tnbaEpisodes"]) + 2 + len(archive_records) + len(merch_records) + len(ark_records) + len(interactive_records) + len(crossover_records) + artbook_record_count
 for record in archive_records + merch_records + ark_records + interactive_records + crossover_records:
     url = urlsplit(record["url"])
@@ -653,7 +653,11 @@ for group, items in bills.items():
     for slug, item in items.items():
         url = base + slug + '/'
         assert url in parsed[base].links and url in tas_urls
-        ids = item['episodes'] if group == 'characters' else [key for key, note in item['episodes']]
+        if group == 'characters':
+            ids = [item['debut'], *item['episodes'], *item.get('other', [])]
+            assert item['episodes'] and {'debut', 'core'} <= parsed[url].ids
+        else:
+            ids = [key for key, note in item['episodes']]
         expected = [f'/tas/episodes/{key}/' for key in ids]
         assert len(set(ids)) == len(ids) >= 2
         assert [link for link in parsed[url].links if link.startswith('/tas/episodes/')
@@ -674,6 +678,30 @@ for group, items in bills.items():
         for key in item.get('characters', []):
             profile = f'/tas/characters/{key}/'
             assert profile in parsed[url].links and url in parsed[profile].links
+archive = json.loads((CONTENT.parent / "tas-characters.json").read_text())
+gallery = '/tas/characters/compare/'
+directory = '/tas/characters/'
+assert gallery in tas_urls and gallery in parsed[directory].links
+art = {a['id']: a for a in load_artbook('tas')['images'] if not a['spoiler']}
+frames = {a['id']: a for a in json.loads((CONTENT.parent / 'episode-media.json').read_text())['assets']}
+assert set(archive['comparisons']) <= bills['characters'].keys()
+for key, study in archive['comparisons'].items():
+    path = directory + key + '/'
+    assert gallery + '#' + key in parsed[path].links and path in parsed[gallery].links
+    assert study['btas'] and study['tnba'] and study['voiceNote'] and key in parsed[gallery].ids
+    # One direct index link plus the previous/next controls on adjacent sheets.
+    assert parsed[gallery].links.count('#' + key) == 3
+    assert len(study['images']) in (1, 2)
+    for image in study['images'] + ([study['extra']] if 'extra' in study else []):
+        asset = frames[image] if image in frames else art[image]
+        assert '/assets/media/' + asset['file'] in parsed[gallery].links
+seen = set()
+for a, b, note in archive['relationships']:
+    assert a != b and note and frozenset([a, b]) not in seen
+    seen.add(frozenset([a, b]))
+    left, right = directory + a + '/', directory + b + '/'
+    assert left in parsed[right].links and right in parsed[left].links
+assert set().union(*seen) == bills['characters'].keys()
 # A link in either direction can reveal the solution before the reader opens the spoiler.
 for role, hidden in {
     'clayface': ['tnba-growing-pains'],

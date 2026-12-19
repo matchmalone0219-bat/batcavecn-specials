@@ -9,6 +9,9 @@
       "summary": "在电视机前追看灰色幽灵的男孩，长大后也成了哥谭孩子口耳相传的故事。",
       "portrait": "《我是黑夜》让蝙蝠侠独自坐在暗处。披风盖住身体，留下低垂的头和两道白色眼缝。到了《黑暗骑士传奇》，孩子们轮流讲故事，同一副尖耳轮廓一会儿轻巧，一会儿厚重，连他的年龄也随讲述者改变。",
       "sound": "凯文·康罗伊给社交场合的布鲁斯留出轻快的上扬语调。独处时，布鲁斯的声音又会落回蝙蝠侠的低音区。《梦境之间》里，听他说话就能察觉他对眼前生活的疑虑。",
+      "category": "蝙蝠家族",
+      "debut": "on-leather-wings",
+      "other": ["christmas-with-the-joker", "heart-of-ice", "robin-s-reckoning-part-1", "robin-s-reckoning-part-2", "the-demon-s-quest-part-1", "the-demon-s-quest-part-2", "tnba-sins-of-the-father", "tnba-old-wounds", "tnba-over-the-edge"],
       "episodes": ["beware-the-gray-ghost", "i-am-the-night", "perchance-to-dream", "tnba-legends-of-the-dark-knight"]
     },
     "robin": {
@@ -16,6 +19,12 @@
       "original": "Robin / Nightwing",
       "aliases": ["迪克·格雷森", "Dick Grayson", "提姆·德雷克", "Tim Drake"],
       "episodeNames": {
+        "christmas-with-the-joker": ["罗宾", "Robin", "迪克·格雷森", "Dick Grayson"],
+        "fear-of-victory": ["罗宾", "Robin", "迪克·格雷森", "Dick Grayson"],
+        "tnba-holiday-knights": ["罗宾", "Robin", "提姆·德雷克", "Tim Drake"],
+        "tnba-never-fear": ["罗宾", "Robin", "提姆·德雷克", "Tim Drake"],
+        "tnba-growing-pains": ["罗宾", "Robin", "提姆·德雷克", "Tim Drake"],
+        "tnba-you-scratch-my-back": ["夜翼", "Nightwing", "迪克·格雷森", "Dick Grayson"],
         "robin-s-reckoning-part-1": ["罗宾", "Robin", "迪克·格雷森", "Dick Grayson"],
         "robin-s-reckoning-part-2": ["罗宾", "Robin", "迪克·格雷森", "Dick Grayson"],
         "tnba-sins-of-the-father": ["罗宾", "Robin", "提姆·德雷克", "Tim Drake"],
@@ -26,6 +35,10 @@
       "summary": "一身红衣先后穿在两个少年身上。等提姆问起第一任罗宾，回答他的已经是夜翼。",
       "portrait": "迪克的罗宾把马戏团的轻盈带上屋顶，红色上衣和黄色披风在夜色里十分醒目。到了 TNBA，夜翼胸前的蓝色鸟翼沿手臂展开，披风消失了。红黑相间的新制服则留给了个头更小的提姆。",
       "sound": "《旧伤》让两代罗宾坐在一起。马修·瓦伦西亚的提姆急着追问，洛伦·莱斯特的迪克却会停下来，掂量哪些往事值得说出口。",
+      "category": "蝙蝠家族",
+      "debut": "christmas-with-the-joker",
+      "debutNote": "迪克·格雷森穿着罗宾制服，想让布鲁斯歇一晚，陪他过个圣诞节。到了 TNBA，提姆接过罗宾的名字，迪克则以夜翼的身份重返屋顶。",
+      "other": ["fear-of-victory", "tnba-holiday-knights", "tnba-you-scratch-my-back", "tnba-never-fear", "tnba-growing-pains"],
       "episodes": ["robin-s-reckoning-part-1", "robin-s-reckoning-part-2", "tnba-sins-of-the-father", "tnba-old-wounds", "tnba-animal-act"]
     },
     "freeze": {
@@ -37,7 +50,9 @@
       "summary": "玻璃罩隔开弗里斯与哥谭的空气，雪花球又把他珍视的生活封进另一层玻璃。",
       "portrait": "《冰之心》先让一双红色镜片浮在黑暗里。头盔的弧线与雪花球彼此呼应，观众很难从镜片后读到他的表情。到《冰冷慰藉》，黑色装甲占据了更大的画面，红光依旧是辨认他的第一条线索。",
       "sound": "迈克尔·安萨拉把重音压得很轻，句与句之间留出空白。弗里斯对诺拉说话和向对手发出警告时，音量变化很小，停顿却让两种感情清晰可辨。",
-      "episodes": ["heart-of-ice", "deep-freeze", "tnba-cold-comfort"]
+      "category": "经典反派",
+      "debut": "heart-of-ice",
+      "episodes": ["deep-freeze", "tnba-cold-comfort"]
     },
     "two-face": {
       "title": "双面人",
@@ -48,6 +63,10 @@
       "summary": "在那枚硬币出现以前，布鲁斯已经认识了哈维。他们一起出席庆典，也会在病床前相见。",
       "portrait": "《双面人》上篇把哈维放在竞选场合的灯光下，闪电忽然把脸割成明暗两半。下篇里，对半分开的西装和掌心的硬币把这道分界带到了每一次行动中。",
       "sound": "理查德·莫尔在同一段对话里来回切换。检察官说话时吐字圆润，怒意涌上来时，喉音变粗，连一句话的节奏也被打断。",
+      "category": "经典反派",
+      "debut": "on-leather-wings",
+      "debutNote": "在哥谭警方讨论如何追捕蝙蝠侠时，哈维·丹特还是地方检察官。那枚决定命运的硬币，要到《双面人》两部曲才走到台前。",
+      "other": ["almost-got-im", "shadow-of-the-bat-part-1", "shadow-of-the-bat-part-2", "trial"],
       "episodes": ["pretty-poison", "two-face-part-1", "two-face-part-2", "second-chance", "tnba-sins-of-the-father"]
     },
     "joker": {
@@ -59,7 +78,10 @@
       "summary": "从圣诞电视节目到鱼市里的商标纠纷，小丑总能为自己找到舞台，也总要给蝙蝠侠留一个座位。",
       "portrait": "早期的小丑有鲜红的唇线和一排黄牙，笑容远远就能认出来。TNBA 收掉了红唇，把眼睛画成深黑的凹洞，白色瞳孔轻轻一移，笑话的语气就跟着改变。",
       "sound": "马克·哈米尔常把笑声放在一句话的半途。《小丑的人情》里，他对查理保持着近乎礼貌的语气，什么时候笑、笑多久，都得由他决定。",
-      "episodes": ["christmas-with-the-joker", "joker-s-favor", "the-laughing-fish", "tnba-joker-s-millions", "tnba-mad-love"]
+      "category": "经典反派",
+      "debut": "christmas-with-the-joker",
+      "other": ["the-last-laugh", "be-a-clown", "the-strange-secret-of-bruce-wayne", "joker-s-wild", "almost-got-im", "the-man-who-killed-batman", "harley-and-ivy", "trial", "harlequinade", "tnba-holiday-knights", "tnba-old-wounds", "tnba-legends-of-the-dark-knight", "tnba-beware-the-creeper"],
+      "episodes": ["joker-s-favor", "the-laughing-fish", "tnba-joker-s-millions", "tnba-mad-love"]
     },
     "harley": {
       "title": "哈莉·奎茵",
@@ -70,7 +92,10 @@
       "summary": "离开小丑的舞台，哈莉有自己的搭档、自己的假日，还有一场想独自完成的演出。",
       "portrait": "红黑菱格把哈莉的动作分成几块鲜明的色面。她在汽车里探身、转头、挥手，帽尖总会慢半拍才跟上。《哈莉的假日》让她换上便装，观众照样能从走路的节奏认出她。",
       "sound": "阿琳·索金让哈莉的尾音忽高忽低。和毒藤女拌嘴时，两个人几乎抢着说完对方的话。《疯狂的爱》回到诊室，哈琳医生却给来访者留出了很长的说话时间。",
-      "episodes": ["joker-s-favor", "harley-and-ivy", "harley-s-holiday", "tnba-girls-nite-out", "tnba-mad-love"]
+      "category": "经典反派",
+      "debut": "joker-s-favor",
+      "other": ["the-laughing-fish", "almost-got-im", "the-man-who-killed-batman", "trial", "harlequinade", "lock-up", "tnba-holiday-knights", "tnba-joker-s-millions", "tnba-beware-the-creeper"],
+      "episodes": ["harley-and-ivy", "harley-s-holiday", "tnba-girls-nite-out", "tnba-mad-love"]
     },
     "catwoman": {
       "title": "猫女",
@@ -81,7 +106,10 @@
       "summary": "布鲁斯想约赛琳娜再见一面，蝙蝠侠却想在下一次交手时逮住猫女。《猫与爪》里，他还不知道自己等的是同一个人。",
       "portrait": "《猫步》里，灰色紧身衣把赛琳娜的轮廓从夜色里勾出来，黑手套和长靴随着她的动作划过屋顶。《猫之教团》换上通体黑色的猫装。树影下，她一回头，先亮起来的是面罩下露出的半张白脸和一点红唇。",
       "sound": "《蝙蝠女归来》里，猫女明明是嫌疑人，却能把问话变成一次合作邀约。艾德里安娜·巴比欧把尾音轻轻拖长，像是早已知道芭芭拉会怎么回答。到了《猫抓热》，赛琳娜连说完一句话都要费些力气，那份游刃有余也跟着消失了。",
-      "episodes": ["the-cat-and-the-claw-part-1", "the-cat-and-the-claw-part-2", "cat-scratch-fever", "tyger-tyger", "catwalk", "batgirl-returns", "tnba-you-scratch-my-back", "tnba-cult-of-the-cat"]
+      "category": "亦敌亦友",
+      "debut": "the-cat-and-the-claw-part-1",
+      "other": ["perchance-to-dream", "almost-got-im"],
+      "episodes": ["the-cat-and-the-claw-part-2", "cat-scratch-fever", "tyger-tyger", "catwalk", "batgirl-returns", "tnba-you-scratch-my-back", "tnba-cult-of-the-cat"]
     },
     "poison-ivy": {
       "title": "毒藤女",
@@ -92,7 +120,10 @@
       "summary": "哈维·丹特记得的是一场开发庆典，帕梅拉记得的却是那片土地上最后几株野花。",
       "portrait": "《致命毒香》开场，一株濒危的野花几乎淹没在工地的尘土里。到了《家庭与花园》，植物长进了修剪整齐的郊区庭院，帕梅拉也换上了日常衣裙。TNBA 又给她添了一层近乎灰白的肤色，衬得那头红发在《节日骑士》的雪夜里格外醒目。",
       "sound": "黛安·潘兴让帕梅拉谈起植物时带着照料孩子般的耐心。《哈莉与毒藤女》给了她一位随时会打断自己的搭档。哈莉越说越快，她偏要等上一拍，才慢悠悠地补上最扫兴的一句。",
-      "episodes": ["pretty-poison", "eternal-youth", "harley-and-ivy", "house-and-garden", "tnba-holiday-knights", "tnba-girls-nite-out"]
+      "category": "经典反派",
+      "debut": "pretty-poison",
+      "other": ["joker-s-wild", "almost-got-im", "trial"],
+      "episodes": ["eternal-youth", "harley-and-ivy", "house-and-garden", "tnba-holiday-knights", "tnba-girls-nite-out"]
     },
     "scarecrow": {
       "title": "稻草人",
@@ -103,7 +134,10 @@
       "summary": "克莱恩先让罗宾不敢再迈出高空中的一步。几年后，他把实验倒过来，让哥谭人忘了为什么该停下脚步。",
       "portrait": "《无所畏惧》里的稻草人像是刚从田里走下来的假人，脸上蒙着一块粗布。到了《无惧》，宽檐黑帽遮住了眼睛，咧开的嘴里露出两排牙齿，绳结垂在胸口。即使收起发射装置，这个细长的身影也像刚刚走出一场噩梦。",
       "sound": "亨利·波利克二世的克莱恩喜欢把一个字拉长，等听众意识到危险，再抬高声音。《无惧》里杰弗里·库姆斯降低了音量，话与话之间隔得更远。周围的人越是兴奋，他就越显得平静。",
-      "episodes": ["nothing-to-fear", "fear-of-victory", "dreams-in-darkness", "lock-up", "tnba-never-fear"]
+      "category": "经典反派",
+      "debut": "nothing-to-fear",
+      "other": ["harley-s-holiday"],
+      "episodes": ["fear-of-victory", "dreams-in-darkness", "lock-up", "tnba-never-fear"]
     },
     "riddler": {
       "title": "谜语人",
@@ -114,7 +148,10 @@
       "summary": "迷宫能困住老板，虚拟世界能困住戈登。可尼格玛最在意的，始终是蝙蝠侠有没有解出他留的那道题。",
       "portrait": "绿色圆顶礼帽、紫色手套，领带上还印着一个端端正正的问号。《谜语人的改过》让尼格玛穿着这身行头去推销玩具。同一双手摊开来，既像魔术师请观众检查道具，又像在等对手交出答案。",
       "sound": "约翰·格洛弗把出题的过程演得像一场主持人的独白。他逐字念清规则，在关键处停下来，给人一点抢答的时间。蝙蝠侠一旦反过来提问，尼格玛那套从容的节拍就乱了。",
-      "episodes": ["if-you-re-so-smart-why-aren-t-you-rich", "what-is-reality", "riddler-s-reform", "tnba-judgment-day"]
+      "category": "经典反派",
+      "debut": "if-you-re-so-smart-why-aren-t-you-rich",
+      "other": ["tnba-judgment-day"],
+      "episodes": ["what-is-reality", "riddler-s-reform"]
     },
     "penguin": {
       "title": "企鹅人",
@@ -125,7 +162,10 @@
       "summary": "企鹅人备有能对付蝙蝠车的机关。可当一位女士邀请他出席晚宴时，他得先弄明白，满桌的人究竟在笑什么。",
       "portrait": "《物以类聚》把企鹅人请到餐桌前。高礼帽、单片眼镜和硕大的领结样样齐全，他却还要抬起头来观察宾客的表情。到了 TNBA，原先披散的黑发梳得一丝不乱，礼服依旧笔挺，仿佛下一笔地下交易也约在宴会厅。",
       "sound": "保罗·威廉姆斯给企鹅人一副略带沙哑的嗓音，偏偏每个词都咬得讲究。《机械师》里这份客气听来像威胁，到了《物以类聚》，一句郑重的问候却让人听出他有多盼望对方回礼。",
-      "episodes": ["i-ve-got-batman-in-my-basement", "birds-of-a-feather", "the-mechanic", "blind-as-a-bat", "tnba-the-ultimate-thrill", "tnba-judgment-day"]
+      "category": "经典反派",
+      "debut": "i-ve-got-batman-in-my-basement",
+      "other": ["the-strange-secret-of-bruce-wayne", "almost-got-im", "second-chance"],
+      "episodes": ["birds-of-a-feather", "the-mechanic", "blind-as-a-bat", "tnba-the-ultimate-thrill", "tnba-judgment-day"]
     },
     "batgirl": {
       "title": "蝙蝠女",
@@ -136,6 +176,10 @@
       "summary": "戈登局长蒙冤时，芭芭拉只盼蝙蝠侠能在人群面前露一次脸。等不到他，她自己披上了斗篷。",
       "portrait": "《蝙蝠之影》里，芭芭拉要让远处的人认出那对尖耳朵。《蝙蝠女归来》再把她放到屋顶上，风一吹，披风像一面旗帜向身后展开。到了 TNBA，制服改成黑底，鲜黄的蝙蝠标志和红色长发让她在夜色里一眼可辨。",
       "sound": "梅丽莎·吉尔伯特为早期的芭芭拉留着一股急切，尤其是她得说服别人相信父亲的时候。《女孩之夜》里，塔拉·查伦多夫让蝙蝠女一边向女超人交代现场，一边应付这位新搭档的即兴发挥。如今，轮到她带别人熟悉哥谭了。",
+      "category": "蝙蝠家族",
+      "debut": "heart-of-steel-part-1",
+      "debutNote": "芭芭拉·戈登先以局长女儿的身份追查父亲的异状。到《蝙蝠之影》上篇，她才第一次戴上尖耳面罩。",
+      "other": ["heart-of-steel-part-2", "tnba-holiday-knights", "tnba-you-scratch-my-back", "tnba-joker-s-millions"],
       "episodes": ["shadow-of-the-bat-part-1", "shadow-of-the-bat-part-2", "batgirl-returns", "tnba-sins-of-the-father", "tnba-cold-comfort", "tnba-over-the-edge", "tnba-old-wounds", "tnba-girls-nite-out"]
     },
     "alfred": {
@@ -148,7 +192,10 @@
       "summary": "布鲁斯失踪，阿尔弗雷德亲自去找。等到管家回英国探望老朋友，布鲁斯才发现，家里还有一个人也守着秘密。",
       "portrait": "《旧伤》里，阿尔弗雷德穿着晚礼服，侧过脸听芭芭拉说话。画面只给了他半张脸，一侧眉毛就够他发表意见。模型纸上，画师反复调整眉峰、眼皮和下巴的角度，让他连正襟危坐时也能悄悄挖苦人。",
       "sound": "《皮翼之下》和《小丑的圣诞节》里，克莱夫·雷维尔用短促的应答接住布鲁斯的吩咐。小埃弗雷姆·津巴利斯特接演后，往往等上一拍才说出妙处。《最后一笑》里，最懂得克制笑意的人突然笑个不停，布鲁斯立刻听出了危险。",
-      "episodes": ["on-leather-wings", "christmas-with-the-joker", "the-last-laugh", "the-underdwellers", "the-forgotten", "eternal-youth", "the-lion-and-the-unicorn", "tnba-old-wounds"]
+      "category": "蝙蝠家族",
+      "debut": "on-leather-wings",
+      "other": ["eternal-youth", "tnba-old-wounds"],
+      "episodes": ["christmas-with-the-joker", "the-last-laugh", "the-underdwellers", "the-forgotten", "the-lion-and-the-unicorn"]
     },
     "gordon": {
       "title": "戈登局长",
@@ -160,7 +207,10 @@
       "summary": "警局的同僚要逮捕蝙蝠侠，戈登却愿意先听他说完。多年后，芭芭拉也盼着有人肯这样听父亲说话。",
       "portrait": "早在 1990 年的提案片模型纸上，戈登就有了长风衣、方眼镜和浓密的胡须。《布鲁斯·韦恩的奇异秘密》把他和蝙蝠侠放在窗边，亮处留给戈登，暗处只见一双尖耳朵。两人谈起案子来，隔着窗框也像隔着一张办公桌。",
       "sound": "鲍勃·黑斯廷斯让戈登的嗓音带着一点熬夜后的沙哑。平日他会压低声音，给蝙蝠侠留出回答的空当。《危机边缘》开场，同一个声音在台阶上接连发出命令，这回他没打算等老搭档回话。",
-      "episodes": ["on-leather-wings", "the-strange-secret-of-bruce-wayne", "i-am-the-night", "what-is-reality", "shadow-of-the-bat-part-1", "shadow-of-the-bat-part-2", "tnba-holiday-knights", "tnba-over-the-edge"]
+      "category": "哥谭警局",
+      "debut": "on-leather-wings",
+      "other": ["heart-of-steel-part-1", "heart-of-steel-part-2", "a-bullet-for-bullock"],
+      "episodes": ["the-strange-secret-of-bruce-wayne", "i-am-the-night", "what-is-reality", "shadow-of-the-bat-part-1", "shadow-of-the-bat-part-2", "tnba-holiday-knights", "tnba-over-the-edge"]
     },
     "clayface": {
       "title": "泥脸",
@@ -172,7 +222,10 @@
       "summary": "银幕上的马特·哈根永远定格在最好的年纪。银幕外，他能变成任何人，偏偏留不住自己的脸。",
       "portrait": "《泥流》把哈根昔日的明星形象留在斯特拉的收藏里。再看他眼前的身体，手指刚刚伸出去，边缘就开始往下淌。BTAS 的动作稿让整团泥浆顺着手臂向前冲，TNBA 则把肩膀和腹部画得更圆，站着不动也能看出那副身体有多沉。",
       "sound": "朗·普尔曼把一个演员对声音的控制留给了哈根。《泥塑之躯》里，哈根还能清楚地安排一句台词的轻重。等到《泥流》里向斯特拉求助，沙哑的气声挤进句子中间，连一次呼吸都显得吃力。",
-      "episodes": ["feat-of-clay-part-1", "feat-of-clay-part-2", "mudslide", "tnba-holiday-knights"]
+      "category": "经典反派",
+      "debut": "feat-of-clay-part-1",
+      "debutNote": "马特·哈根以电影明星的身份登场。两部曲从一张需要药物维持的脸，讲到一个可以变成任何人的身体。",
+      "episodes": ["feat-of-clay-part-2", "mudslide", "tnba-holiday-knights"]
     },
     "mad-hatter": {
       "title": "疯帽匠",
@@ -184,7 +237,9 @@
       "summary": "泰奇为爱丽丝安排了一场完美的约会。他能让街上的每个人照着剧本演，却不肯把选择结局的权利留给她。",
       "portrait": "《疯狂如帽匠》里，白大褂、玫瑰和桌上的照片先把杰维斯留在一间寻常的办公室。等礼帽戴上，突出的门牙和长鼻子就有了童话插画的味道。TNBA 的设计又把身体缩小，帽檐几乎能把整个人罩住。",
       "sound": "罗迪·麦克道尔念起童谣时，声音会随着韵脚轻快地跳起来。泰奇一着急，客气的称呼还挂在嘴边，话音已经变得尖利。《审判》把他放进七嘴八舌的阿卡姆法庭，那种一板一眼的咬字仍然很好认。",
-      "episodes": ["mad-as-a-hatter", "trial"]
+      "category": "经典反派",
+      "debut": "mad-as-a-hatter",
+      "episodes": ["trial"]
     },
     "killer-croc": {
       "title": "杀手鳄",
@@ -196,7 +251,10 @@
       "summary": "逃进树林的杀手鳄遇见一群退休的马戏演员。他们看到他的脸，先想到的是给他留个住处。",
       "portrait": "《复仇旧账》的动作分镜里，杀手鳄像个摔角手，先站稳双脚，再用肩背把对手举起来。《马戏余生》把镜头推到他脸前，一排尖牙挤出了画框。TNBA 拉长双臂，把皮肤换成更鲜明的绿色，连低头走路的姿势都带上了爬行动物的影子。",
       "sound": "阿伦·金凯德在《马戏余生》里放慢语速，杀手鳄讲起自己的遭遇，连孩子也愿意靠过来听。《鳄鱼之恋》换由布鲁克斯·加德纳出演，娃娃脸兴冲冲地说起两人的未来，他三两句就把话题带回了眼前的买卖。",
-      "episodes": ["vendetta", "almost-got-im", "sideshow", "trial", "bane", "tnba-love-is-a-croc", "tnba-judgment-day"]
+      "category": "经典反派",
+      "debut": "vendetta",
+      "other": ["almost-got-im", "trial", "tnba-judgment-day"],
+      "episodes": ["sideshow", "bane", "tnba-love-is-a-croc"]
     },
     "bane": {
       "title": "贝恩",
@@ -208,7 +266,9 @@
       "summary": "索恩请贝恩来对付蝙蝠侠。贝恩花时间观察猎物，也顺便估量了一下，雇主的那把椅子值多少钱。",
       "portrait": "《贝恩》里，沙袋在拳头和肩膀之间来回摆动。黑白分明的背心勾出胸肩的宽度，一根管线把目光引向头罩。《危机边缘》换上大片黑色皮装和铆钉，红色的连接件在暗处格外显眼。",
       "sound": "亨利·席尔瓦把贝恩的威胁说得很慢。和索恩谈条件时，他有足够的耐心听完报价，再开口给自己定价。到了交手时，那道始终压低的声音突然冲成一声怒吼，听得出他有多不习惯局面脱离掌握。",
-      "episodes": ["bane", "tnba-over-the-edge"]
+      "category": "经典反派",
+      "debut": "bane",
+      "episodes": ["tnba-over-the-edge"]
     },
     "ras-al-ghul": {
       "title": "拉斯·阿尔·古尔",
@@ -220,7 +280,11 @@
       "summary": "罗宾失踪的那天，一位父亲走进蝙蝠洞，请蝙蝠侠帮他寻找女儿。他连这座洞穴的主人是谁都查得出来，怎么会找不到塔莉亚？",
       "portrait": "拉斯两鬓的白发向后挑起，下巴那一小撮胡须却直指胸口。把几张头部研究并排看，他稍稍低头，眉骨便遮住了眼睛。《恶魔的探求》让他和蝙蝠侠在沙漠里拔剑相向。两人都卸下了披风，拉斯依然有那副居高临下的神情。",
       "sound": "大卫·沃纳把「侦探」两个字念得格外郑重。拉斯向蝙蝠侠求助时这样称呼他，向他发出挑战时也一样。到了《决战》，那把低沉的嗓音慢慢讲起西部往事，听得久了，才想起讲故事的人当年就在场。",
-      "episodes": ["off-balance", "the-demon-s-quest-part-1", "the-demon-s-quest-part-2", "avatar", "showdown"]
+      "category": "经典反派",
+      "debut": "off-balance",
+      "debutNote": "拉斯在这一集短暂露面。到了《恶魔的探求》，他亲自登门，请蝙蝠侠和他一起寻找失踪的女儿。",
+      "other": ["showdown"],
+      "episodes": ["the-demon-s-quest-part-1", "the-demon-s-quest-part-2", "avatar"]
     },
     "talia": {
       "title": "塔莉亚",
@@ -231,7 +295,9 @@
       "summary": "第一次见面，塔莉亚和蝙蝠侠追的是同一件失窃的设备。等到一起去埃及找她的父亲，两人依旧只肯把计划说出一半。",
       "portrait": "《失衡》里，眩晕伯爵让整个画面倾斜，塔莉亚和蝙蝠侠得先找回平衡，才有余力提防对方。到了《恶魔的探求》，一绺黑发垂下来，遮住她半张脸。父亲和蝙蝠侠都在等她表态，镜头却只给我们看她望向谁。",
       "sound": "海伦·斯莱特给塔莉亚留了两种亲昵的称呼。她唤蝙蝠侠「爱人」时，尾音轻轻落下。轮到她叫「父亲」，声音里常带着恳求。到了《化身》，她得说服其中一个人，陪她去救另一个。",
-      "episodes": ["off-balance", "the-demon-s-quest-part-1", "the-demon-s-quest-part-2", "avatar"]
+      "category": "亦敌亦友",
+      "debut": "off-balance",
+      "episodes": ["the-demon-s-quest-part-1", "the-demon-s-quest-part-2", "avatar"]
     },
     "man-bat": {
       "title": "人蝠",
@@ -243,7 +309,10 @@
       "summary": "警用飞艇的窗外掠过一道黑影。哥谭警方认得那对翅膀，布鲁斯·韦恩却想先听听蝙蝠研究专家的意见。",
       "portrait": "《皮翼之下》里，人蝠掠过飞艇，张开的双翼几乎盖住了整扇舷窗。凯文·诺兰的姿态研究把翅膀收起来，露出一双弯曲的长腿。再看《猛虎，猛虎》，这回站在蝙蝠侠身边的是穿白大褂的郎斯特罗姆博士，帮他分析另一起动物实验。",
       "sound": "马克·辛格替郎斯特罗姆博士说话时，讲起实验来又快又兴奋。《空中惊魂》里，哥谭再度传来熟悉的尖啸。博士得向妻子解释自己夜里去了哪儿，这一次，每一句回答都带着迟疑。",
-      "episodes": ["on-leather-wings", "tyger-tyger", "terror-in-the-sky"]
+      "category": "亦敌亦友",
+      "debut": "on-leather-wings",
+      "other": ["tyger-tyger"],
+      "episodes": ["terror-in-the-sky"]
     },
     "ventriloquist": {
       "title": "腹语者与疤面",
@@ -254,7 +323,10 @@
       "summary": "疤面开口，手下就听命行事。最怕惹他生气的，是那个把手伸进木偶背后、替他说出每一道命令的人。",
       "portrait": "《读懂我的唇》里，韦斯克把疤面举到手下的视线高度，自己却缩着脖子，躲在礼帽后面。一场谈判拍下来，人人都看着木偶。《双重对白》让韦斯克独自走上街头，身旁空出来的那一点地方，反倒叫人不安。",
       "sound": "乔治·杜扎一人演两角。韦斯克小声赔礼，话还没说完，疤面就用沙哑的吼声把他截住。《双重对白》里，镜头留在韦斯克脸上，光凭画外那一声呵斥，疤面就抢走了整场戏。",
-      "episodes": ["read-my-lips", "trial", "catwalk", "lock-up", "tnba-double-talk"]
+      "category": "经典反派",
+      "debut": "read-my-lips",
+      "other": ["trial", "lock-up"],
+      "episodes": ["catwalk", "tnba-double-talk"]
     },
     "clock-king": {
       "title": "时钟王",
@@ -265,7 +337,9 @@
       "summary": "富盖特只破例改过一次喝咖啡的时间。多年以后，给他这个建议的人当上了市长，整座哥谭都得跟着重新对表。",
       "portrait": "富盖特坐在车厢里，瘦长的身子挺得笔直，活像一座落地钟。等他戴上时钟王的眼镜，圆镜片上又各添了一对指针。《钟王》里，他敢站在列车驶来的轨道上，因为他算过车次。到了《时间脱节》，连蝙蝠侠挥出一拳要花多久，也由他来决定。",
       "sound": "艾伦·拉钦斯把富盖特的日程念得像铁路报时，每个数字都交代得一清二楚。听他对希尔市长发脾气尤其有趣。嗓门越来越高，说到究竟耽搁了多少时间，他又能立刻恢复那份精确。",
-      "episodes": ["the-clock-king", "time-out-of-joint"]
+      "category": "经典反派",
+      "debut": "the-clock-king",
+      "episodes": ["time-out-of-joint"]
     },
     "bullock": {
       "title": "布洛克警探",
@@ -277,7 +351,10 @@
       "summary": "布洛克花了不少工夫说服戈登，让自己带队去抓蝙蝠侠。等有人朝他开枪，他得亲自去请这位老对头帮忙。",
       "portrait": "帽檐压得很低，领带松松垮垮，风衣底下露出一截衬衫。《各执一词》让布洛克有机会亲口讲一遍自己办案的英姿。等到《给布洛克的一颗子弹》跟着他回家，看看那间公寓，就知道这身衣服是怎么穿出来的。",
       "sound": "罗伯特·科斯坦佐说话带着浓重的纽约口音，句子一出口就像在跟人抬杠。《给布洛克的一颗子弹》里，爵士乐陪着警探走过雪夜。他好不容易开口求助，粗哑的嗓音压低了，挖苦蝙蝠侠的习惯却一点没改。",
-      "episodes": ["on-leather-wings", "p-o-v", "vendetta", "a-bullet-for-bullock", "tnba-holiday-knights"]
+      "category": "哥谭警局",
+      "debut": "on-leather-wings",
+      "other": ["christmas-with-the-joker", "it-s-never-too-late", "tnba-mean-seasons", "tnba-critters"],
+      "episodes": ["p-o-v", "vendetta", "a-bullet-for-bullock", "tnba-holiday-knights"]
     }
   },
   "programmes": {
