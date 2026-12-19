@@ -209,6 +209,75 @@
       "portrait": "《贝恩》里，沙袋在拳头和肩膀之间来回摆动。黑白分明的背心勾出胸肩的宽度，一根管线把目光引向头罩。《危机边缘》换上大片黑色皮装和铆钉，红色的连接件在暗处格外显眼。",
       "sound": "亨利·席尔瓦把贝恩的威胁说得很慢。和索恩谈条件时，他有足够的耐心听完报价，再开口给自己定价。到了交手时，那道始终压低的声音突然冲成一声怒吼，听得出他有多不习惯局面脱离掌握。",
       "episodes": ["bane", "tnba-over-the-edge"]
+    },
+    "ras-al-ghul": {
+      "title": "拉斯·阿尔·古尔",
+      "original": "Ra's al Ghul",
+      "aliases": ["拉斯·奥·古", "拉斯·艾尔·古尔", "雷霄古", "拉斯", "Ra’s al Ghul", "Ras al Ghul", "Ra's Al-Ghul"],
+      "voice": "David Warner",
+      "frame": "showdown-01",
+      "design": "t22-ras",
+      "summary": "罗宾失踪的那天，一位父亲走进蝙蝠洞，请蝙蝠侠帮他寻找女儿。他连这座洞穴的主人是谁都查得出来，怎么会找不到塔莉亚？",
+      "portrait": "拉斯两鬓的白发向后挑起，下巴那一小撮胡须却直指胸口。把几张头部研究并排看，他稍稍低头，眉骨便遮住了眼睛。《恶魔的探求》让他和蝙蝠侠在沙漠里拔剑相向。两人都卸下了披风，拉斯依然有那副居高临下的神情。",
+      "sound": "大卫·沃纳把「侦探」两个字念得格外郑重。拉斯向蝙蝠侠求助时这样称呼他，向他发出挑战时也一样。到了《决战》，那把低沉的嗓音慢慢讲起西部往事，听得久了，才想起讲故事的人当年就在场。",
+      "episodes": ["off-balance", "the-demon-s-quest-part-1", "the-demon-s-quest-part-2", "avatar", "showdown"]
+    },
+    "talia": {
+      "title": "塔莉亚",
+      "original": "Talia al Ghul",
+      "aliases": ["塔利亚", "塔莉娅", "塔莉亚·阿尔·古尔", "塔利亚·奥·古", "Talia", "Talia Al-Ghul"],
+      "voice": "Helen Slater",
+      "frame": "the-demon-s-quest-part-2-03",
+      "summary": "第一次见面，塔莉亚和蝙蝠侠追的是同一件失窃的设备。等到一起去埃及找她的父亲，两人依旧只肯把计划说出一半。",
+      "portrait": "《失衡》里，眩晕伯爵让整个画面倾斜，塔莉亚和蝙蝠侠得先找回平衡，才有余力提防对方。到了《恶魔的探求》，一绺黑发垂下来，遮住她半张脸。父亲和蝙蝠侠都在等她表态，镜头却只给我们看她望向谁。",
+      "sound": "海伦·斯莱特给塔莉亚留了两种亲昵的称呼。她唤蝙蝠侠「爱人」时，尾音轻轻落下。轮到她叫「父亲」，声音里常带着恳求。到了《化身》，她得说服其中一个人，陪她去救另一个。",
+      "episodes": ["off-balance", "the-demon-s-quest-part-1", "the-demon-s-quest-part-2", "avatar"]
+    },
+    "man-bat": {
+      "title": "人蝠",
+      "original": "Man-Bat",
+      "aliases": ["人蝙蝠", "柯克·郎斯特罗姆", "柯克·朗斯特罗姆", "郎斯特罗姆博士", "Kirk Langstrom", "Man Bat", "Manbat"],
+      "voice": "Marc Singer（柯克·郎斯特罗姆）",
+      "frame": "on-leather-wings-03",
+      "design": "ep-leather",
+      "summary": "警用飞艇的窗外掠过一道黑影。哥谭警方认得那对翅膀，布鲁斯·韦恩却想先听听蝙蝠研究专家的意见。",
+      "portrait": "《皮翼之下》里，人蝠掠过飞艇，张开的双翼几乎盖住了整扇舷窗。凯文·诺兰的姿态研究把翅膀收起来，露出一双弯曲的长腿。再看《猛虎，猛虎》，这回站在蝙蝠侠身边的是穿白大褂的郎斯特罗姆博士，帮他分析另一起动物实验。",
+      "sound": "马克·辛格替郎斯特罗姆博士说话时，讲起实验来又快又兴奋。《空中惊魂》里，哥谭再度传来熟悉的尖啸。博士得向妻子解释自己夜里去了哪儿，这一次，每一句回答都带着迟疑。",
+      "episodes": ["on-leather-wings", "tyger-tyger", "terror-in-the-sky"]
+    },
+    "ventriloquist": {
+      "title": "腹语者与疤面",
+      "original": "The Ventriloquist & Scarface",
+      "aliases": ["腹语者", "腹语师", "疤面", "疤面人", "疤脸", "阿诺德·韦斯克", "Arnold Wesker", "The Ventriloquist", "Scarface"],
+      "voice": "George Dzundza（韦斯克与疤面）",
+      "frame": "tnba-double-talk-03",
+      "summary": "疤面开口，手下就听命行事。最怕惹他生气的，是那个把手伸进木偶背后、替他说出每一道命令的人。",
+      "portrait": "《读懂我的唇》里，韦斯克把疤面举到手下的视线高度，自己却缩着脖子，躲在礼帽后面。一场谈判拍下来，人人都看着木偶。《双重对白》让韦斯克独自走上街头，身旁空出来的那一点地方，反倒叫人不安。",
+      "sound": "乔治·杜扎一人演两角。韦斯克小声赔礼，话还没说完，疤面就用沙哑的吼声把他截住。《双重对白》里，镜头留在韦斯克脸上，光凭画外那一声呵斥，疤面就抢走了整场戏。",
+      "episodes": ["read-my-lips", "trial", "catwalk", "lock-up", "tnba-double-talk"]
+    },
+    "clock-king": {
+      "title": "时钟王",
+      "original": "Clock King",
+      "aliases": ["钟王", "时计王", "坦普尔·富盖特", "Temple Fugate", "The Clock King"],
+      "voice": "Alan Rachins",
+      "frame": "the-clock-king-01",
+      "summary": "富盖特只破例改过一次喝咖啡的时间。多年以后，给他这个建议的人当上了市长，整座哥谭都得跟着重新对表。",
+      "portrait": "富盖特坐在车厢里，瘦长的身子挺得笔直，活像一座落地钟。等他戴上时钟王的眼镜，圆镜片上又各添了一对指针。《钟王》里，他敢站在列车驶来的轨道上，因为他算过车次。到了《时间脱节》，连蝙蝠侠挥出一拳要花多久，也由他来决定。",
+      "sound": "艾伦·拉钦斯把富盖特的日程念得像铁路报时，每个数字都交代得一清二楚。听他对希尔市长发脾气尤其有趣。嗓门越来越高，说到究竟耽搁了多少时间，他又能立刻恢复那份精确。",
+      "episodes": ["the-clock-king", "time-out-of-joint"]
+    },
+    "bullock": {
+      "title": "布洛克警探",
+      "original": "Harvey Bullock",
+      "aliases": ["布洛克", "哈维·布洛克", "哈维·布洛克警探", "Detective Bullock", "Detective Harvey Bullock"],
+      "voice": "Robert Costanzo",
+      "frame": "a-bullet-for-bullock-03",
+      "design": "portrait-role-5",
+      "summary": "布洛克花了不少工夫说服戈登，让自己带队去抓蝙蝠侠。等有人朝他开枪，他得亲自去请这位老对头帮忙。",
+      "portrait": "帽檐压得很低，领带松松垮垮，风衣底下露出一截衬衫。《各执一词》让布洛克有机会亲口讲一遍自己办案的英姿。等到《给布洛克的一颗子弹》跟着他回家，看看那间公寓，就知道这身衣服是怎么穿出来的。",
+      "sound": "罗伯特·科斯坦佐说话带着浓重的纽约口音，句子一出口就像在跟人抬杠。《给布洛克的一颗子弹》里，爵士乐陪着警探走过雪夜。他好不容易开口求助，粗哑的嗓音压低了，挖苦蝙蝠侠的习惯却一点没改。",
+      "episodes": ["on-leather-wings", "p-o-v", "vendetta", "a-bullet-for-bullock", "tnba-holiday-knights"]
     }
   },
   "programmes": {
@@ -329,6 +398,47 @@
         ["sideshow", "追逐转入荒野。杀手鳄只用一段身世，就让一群陌生人愿意替他挡住蝙蝠侠。"],
         ["bane", "两位重量级选手终于碰面。对远道而来的贝恩来说，这场交手只是热身。"],
         ["tnba-over-the-edge", "警局与蝙蝠侠决裂，贝恩再度登场。这一次，谁在替他打开通往蝙蝠侠的大门？"]
+      ]
+    },
+    "family-expedition": {
+      "title": "与父亲同行", "original": "A Family Expedition", "frame": "avatar-02",
+      "summary": "塔莉亚和蝙蝠侠一起追过窃贼，也一起追过她的父亲。从哥谭到埃及，拉斯总有办法把两个人引向同一个地方。",
+      "characters": ["talia", "ras-al-ghul", "batman"],
+      "episodes": [
+        ["off-balance", "先看两位追踪者如何相遇。塔莉亚知道失窃的设备在哪儿，蝙蝠侠却还不知道她为谁办事。"],
+        ["the-demon-s-quest-part-1", "罗宾和塔莉亚先后传来失踪的消息。两位家长结伴出发，沿途都在打量对方。"],
+        ["the-demon-s-quest-part-2", "穿过沙漠，拉斯终于向侦探谈起他为世界和家人安排的未来。"],
+        ["avatar", "再回到沙漠，这一次换女儿寻找父亲。一卷古埃及文献把三人引向同一座墓穴。"]
+      ]
+    },
+    "voice-in-the-dark": {
+      "title": "黑暗里的声音", "original": "A Voice in the Dark", "frame": "tnba-double-talk-01",
+      "summary": "人蝠的尖啸和疤面的命令，听过一次就能认出来。等它们再度响起，最先听见的人却希望自己听错了。",
+      "characters": ["man-bat", "ventriloquist"],
+      "episodes": [
+        ["on-leather-wings", "眼睛只来得及看见一对翅膀。蝙蝠侠把现场的录音带去请教专家。"],
+        ["terror-in-the-sky", "夜空中又响起尖啸，郎斯特罗姆也想知道，自己究竟忘记了什么。"],
+        ["read-my-lips", "从屋顶转进人偶仓库。一群劫匪齐齐转向发号施令的头目，先看他们的视线落在哪里。"],
+        ["tnba-double-talk", "韦斯克有了自己的住处。夜深人静，房间里多出一个他再熟悉不过的声音。"]
+      ]
+    },
+    "on-the-clock": {
+      "title": "分秒不差", "original": "On the Clock", "frame": "time-out-of-joint-02",
+      "summary": "时钟王两次向希尔市长寻仇。头一次他熟记哥谭的时刻表，第二次他能让整座城市慢下来。",
+      "characters": ["clock-king", "batman"],
+      "episodes": [
+        ["the-clock-king", "先跟富盖特坐一趟火车。记住他看表的次数，再看他怎样穿过车流。"],
+        ["time-out-of-joint", "拍卖场上的东西转眼消失。跟着蝙蝠侠和罗宾，把这一眨眼的工夫拆开来看。"]
+      ]
+    },
+    "bullocks-beat": {
+      "title": "布洛克办案", "original": "Bullock’s Beat", "frame": "a-bullet-for-bullock-01",
+      "summary": "先是证人，再是嫌疑人，最后成了报案人。三桩案子，布洛克每回都得重新想想，要不要把实情告诉蝙蝠侠。",
+      "characters": ["bullock", "batman", "killer-croc"],
+      "episodes": [
+        ["p-o-v", "一场突袭出了岔子。先听布洛克讲，再对照两位同事各自记得的细节。"],
+        ["vendetta", "旧案里的人接连失踪，线索指向布洛克。平日最让他头疼的人开始替他查案。"],
+        ["a-bullet-for-bullock", "轮到警探自己成了靶子。要从他得罪过的人里找出凶手，蝙蝠侠可有得忙了。"]
       ]
     }
   }

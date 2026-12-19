@@ -48,24 +48,30 @@ def design_plates(characters):
     packet = load_artbook("tas")
     book = packet["book"]
     images = {row["id"]: row for row in packet["images"] if not row["spoiler"]}
-    plates = {}
-    for chapter in packet["chapters"]:
+    sources = {}
+    for chapter in packet["chapters"] + packet["episodeAdditions"]:
         url = chapter["target"] + "#" + chapter["id"]
         for block in chapter["blocks"]:
-            if block["containsSpoilers"]:
-                continue
-            for key in block["imageIds"]:
-                if key not in wanted:
-                    continue
-                asset = images[key]
-                credit = f'{book["title"]} ({book["year"]})'
-                if asset["creator"]:
-                    credit += " · " + asset["creator"]
-                plates[key] = (
-                    f'<h2>{esc(asset["kind"])}</h2><div class="bill-design">'
-                    f'{picture(asset)}<p class="fine">{esc(credit)}</p>'
-                    f'<a href="{esc(url)}">制作图册 · {esc(block["title"])}</a></div>'
-                )
+            if not block["containsSpoilers"]:
+                for key in block["imageIds"]:
+                    sources[key] = (url, "制作图册 · " + block["title"])
+
+    plates = {}
+    for key in wanted:
+        asset = images[key]
+        if asset.get("portraitRole"):
+            url = "/tas/archive/voices/#" + asset["portraitRole"]
+            label = "查看配音档案"
+        else:
+            url, label = sources[key]
+        credit = f'{book["title"]} ({book["year"]})'
+        if asset["creator"]:
+            credit += " · " + asset["creator"]
+        plates[key] = (
+            f'<h2>{esc(asset["kind"])}</h2><div class="bill-design">'
+            f'{picture(asset)}<p class="fine">{esc(credit)}</p>'
+            f'<a href="{esc(url)}">{esc(label)}</a></div>'
+        )
     return plates
 
 

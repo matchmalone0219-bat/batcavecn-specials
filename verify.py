@@ -656,12 +656,21 @@ for group, items in bills.items():
         ids = item['episodes'] if group == 'characters' else [key for key, note in item['episodes']]
         expected = [f'/tas/episodes/{key}/' for key in ids]
         assert len(set(ids)) == len(ids) >= 2
-        assert [link for link in parsed[url].links if link.startswith('/tas/episodes/')] == expected
+        assert [link for link in parsed[url].links if link.startswith('/tas/episodes/')
+                and '#artbook-' not in link] == expected
         assert all(url in parsed[link].links for link in expected)
         if "design" in item:
             plate = next(a for a in load_artbook('tas')['images'] if a['id'] == item['design'])
             assert not plate['spoiler'] and '/assets/media/' + plate['file'] in parsed[url].links
-            assert any(link.startswith('/tas/archive/') and '#artbook-' in link for link in parsed[url].links)
+            if plate.get('portraitRole'):
+                assert '/tas/archive/voices/#' + plate['portraitRole'] in parsed[url].links
+            else:
+                assert any(link.startswith(('/tas/archive/', '/tas/episodes/')) and '#artbook-' in link
+                           for link in parsed[url].links)
+        if group == 'characters':
+            assert any(link.startswith('/tas/programmes/') for link in parsed[url].links)
+            tags = next(r['tags'] for r in search if r['url'] == url)
+            assert all(term in tags for term in [*item['aliases'], item['voice']])
         for key in item.get('characters', []):
             profile = f'/tas/characters/{key}/'
             assert profile in parsed[url].links and url in parsed[profile].links
