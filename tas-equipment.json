@@ -1,4 +1,10 @@
 {
+  "members": {
+    "dick-robin": {"label": "罗宾（迪克）", "character": "robin", "names": ["迪克·格雷森", "Dick Grayson", "罗宾", "Robin"]},
+    "tim-robin": {"label": "罗宾（提姆）", "character": "robin", "names": ["提姆·德雷克", "蒂姆·德雷克", "Tim Drake", "罗宾", "Robin"]},
+    "batgirl": {"label": "蝙蝠女", "character": "batgirl", "names": ["芭芭拉·戈登", "Barbara Gordon", "蝙蝠女", "Batgirl"]},
+    "nightwing": {"label": "夜翼", "character": "robin", "names": ["迪克·格雷森", "Dick Grayson", "夜翼", "Nightwing"]}
+  },
   "items": {
     "batmobile": {
       "title": "蝙蝠车", "original": "Batmobile", "group": "载具", "aliases": ["蝙蝠战车", "蝙蝠车造型沿革", "厄尔·库珀", "Earl Cooper"],
@@ -12,6 +18,7 @@
       ],
       "images": ["batmobile-11", "batmobile-18", "batmobile-05", "t21-car", "t03-car"],
       "characters": ["batman", "robin", "penguin"], "places": ["batcave"],
+      "members": {"dick-robin": ["the-mechanic"], "tim-robin": ["tnba-sins-of-the-father"]},
       "episodes": {
         "on-leather-wings": "蝙蝠侠驾车出动，地面上的引擎声与空中的振翅声交替出现。",
         "the-mechanic": "一次严重损伤把车送回制造者手里。厄尔回忆起他和蝙蝠侠第一次谈造车的情景。",
@@ -28,6 +35,7 @@
       "note": "蝙蝠翼能把搜寻范围从哥谭的屋顶一路延伸到荒漠。阿尔弗雷德也坐过驾驶席，跟机载电脑争论该在哪里降落。布鲁斯·蒂姆和谢恩·波因德克斯特画出的机翼占去了机身两侧的大部分空间，拉塞尔·钟用一线亮色标出座舱。",
       "images": ["t21-wing", "batplane-07", "wing-claw", "new-batplane-08"],
       "characters": ["batman", "alfred", "robin"], "places": ["batcave"],
+      "members": {"tim-robin": ["tnba-never-fear"]},
       "episodes": {
         "feat-of-clay-part-1": "蝙蝠翼从上方截住贝尔的车。机翼之间伸出一只机械爪，追逐变成了空中的问话。",
         "the-forgotten": "布鲁斯失去音讯。阿尔弗雷德登上蝙蝠翼，循着线索飞向远离市区的矿场。",
@@ -45,7 +53,7 @@
       "summary": "挡风罩下亮起两只绿色表盘。到了积雪的街道，镜头转而盯住前轮。",
       "note": "蝙蝠摩托把驾驶者的整个上身都露在车外。压低肩膀、转弯、急刹，披风的方向跟着变。在《空中惊魂》里，前轮伸出的防滑钉先在特写里闪了一下，随后车灯才照亮雪地。",
       "images": ["batcycle-09", "batcycle-05"],
-      "characters": ["batman", "robin"], "places": ["batcave"],
+      "characters": ["batman"], "places": ["batcave"],
       "episodes": {
         "two-face-part-2": "双面人开始报复黑帮。蝙蝠侠换上两轮座驾，穿行在小巷间。",
         "terror-in-the-sky": "蝙蝠侠驾车追赶掠过街头的飞行怪物。前轮贴着积雪，视线却得一直盯着天上。"
@@ -62,6 +70,7 @@
       "note": "沿着哥谭的河道追踪目标，蝙蝠侠能先贴着水面疾驶，再让整艘艇潜下去。《最后一笑》把两个世界接了起来。上面是载着毒气的垃圾船，下面是游鱼身旁悄悄逼近的蝙蝠艇。",
       "images": ["batboat-07", "batboat-05", "new-batboat-01"],
       "characters": ["batman", "joker", "robin"], "places": ["harbor"],
+      "members": {"tim-robin": ["tnba-sins-of-the-father"]},
       "episodes": {
         "the-last-laugh": "愚人节的笑声沿河扩散。蝙蝠侠沿水路接近小丑的垃圾船。",
         "tnba-sins-of-the-father": "追逐延伸到码头边。坐进驾驶舱的提姆，眼前是一整排陌生的按钮。"
@@ -76,11 +85,17 @@
       "summary": "横杆下露出两只手，展开的翼面把蝙蝠侠的剪影拉得比披风还宽。",
       "note": "短程侦察时，蝙蝠侠可以带着折叠的滑翔翼登上高处，再借高度滑向目标。近景能看清握杆与支架，镜头一拉远，月亮前只剩一只张开翅膀的黑蝙蝠。",
       "images": ["batglider-05", "batglider-01"],
-      "characters": ["batman"], "places": ["batcave"],
+      "characters": ["batman", "robin"], "places": ["batcave"],
+      "members": {"dick-robin": ["the-mechanic"]},
       "episodes": {
         "heart-of-steel-part-1": "追查高科技窃案时，蝙蝠侠从高处展开滑翔翼，悄悄接近目标。",
         "the-mechanic": "蝙蝠侠和罗宾的座椅各藏有一副滑翔翼。两片黑影在夜色里并肩滑过。"
-      }
+      },
+      "compare": {
+        "btas": ["batglider-01", "蝙蝠侠两手握着横杆，身体悬在翼面下方。透过手臂之间的空隙，还能看到身后的天空。"],
+        "tnba": ["nightwing-launch", "夜翼伸直双臂，翼膜从手臂一直连到腰侧。双手摊开，滑翔翼和人影合成了一个三角形。"]
+      },
+      "related": "nightwing-glider"
     },
     "nightcycle": {
       "title": "夜翼摩托", "original": "Nightcycle", "group": "载具", "aliases": ["夜翼机车", "迪克·格雷森", "摩托车"],
@@ -88,6 +103,7 @@
       "note": "迪克有了自己的住处、自己的计划，也有了一辆自己动手打理的摩托。车头那道短促的蓝光很容易认。即便镜头还没拍到骑手的脸，也知道这回到场的是夜翼。",
       "images": ["new-nightcycle-02", "new-nightcycle-01"],
       "characters": ["robin", "catwoman"], "places": ["harbor"],
+      "members": {"nightwing": ["tnba-you-scratch-my-back"]},
       "episodes": {"tnba-you-scratch-my-back": "从迪克在摩托旁忙碌的片刻，到他与猫女联手查走私，曾经的罗宾有了自己的办案习惯。"},
       "related": "batcycle"
     },
@@ -116,6 +132,94 @@
         "tnba": ["tnba-never-fear-01", "黄色底纹消失，黑色蝙蝠的翅尖直接伸向两肩。头罩和披风在阴影中连成一整片。"]
       }
     },
+    "dick-robin-suit": {
+      "title": "迪克的罗宾战衣", "original": "Robin Suit · Dick Grayson", "group": "随身装备",
+      "aliases": ["初代罗宾", "罗宾制服", "披风", "眼罩"],
+      "summary": "黑披风一扬，露出一整片明黄。再看短袖、手套和长裤，三处绿色就能认出迪克。",
+      "note": "迪克走在前面时，披风的黑色外层几乎盖住了整件红上衣。等他回身，黄色衬里就沿着手臂亮起来。《旧伤》里有个辨认时间的小窍门。上一刻迪克胸前还是一只蓝鸟，等绿色短袖再度入画，故事已经回到他当罗宾的日子。",
+      "images": ["dick-robin", "christmas-with-the-joker-03", "t04-robin", "dick-flashback"],
+      "characters": ["robin"], "places": [],
+      "members": {"dick-robin": ["christmas-with-the-joker", "robin-s-reckoning-part-1", "shadow-of-the-bat-part-2", "tnba-old-wounds"]},
+      "episodes": {
+        "christmas-with-the-joker": "圣诞夜的追逐中，罗宾腾空跃起，绿色裤腿几乎冲出了画面。",
+        "robin-s-reckoning-part-1": "码头边，迪克陪蝙蝠侠守着工地。黑披风裹住肩膀，眼罩下还看得见他的神情。",
+        "shadow-of-the-bat-part-2": "罗宾与蝙蝠女一起追查梅森。两人并肩时，迪克披风的黄衬里和芭芭拉胸前的黄蝙蝠格外显眼。",
+        "tnba-old-wounds": "迪克向提姆讲起往事。回忆中的罗宾仍穿着绿袖上衣，站在蝙蝠侠身边。"
+      },
+      "compare": {
+        "btas": ["dick-robin", "迪克的绿袖和长裤隔着一件红上衣。披风垂到小腿，领口下方的黄色短横扣一路排到胸前。"],
+        "tnba": ["tim-patrol", "提姆的短袖和手套换成了黑色，红色从上衣一直延伸到裤腿。腰带和披风内侧仍是熟悉的亮黄。"]
+      },
+      "related": "tim-robin-suit"
+    },
+    "tim-robin-suit": {
+      "title": "提姆的罗宾战衣", "original": "Robin Suit · Tim Drake", "group": "随身装备",
+      "aliases": ["二代罗宾", "新罗宾", "罗宾制服", "披风", "眼罩"],
+      "summary": "胸口的 R 还在，绿袖换成了黑袖。新罗宾一抬头，眼罩上两片白色就睁得滚圆。",
+      "note": "提姆第一次凑近这件战衣时，手指和胸徽之间还隔着一层玻璃。等他穿上它跑到屋顶，镜头拉远，红色裤腿和披风的黄衬里跟着脚步一闪一闪。哪怕身旁站着一整片黑披风，也很难看丢这个小个子。",
+      "images": ["tim-robin", "robin-case", "tim-patrol", "t17-robin-maquette"],
+      "characters": ["robin"], "places": ["batcave"],
+      "members": {"tim-robin": ["tnba-sins-of-the-father", "tnba-growing-pains", "tnba-old-wounds"]},
+      "episodes": {
+        "tnba-sins-of-the-father": "提姆在蝙蝠洞停下脚步，抬头打量玻璃柜里的罗宾战衣。",
+        "tnba-growing-pains": "两人走过屋顶，提姆的头才到蝙蝠侠肩下。夜巡途中，他遇到了一个叫安妮的女孩。",
+        "tnba-old-wounds": "提姆穿着红黑战衣向夜翼打听，上一位罗宾为什么离开了蝙蝠侠。"
+      },
+      "related": "dick-robin-suit"
+    },
+    "batgirl-suit": {
+      "title": "蝙蝠女战衣", "original": "Batgirl Suit", "group": "随身装备",
+      "aliases": ["蝙蝠女制服", "蝙蝠女披风", "头罩", "黄蝙蝠"],
+      "summary": "从灰衣蓝披风到黑衣黄长靴，芭芭拉胸前那只黄色蝙蝠一直没变。",
+      "note": "《蝙蝠之影》里，芭芭拉希望蝙蝠侠能出面支持父亲。等不到他，她自己披上了披风。早期头罩露出眼睛，转头时还能看清她在瞧谁。到《女孩之夜》，她往地上一伏，黑衣融进暗处，黄手套和长靴便把落地的姿势勾了出来。",
+      "images": ["batgirl-grey", "batgirl-cowl", "batgirl-black", "t09-batgirl-detail"],
+      "characters": ["batgirl"], "places": [],
+      "members": {"batgirl": ["shadow-of-the-bat-part-1", "shadow-of-the-bat-part-2", "batgirl-returns", "tnba-girls-nite-out"]},
+      "episodes": {
+        "shadow-of-the-bat-part-1": "戈登受到指控，芭芭拉为声援父亲准备了一身带着尖耳和披风的行头。",
+        "shadow-of-the-bat-part-2": "蝙蝠女追上罗宾，两人从各查各的线索，到一起寻找蝙蝠侠。",
+        "batgirl-returns": "博物馆失窃案让芭芭拉再次戴起头罩。镜头推近，蓝色边缘下露出一绺红发。",
+        "tnba-girls-nite-out": "飞镖掠过身后，芭芭拉单手撑地，披风在背上翻起一角。"
+      },
+      "compare": {
+        "btas": ["batgirl-grey", "灰衣上只有胸徽和腰带两处暖色。蓝披风从肩头垂下，和手套的颜色接在一起。"],
+        "tnba": ["batgirl-black", "手套和长靴也染上了胸徽的黄色。芭芭拉一弯腰，几块亮色便在黑衣周围散开。"]
+      }
+    },
+    "nightwing-suit": {
+      "title": "夜翼战衣", "original": "Nightwing Suit", "group": "随身装备",
+      "aliases": ["夜翼制服", "蓝鸟", "飞鸟胸徽", "眼罩"],
+      "summary": "迪克收起披风，胸前换上一只浅蓝色的飞鸟。两边的翼尖沿着肩线向上挑起。",
+      "note": "和蝙蝠侠并排跑起来，迪克的肩膀和手臂始终清清楚楚。大块的黑色只在胸前让出一片地方，蓝鸟的尾羽指向腰间，两翼在肩头张开。到《互惠之约》里他纵身一跃，这身贴身的黑衣才露出另一双翅膀。",
+      "images": ["nightwing-blue", "nightwing-moon", "tnba-animal-act-03", "t09-nightwing"],
+      "characters": ["robin"], "places": [],
+      "members": {"nightwing": ["tnba-you-scratch-my-back", "tnba-animal-act", "tnba-old-wounds"]},
+      "episodes": {
+        "tnba-you-scratch-my-back": "迪克在红色窗前举起双手，浅蓝色胸徽的轮廓从肩头一直画到胸口。",
+        "tnba-animal-act": "马戏团的案子让夜翼和蝙蝠侠再次并肩奔跑。同样穿着黑衣，身后只有一件披风。",
+        "tnba-old-wounds": "月光下，胸前带着蓝鸟的迪克面对穿着罗宾战衣的提姆，谈起自己与布鲁斯的旧事。"
+      }
+    },
+    "nightwing-glider": {
+      "title": "夜翼滑翔翼", "original": "Nightwing Glider", "group": "随身装备",
+      "aliases": ["滑翔翼膜", "滑翔衣", "翼装", "Glider Wings"],
+      "summary": "双臂一展，夜翼腋下各张开一片黑色翼膜。两手空空，他已经滑过了楼顶。",
+      "note": "蝙蝠侠和蝙蝠女还想追问，迪克先一步跃出了屋顶。远景里，他的双臂与腰侧之间忽然多出两片三角形。等他滑近镜头，红色夜空把翼膜下沿衬得格外清楚，胸前那只蓝鸟也跟着迎面扑来。",
+      "images": ["nightwing-launch", "tnba-you-scratch-my-back-03", "nightwing-membrane"],
+      "characters": ["robin"], "places": [],
+      "members": {"nightwing": ["tnba-you-scratch-my-back"]},
+      "episodes": {"tnba-you-scratch-my-back": "迪克不愿交代和猫女的计划。他张开双臂滑走，把蝙蝠侠和蝙蝠女留在屋顶。"},
+      "related": "glider"
+    },
+    "fire-suit": {
+      "title": "蝙蝠防火战衣", "original": "Fireproof Batsuit", "group": "随身装备",
+      "aliases": ["防火服", "耐火战衣", "防火装甲", "萤火虫", "Firefly", "Fire Suit"],
+      "summary": "面罩封住下半张脸，黑色胸甲上亮起一只银灰色蝙蝠。这回蝙蝠侠要迎着火焰上楼。",
+      "note": "萤火虫的喷枪一亮，楼梯上的人影就被火光吞了进去。仔细看，最亮的地方还能辨出蝙蝠的轮廓。平日那身灰衣配黑胸徽的明暗关系在这里倒了过来。镜头推近，连头罩下惯常露出的嘴和下巴也包得严严实实。",
+      "images": ["fire-armor", "fire-impact", "fire-cowl"],
+      "characters": ["batman"], "places": [],
+      "episodes": {"tnba-torch-song": "烟火技师林斯把火焰对准了舞台以外的人。蝙蝠侠换上防火战衣，赶去营救歌手卡西迪。"}
+    },
     "utility-belt": {
       "title": "万能腰带", "original": "Utility Belt", "group": "随身装备", "aliases": ["装备腰带", "多功能腰带", "工具腰带"],
       "summary": "披风一掀，金色腰带把灰色战衣分成上下两段。细小的随身工具都收在伸手可及的地方。",
@@ -131,19 +235,29 @@
       "title": "蝙蝠镖", "original": "Batarang", "group": "随身装备", "aliases": ["蝙蝠飞镖", "蝙蝠回旋镖", "飞镖"],
       "summary": "片头的飞镖打掉手枪。《蝙蝠女归来》里，芭芭拉瞄准的是半空中的一根长鞭。",
       "note": "片头只用一格分镜，就把持枪的手、飞出去的枪和蝙蝠镖摆在了三个方向。《蝙蝠女归来》的分镜把动作拆得更细。猫女先扬鞭，蝙蝠女随即出手，两道轨迹在展厅里迎面相撞。",
-      "images": ["opening-batarang", "ep2-batgirl-whip"],
-      "characters": ["batman", "batgirl", "catwoman"], "places": ["university"],
-      "episodes": {"batgirl-returns": "大学博物馆里，猫女和蝙蝠女隔着展品交手。两人还没靠近，长鞭与飞镖已经碰到一起。"}
+      "images": ["opening-batarang", "ep2-batgirl-whip", "tim-batarang"],
+      "characters": ["batman", "batgirl", "catwoman", "robin"], "places": ["university"],
+      "members": {"batgirl": ["batgirl-returns"], "tim-robin": ["tnba-sins-of-the-father"]},
+      "episodes": {
+        "batgirl-returns": "大学博物馆里，猫女和蝙蝠女隔着展品交手。两人还没靠近，长鞭与飞镖已经碰到一起。",
+        "tnba-sins-of-the-father": "双面人的枪口朝着前方。提姆从他背后跃起，手里的蝙蝠镖已经举过肩头。"
+      },
+      "compare": {
+        "btas": ["ep2-batgirl-whip", "《蝙蝠女归来》的分镜里，飞镖已经离手，沿着它飞过的方向看去，正好迎上猫女的长鞭。"],
+        "tnba": ["tim-batarang", "《父辈之罪》把动作停在出手之前。提姆屈起手肘，蝙蝠镖的尖角刚好探出手套。"]
+      }
     },
     "grapnel-gun": {
       "title": "抓钩枪与蝙蝠索", "original": "Grapnel Gun & Batrope", "group": "随身装备",
       "aliases": ["钩爪枪", "爪钩枪", "钩索枪", "蝙蝠抓钩", "绳枪", "绳索", "Grappling Gun", "Grappling Hook", "Bat Rope"],
       "summary": "一手护住身边的人，一手把钩索送向高处。绳子绷直的一刻，下坠变成了摆荡。",
       "note": "《皮翼之下》里，蝙蝠侠把带钩的绳索抡过头顶，观众有时间看清绳圈是怎样张开的。《危机边缘》把这段预备动作缩到一瞬。抓钩枪口冒出两缕白烟，斜线已经伸出画框，另一只手还紧紧揽着罗宾。",
-      "images": ["grapnel-gun", "grapnel-line"],
+      "images": ["grapnel-gun", "grapnel-line", "tim-grapnel"],
       "characters": ["batman", "robin", "gordon"], "places": ["batcave"],
+      "members": {"tim-robin": ["tnba-growing-pains", "tnba-over-the-edge"]},
       "episodes": {
         "on-leather-wings": "实验室的追捕中，蝙蝠侠腾出一只手抡起钩索，另一只手护住身旁的警员。",
+        "tnba-growing-pains": "提姆伸直手臂，黑色抓钩枪正对着镜头，弯钩还收在枪口。",
         "tnba-over-the-edge": "蝙蝠侠带着罗宾避开追兵，两个人的重量都落在了射向高处的那根绳索上。"
       },
       "compare": {
@@ -185,6 +299,7 @@
       "note": "《罗宾的清算·上篇》开场，望远镜挡住了蝙蝠侠的眼睛。画面从脸部特写切到远处的工地，又回到搭档身边。两个人明明守着同一个目标，听见一个熟悉的名字后，蝙蝠侠却想独自查下去。",
       "images": ["robin-s-reckoning-part-1-01", "robin-s-reckoning-part-1-02", "robin-s-reckoning-part-1-03"],
       "characters": ["batman", "robin"], "places": ["harbor"],
+      "members": {"dick-robin": ["robin-s-reckoning-part-1"]},
       "episodes": {"robin-s-reckoning-part-1": "蝙蝠侠与罗宾在高处守候，等待来工地收取保护费的人现身。"}
     },
     "flashlight": {
@@ -203,6 +318,7 @@
       "note": "《皮翼之下》把出车拆成几个短镜头。布鲁斯坐进驾驶舱，车尾喷出火光，下一眼看见的已是迎面而来的车灯。到了《机械师》，镜头从正后方盯着同一个喷口。驾驶席上的两个人都想让车慢下来，火光却越烧越亮。",
       "images": ["turbine-start", "turbine-rear"],
       "vehicles": ["batmobile"], "characters": ["batman", "robin", "penguin"], "places": ["batcave"],
+      "members": {"dick-robin": ["the-mechanic"]},
       "episodes": {
         "on-leather-wings": "调查实验室遇袭案之前，蝙蝠侠从洞中出发。喷口的光先照亮车尾，再沿着地面铺开。",
         "the-mechanic": "蝙蝠车失去控制，喷口朝着镜头亮起。蝙蝠侠与罗宾得弄清是谁在操纵车速。"
@@ -215,6 +331,7 @@
       "note": "蝙蝠车的驾驶席和乘客席都配有折叠滑翔翼。《机械师》先拍座舱里的两张脸，再把两个人缩成夜空中并排的剪影。近景里能看清蝙蝠侠握着横杆，身后的翼面已经完全展开。",
       "images": ["seat-launch", "seat-glide", "seat-close"],
       "vehicles": ["batmobile", "glider"], "characters": ["batman", "robin"], "places": [],
+      "members": {"dick-robin": ["the-mechanic"]},
       "episodes": {"the-mechanic": "车轮离开路面的一刻，座舱盖向上翻起。接下来的远景里，两副滑翔翼各自接住一名乘员。"}
     },
     "batwing-claw": {
@@ -253,6 +370,7 @@
       "note": "蝙蝠洞大半隐在黑暗里，只有这座陈列柜从头到脚亮着。提姆走近时，玻璃把他的脸和制服隔在两侧。等镜头拉远，空着的眼罩、垂下的披风和一双长靴，刚好拼出一个和他差不多高的身影。",
       "images": ["robin-case", "robin-case-wide"],
       "characters": ["robin", "alfred", "batman"], "places": ["batcave"],
+      "members": {"tim-robin": ["tnba-sins-of-the-father"]},
       "episodes": {"tnba-sins-of-the-father": "第一次来到蝙蝠洞，提姆在一套罗宾制服前停下脚步，阿尔弗雷德就在不远处。"}
     },
     "medical-bay": {
@@ -262,6 +380,7 @@
       "note": "提姆刚来到蝙蝠洞，迎接他的是穿着晚礼服的阿尔弗雷德。镜头转到急救台上，披风的一角从台边垂下，旁边摆着台灯、瓶子和几卷绷带。平日从后方接应布鲁斯的人，此刻站在画面正中。",
       "images": ["medical-bay", "tim-arrival"],
       "characters": ["alfred", "batman", "robin"], "places": ["batcave"],
+      "members": {"tim-robin": ["tnba-sins-of-the-father"]},
       "episodes": {"tnba-sins-of-the-father": "阿尔弗雷德一边照看受伤的蝙蝠侠，一边还得招呼跟着回到洞里的小客人。"}
     },
     "bat-signal": {
@@ -736,6 +855,166 @@
       "sourcePage": "https://dcanimated.com/tnba/tnba-episodes/tnba-ep-02sinsofthefather/",
       "imageUrl": "https://dcanimated.com/WF/batman/tnba/episodes/02sinsofthefather/43.jpg",
       "sha256": "9554e80dd1a7a61f9809eeacff65a341ade380055a31b6f0be717ad622d790cf"
+    },
+    "dick-robin": {
+      "file": "equipment/dick-robin.png",
+      "width": 1436,
+      "height": 1080,
+      "alt": "迪克走在蝙蝠女前面，绿色短袖和长裤之间是红色上衣和金色腰带",
+      "credit": "DC / Warner Bros. · The World’s Finest",
+      "sourcePage": "https://dcanimated.com/WF/batman/btas/episodes/shadowbatp2/",
+      "imageUrl": "https://dcanimated.com/WF/batman/btas/episodes/shadowbatp2/21.jpg",
+      "sha256": "e97d86dd21b3b67f1e0b7e7a51750852c0606a6c067e005df5cd729226261217"
+    },
+    "dick-flashback": {
+      "file": "equipment/dick-flashback.png",
+      "width": 1436,
+      "height": 1080,
+      "alt": "《旧伤》的回忆里，戴着黑眼罩的迪克站在蝙蝠侠身旁，肩头露出绿色的衣袖",
+      "credit": "DC / Warner Bros. · The World’s Finest",
+      "sourcePage": "https://dcanimated.com/tnba/tnba-episodes/tnba-ep-17oldwounds/",
+      "imageUrl": "https://dcanimated.com/WF/batman/tnba/episodes/17oldwounds/127.jpg",
+      "sha256": "0d67e98d44dbdaa6d0123ce6360b18a4d48a4515e3db79fc1e6ffc89f2151b82"
+    },
+    "tim-robin": {
+      "file": "equipment/tim-robin.png",
+      "width": 1436,
+      "height": 1080,
+      "alt": "提姆抬头望去，黑色短袖和手套之间露出一截手臂，胸前缀着黄色的 R",
+      "credit": "DC / Warner Bros. · The World’s Finest",
+      "sourcePage": "https://dcanimated.com/tnba/tnba-episodes/tnba-ep-02sinsofthefather/",
+      "imageUrl": "https://dcanimated.com/WF/batman/tnba/episodes/02sinsofthefather/154.jpg",
+      "sha256": "ff38417fb1ea922c25011900f9551890cd3afd07369cdf74088354ccf5b3f7e5"
+    },
+    "tim-patrol": {
+      "file": "equipment/tim-patrol.png",
+      "width": 1436,
+      "height": 1080,
+      "alt": "屋顶上，提姆走在蝙蝠侠身边，披风两侧翻出黄色衬里",
+      "credit": "DC / Warner Bros. · The World’s Finest",
+      "sourcePage": "https://dcanimated.com/tnba/tnba-episodes/tnba-ep-08growingpains/",
+      "imageUrl": "https://dcanimated.com/WF/batman/tnba/episodes/08growingpains/17.jpg",
+      "sha256": "db4bdba397015a868e9be99c3104f9db29b1470b25e371bbfec1d1fc09d07f61"
+    },
+    "tim-grapnel": {
+      "file": "equipment/tim-grapnel.png",
+      "width": 1436,
+      "height": 1080,
+      "alt": "提姆伸直手臂，抓钩枪前端露出弯钩",
+      "credit": "DC / Warner Bros. · The World’s Finest",
+      "sourcePage": "https://dcanimated.com/tnba/tnba-episodes/tnba-ep-08growingpains/",
+      "imageUrl": "https://dcanimated.com/WF/batman/tnba/episodes/08growingpains/77.jpg",
+      "sha256": "1b23494f9b881b9591b3afb5c7ed72021617b91e3f995d57bf0c10c5bf52d865"
+    },
+    "tim-batarang": {
+      "file": "equipment/tim-batarang.png",
+      "width": 1436,
+      "height": 1080,
+      "alt": "双面人举着枪，身后的提姆将一枚黑色蝙蝠镖举过肩头",
+      "credit": "DC / Warner Bros. · The World’s Finest",
+      "sourcePage": "https://dcanimated.com/tnba/tnba-episodes/tnba-ep-02sinsofthefather/",
+      "imageUrl": "https://dcanimated.com/WF/batman/tnba/episodes/02sinsofthefather/145.jpg",
+      "sha256": "319585202e23bf4cb098fbe3ccbb3e08698e9ecd1fa35493d8751a272839b07e"
+    },
+    "batgirl-grey": {
+      "file": "equipment/batgirl-grey.png",
+      "width": 1436,
+      "height": 1080,
+      "alt": "芭芭拉握起拳头，灰色战衣胸前的黄色蝙蝠和腰带上下呼应",
+      "credit": "DC / Warner Bros. · The World’s Finest",
+      "sourcePage": "https://dcanimated.com/WF/batman/btas/episodes/shadowbatp1/",
+      "imageUrl": "https://dcanimated.com/WF/batman/btas/episodes/shadowbatp1/135.jpg",
+      "sha256": "a744dde7074451a25357b4c674249c4272703585679a29326132ab4cd1e2cae1"
+    },
+    "batgirl-cowl": {
+      "file": "equipment/batgirl-cowl.png",
+      "width": 1436,
+      "height": 1080,
+      "alt": "街灯下，蓝色头罩贴着芭芭拉的脸颊，红发从两侧垂下",
+      "credit": "DC / Warner Bros. · The World’s Finest",
+      "sourcePage": "https://dcanimated.com/WF/batman/btas/episodes/batgirlreturns/",
+      "imageUrl": "https://dcanimated.com/WF/batman/btas/episodes/batgirlreturns/43.jpg",
+      "sha256": "a7fd787ddb076d4d985b71b47ea3cdbe7b8df710202d78800f50d77a791c7870"
+    },
+    "batgirl-black": {
+      "file": "equipment/batgirl-black.png",
+      "width": 1436,
+      "height": 1080,
+      "alt": "蝙蝠女俯身躲过一排飞镖，黄手套和长靴几乎贴在地面上",
+      "credit": "DC / Warner Bros. · The World’s Finest",
+      "sourcePage": "https://dcanimated.com/tnba/tnba-episodes/tnba-ep-20girlsniteout/",
+      "imageUrl": "https://dcanimated.com/WF/batman/tnba/episodes/20girlsniteout/150.jpg",
+      "sha256": "953459fe8c035250398e1110bc0c3c90db1e8d884e90d688193e0e5e9802ddd3"
+    },
+    "nightwing-blue": {
+      "file": "equipment/nightwing-blue.png",
+      "width": 1436,
+      "height": 1080,
+      "alt": "夜翼在红色窗前抬起双手，浅蓝色飞鸟从胸口一直伸向两肩",
+      "credit": "DC / Warner Bros. · The World’s Finest",
+      "sourcePage": "https://dcanimated.com/tnba/tnba-episodes/tnba-ep-05scratchmyback/",
+      "imageUrl": "https://dcanimated.com/WF/batman/tnba/episodes/05scratchmyback/68.jpg",
+      "sha256": "5a9fc8b4caad18086cb048e4fca436799ea97a0eada99d6adb21ef5a7c2062c1"
+    },
+    "nightwing-moon": {
+      "file": "equipment/nightwing-moon.png",
+      "width": 1436,
+      "height": 1080,
+      "alt": "满月下，夜翼转身看向罗宾，胸口的蓝色鸟翼在肩头收尖",
+      "credit": "DC / Warner Bros. · The World’s Finest",
+      "sourcePage": "https://dcanimated.com/tnba/tnba-episodes/tnba-ep-17oldwounds/",
+      "imageUrl": "https://dcanimated.com/WF/batman/tnba/episodes/17oldwounds/10.jpg",
+      "sha256": "4a9bee2d0190eab758fd88183a131415bd8377bffaff6db7993bd5ff71e8a18c"
+    },
+    "nightwing-launch": {
+      "file": "equipment/nightwing-launch.png",
+      "width": 1436,
+      "height": 1080,
+      "alt": "夜翼从高处跃出，张开的双臂下各有一片三角形翼膜",
+      "credit": "DC / Warner Bros. · The World’s Finest",
+      "sourcePage": "https://dcanimated.com/tnba/tnba-episodes/tnba-ep-05scratchmyback/",
+      "imageUrl": "https://dcanimated.com/WF/batman/tnba/episodes/05scratchmyback/11.jpg",
+      "sha256": "961888b1fbe3ff2d18e9f729022f55b6c3d45e116e3a42990af1b38a1a8f2a6f"
+    },
+    "nightwing-membrane": {
+      "file": "equipment/nightwing-membrane.png",
+      "width": 1436,
+      "height": 1080,
+      "alt": "近处看夜翼滑过楼前，翼膜下沿从手臂斜向腰际",
+      "credit": "DC / Warner Bros. · The World’s Finest",
+      "sourcePage": "https://dcanimated.com/tnba/tnba-episodes/tnba-ep-05scratchmyback/",
+      "imageUrl": "https://dcanimated.com/WF/batman/tnba/episodes/05scratchmyback/12.jpg",
+      "sha256": "a986589c2bddeeb702fac07727bc871d74f6d40976b8e6f2696e8686be5d1cbb"
+    },
+    "fire-armor": {
+      "file": "equipment/fire-armor.png",
+      "width": 1436,
+      "height": 1080,
+      "alt": "红色天窗下，蝙蝠侠穿着黑色防火战衣，银灰色护甲包住前臂和小腿",
+      "credit": "DC / Warner Bros. · The World’s Finest",
+      "sourcePage": "https://dcanimated.com/tnba/tnba-episodes/tnba-ep-10torchsong/",
+      "imageUrl": "https://dcanimated.com/WF/batman/tnba/episodes/10torchsong/96.jpg",
+      "sha256": "8865a1066036da47a83394fc0dec97014df71a3042d1372d391d854c7a3b5559"
+    },
+    "fire-impact": {
+      "file": "equipment/fire-impact.png",
+      "width": 1436,
+      "height": 1080,
+      "alt": "萤火虫朝楼梯上的蝙蝠侠开火，火光中露出一道明亮的蝙蝠胸徽",
+      "credit": "DC / Warner Bros. · The World’s Finest",
+      "sourcePage": "https://dcanimated.com/tnba/tnba-episodes/tnba-ep-10torchsong/",
+      "imageUrl": "https://dcanimated.com/WF/batman/tnba/episodes/10torchsong/98.jpg",
+      "sha256": "07b00cdb9a6e4d1c45d155ebc6e8a7c6028ed6788bf30cb5a070e1549fb43ae7"
+    },
+    "fire-cowl": {
+      "file": "equipment/fire-cowl.png",
+      "width": 1436,
+      "height": 1080,
+      "alt": "蝙蝠侠抱着歌手，面罩遮住口鼻，腰带和护臂泛着银灰色的光",
+      "credit": "DC / Warner Bros. · The World’s Finest",
+      "sourcePage": "https://dcanimated.com/tnba/tnba-episodes/tnba-ep-10torchsong/",
+      "imageUrl": "https://dcanimated.com/WF/batman/tnba/episodes/10torchsong/118.jpg",
+      "sha256": "97b1e29d0913086c77c87b9d653463b8510852457afe9b75edb0ee17ee0efb13"
     }
   }
 }

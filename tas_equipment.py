@@ -48,9 +48,13 @@ def figure(asset, caption=None):
             f'{esc(asset["credit"])}</a></figcaption></figure>')
 
 
-def search_terms(row, people):
+def search_terms(row, people, members):
     terms = [row['group'], *row['aliases']]
+    # The combined Robin / Nightwing profile spans three distinct identities.
+    profiles = {members[member]['character'] for member in row.get('members', {})}
     for key in row['characters']:
+        if key in profiles:
+            continue
         person = people[key]
         terms.extend([person['title'], person['original']])
     return terms
@@ -60,14 +64,19 @@ def episode_terms(episode):
     return [episode['title'], episode['original'], f'{episode["series"]} {episode["airNumber"]}']
 
 
-def episode_shelf(episodes, by_episode, items, cards):
+def scene_link(key, slug, row, members):
+    roles = [role for role, keys in row.get('members', {}).items() if key in keys]
+    names = [name for role in roles for name in members[role]['names']]
+    return (f'<a href="{URL}{slug}/" data-gear="{slug}" data-members="{" ".join(roles)}" '
+            f'data-names="{esc(" ".join(names))}">{esc(row["title"])}</a>')
+
+
+def episode_shelf(episodes, by_episode, items, cards, members):
     rows = []
     for key, episode in episodes.items():
         if key not in by_episode:
             continue
-        links = ''.join(
-            f'<a href="{URL}{slug}/" data-gear="{slug}">{esc(items[slug]["title"])}</a>'
-            for slug in by_episode[key])
+        links = ''.join(scene_link(key, slug, items[slug], members) for slug in by_episode[key])
         rows.append(
             f'<li data-scene="{esc(" ".join(episode_terms(episode)))}">'
             f'<a class="gear-scene" href="{route(episode)}">{image(cards[key])}'
@@ -77,13 +86,15 @@ def episode_shelf(episodes, by_episode, items, cards):
     return f'<ol class="gear-reel" hidden>{"".join(rows)}</ol>'
 
 
-def directory(items, pictures, people, episodes, by_episode, title_cards):
+def directory(items, pictures, people, episodes, by_episode, title_cards, members):
+    options = ''.join(f'<option value="{role}">{esc(record["label"])}</option>'
+                      for role, record in members.items())
     groups = dict.fromkeys(row['group'] for row in items.values())
     buttons = ''.join(f'<button type="button" data-group="{name}" aria-pressed="false">{name}</button>'
                       for name in groups)
     cards = []
     for slug, row in items.items():
-        terms = [row['title'], row['original'], *search_terms(row, people)]
+        terms = [row['title'], row['original'], *search_terms(row, people, members)]
         cards.append(
             f'<a class="gear-card" href="{URL}{slug}/" data-gear="{slug}" data-kind="{esc(row["group"])}" '
             f'data-terms="{esc(" ".join(terms))}">{image(pictures[row["images"][0]])}'
@@ -98,10 +109,11 @@ def directory(items, pictures, people, episodes, by_episode, title_cards):
         f'<a class="gear-compare-link" href="{COMPARE}">BTAS × TNBA　造型对照 →</a></div>'
         '<div class="atlas-tools gear-filters" hidden role="search" aria-label="查找装备">'
         f'<button type="button" data-group="" aria-pressed="true">全部</button>{buttons}'
+        f'<select aria-label="按搭档筛选"><option value="">全部搭档</option>{options}</select>'
         '<input type="search" aria-label="装备、角色或集名" placeholder="装备、角色、集名或首播编号"></div>'
         '<p hidden id="gear-empty">没有匹配的装备。<button type="button">重置筛选</button></p>'
         f'<div class="gear-grid">{"".join(cards)}</div>'
-        + episode_shelf(episodes, by_episode, items, title_cards) + '</div>'
+        + episode_shelf(episodes, by_episode, items, title_cards, members) + '</div>'
         '<p class="atlas-credit">剧照与分镜　DC / Warner Bros. · The World’s Finest · Batman Animated</p>')
 
 
@@ -123,7 +135,7 @@ def comparisons(items, pictures):
         panels = []
         for series in ('btas', 'tnba'):
             key, note = row['compare'][series]
-            target = row['related'] if slug == 'batcycle' and series == 'tnba' else slug
+            target = row.get('related', slug) if series == 'tnba' else slug
             panels.append(f'<div><h3>{series.upper()}　{bill_link("equipment", target, items[target]["title"])}</h3>'
                           f'{figure(pictures[key])}<p>{esc(note)}</p></div>')
         sections.append(f'<section class="gear-pair" id="{slug}">{"".join(panels)}</section>')
@@ -133,6 +145,7 @@ def comparisons(items, pictures):
 
 def publish(add, packet, episodes, people, places, cards, frames, backlinks):
     items = packet['items']
+    members = packet['members']
     pictures = illustrations(packet['assets'], frames)
     by_episode = defaultdict(list)
     for slug, row in items.items():
@@ -146,7 +159,7 @@ def publish(add, packet, episodes, people, places, cards, frames, backlinks):
             components[row['successor']].append(slug)
 
     add(URL, TITLE, 'Vehicles & equipment', '从驶出蝙蝠洞的第一束车灯，到警局楼顶的蝙蝠信号，沿着装备重看哥谭的夜巡。',
-        directory(items, pictures, people, episodes, by_episode, cards), ['装备库', '武器', '载具', *[r['title'] for r in items.values()]], 'equipment')
+        directory(items, pictures, people, episodes, by_episode, cards, members), ['装备库', '武器', '载具', *[r['title'] for r in items.values()]], 'equipment')
     add(COMPARE, '装备造型对照', 'BTAS × TNBA / Design studies',
         '车头的弧线变成尖角，胸徽褪去一圈明黄。并排细看两部动画里的载具与战衣。',
         comparisons(items, pictures), [TITLE, '载具对照', 'BTAS', 'TNBA'], 'equipment')
@@ -156,7 +169,11 @@ def publish(add, packet, episodes, people, places, cards, frames, backlinks):
         entries = [(key, row['episodes'][key]) for key in episodes if key in row['episodes']]
         for key, _ in entries:
             backlinks[key].append(bill_link('equipment', slug, row['title']))
-        links = [bill_link('characters', k, people[k]['title']) for k in row['characters']]
+        links = []
+        roles = [members[role] for role in row.get('members', {})]
+        for key in row['characters']:
+            labels = [role['label'] for role in roles if role['character'] == key]
+            links.append(bill_link('characters', key, '、'.join(labels) or people[key]['title']))
         links += [bill_link('gotham', k, places[k]['title']) for k in row['places']]
         for vehicle in row.get('vehicles', []):
             links.append(bill_link('equipment', vehicle, items[vehicle]['title']))
@@ -166,6 +183,8 @@ def publish(add, packet, episodes, people, places, cards, frames, backlinks):
             other = row['related']
             links.append(bill_link('equipment', other, items[other]['title']))
         jumps = [f'<a href="{URL}">← 装备目录</a>']
+        for role in row.get('members', {}):
+            jumps.append(f'<a href="{URL}?member={role}">{esc(members[role]["label"])}相关装备</a>')
         if 'evolution' in row:
             jumps.append('<a href="#evolution">造型沿革</a>')
         comparison = slug if 'compare' in row else row.get('related')
@@ -193,7 +212,9 @@ def publish(add, packet, episodes, people, places, cards, frames, backlinks):
         if companion_rows:
             content += ('<h2 class="atlas-sub">同集装备</h2><ul class="gear-companions">'
                         + ''.join(companion_rows) + '</ul>')
-        tags = [TITLE, *search_terms(row, people)]
+        tags = [TITLE, *search_terms(row, people, members)]
+        for role in roles:
+            tags.extend(role['names'])
         for key, _ in entries:
             tags.extend([episodes[key]['title'], episodes[key]['original']])
         add(path, row['title'], row['original'], row['summary'], content, tags, 'equipment')

@@ -846,23 +846,40 @@ assert {gear_url, gear_compare} <= tas_urls
 assert gear_url in parsed['/tas/catalog/'].links and gear_compare in parsed[gear_url].links
 gear_pages = {r['url']: r for r in search if r['url'].startswith(gear_url)}
 assert len(gear_pages) == gear_count
-assert len(equipment['items']) == 24
-assert sum('compare' in row for row in equipment['items'].values()) == 6
+assert len(equipment['items']) == 30
+assert sum('compare' in row for row in equipment['items'].values()) == 10
 episode_by_key = {e['id']: e for e in btas + in_air_order(data['tnbaEpisodes'])}
 shelf = pages['tas/equipment/index.html'].split('<ol class="gear-reel" hidden>', 1)[1].split('</ol>', 1)[0]
 scene_keys = [k for k in broadcast_keys if any(k in item['episodes'] for item in equipment['items'].values())]
 scenes = shelf.split('</li>')[:-1]
-assert len(scenes) == len(scene_keys) == 19
+assert len(scenes) == len(scene_keys) == 27
 for key, scene in zip(scene_keys, scenes):
     episode = episode_by_key[key]
     assert f'href="{route(episode)}"' in scene
     assert f'{episode["series"]} · {episode["airNumber"]}' in scene
     expected_items = [k for k, item in equipment['items'].items() if key in item['episodes']]
     assert re.findall(r'data-gear="([^"]+)"', scene) == expected_items
+    for slug in expected_items:
+        roles = [role for role, keys in equipment['items'][slug].get('members', {}).items() if key in keys]
+        assert f'data-gear="{slug}" data-members="{" ".join(roles)}"' in scene
 for slug, row in equipment['items'].items():
     path = gear_url + slug + '/'
     html = pages[path.lstrip('/') + 'index.html']
     record = gear_pages[path]
+    roles = row.get('members', {})
+    for role, appearances in roles.items():
+        member = equipment['members'][role]
+        assert member['character'] in row['characters']
+        assert appearances and set(appearances) <= row['episodes'].keys()
+        assert set(member['names']) <= set(record['tags'])
+    assert ('夜翼' in record['tags']) == ('nightwing' in roles)
+    assert '罗宾与夜翼' not in record['tags']
+    if 'related' in row:
+        other = equipment['items'][row['related']]
+        assert other['related'] == slug and ('compare' in other) != ('compare' in row)
+        anchor = slug if 'compare' in row else row['related']
+        assert gear_compare + '#' + anchor in parsed[path].links
+        assert path in parsed[gear_compare].links
     assert 'class="bill-number"' not in html
     for vehicle in row.get('vehicles', []):
         carrier = gear_url + vehicle + '/'
