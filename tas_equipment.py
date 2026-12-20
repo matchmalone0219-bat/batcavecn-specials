@@ -86,6 +86,59 @@ def episode_shelf(episodes, by_episode, items, cards, members):
     return f'<ol class="gear-reel" hidden>{"".join(rows)}</ol>'
 
 
+def cave(stations, items, pictures):
+    """Use the same credited plates and canonical URLs as the full dossiers."""
+    pins, tabs, shelves, files = [], [], [], []
+    for index, station in enumerate(stations, 1):
+        key, name = station['id'], esc(station['title'])
+        x, y = station['point']
+        pins.append(
+            f'<button type="button" class="cave-pin" data-zone="{key}" style="left:{x}%;top:{y}%">'
+            f'<i aria-hidden="true"></i><span>{index:02}　{name}</span></button>')
+        tabs.append(
+            f'<button type="button" data-zone="{key}" aria-pressed="false">'
+            f'<span>{name}</span><small></small></button>')
+        labels = []
+        for slug in station['items']:
+            row = items[slug]
+            labels.append(f'<button type="button" data-pick="{slug}">{esc(row["title"])}</button>')
+            plates = ''.join(figure(pictures[image_id]) for image_id in row['images'])
+            target = slug if 'compare' in row else row.get('related')
+            compare = f'<a href="{COMPARE}#{target}">造型对照 →</a>' if target else ''
+            files.append(
+                f'<article hidden data-file="{slug}" data-station="{key}">'
+                f'<div class="cave-plates">{plates}</div><div class="cave-note">'
+                f'<small>{esc(row["original"])}</small><h3>{esc(row["title"])}</h3>'
+                f'<p>{esc(row["summary"])}</p>'
+                f'<a href="{URL}{slug}/">完整档案 · {len(row["episodes"])} 集 →</a>{compare}</div></article>')
+        shelves.append(f'<div hidden data-shelf="{key}" role="group" aria-label="{name}">{"".join(labels)}</div>')
+    return (
+        '<section id="gear-cave" hidden aria-label="探索蝙蝠洞">'
+        '<div class="cave-head"><h2>探索蝙蝠洞</h2>'
+        '<span class="cave-progress"></span>'
+        '<button type="button" class="cave-mode" aria-expanded="true" aria-controls="cave-stage">装备目录 ↓</button></div>'
+        '<div id="cave-stage"><div class="cave-map">'
+        '<div class="cave-pan"><div class="cave-world">'
+        '<img src="/assets/tas-cave.svg" width="1600" height="640" draggable="false" '
+        'alt="蝙蝠洞分区示意图，左侧为车库与机库，中央为工作台，右侧为控制台和战衣柜">'
+        + ''.join(pins) + '</div></div>'
+        '<div class="cave-caption"><span>韦恩庄园地下　/　分区示意图</span>'
+        '<span class="cave-hint">点选分区调阅装备</span>'
+        '<button type="button" class="cave-zoom" aria-pressed="false">放大 ⊕</button></div></div>'
+        '<div class="cave-reader" hidden><div class="cave-top">'
+        '<button type="button" class="cave-back">← 蝙蝠洞</button>'
+        '<span aria-live="polite"></span>'
+        '<button type="button" data-step="-1" aria-label="上一件装备">‹</button>'
+        '<button type="button" data-step="1" aria-label="下一件装备">›</button></div>'
+        '<div class="cave-desk"><div class="cave-shelves">' + ''.join(shelves) + '</div>'
+        + ''.join(files) +
+        '<div class="cave-controls"><button type="button" data-frame="-1">← 上一图</button>'
+        '<span aria-live="polite"></span><button type="button" data-frame="1">下一图 →</button></div>'
+        '</div></div>'
+        '<div class="cave-tabs" role="group" aria-label="切换分区">' + ''.join(tabs) + '</div>'
+        '</div></section>')
+
+
 def directory(items, pictures, people, episodes, by_episode, title_cards, members):
     options = ''.join(f'<option value="{role}">{esc(record["label"])}</option>'
                       for role, record in members.items())
@@ -158,8 +211,10 @@ def publish(add, packet, episodes, people, places, cards, frames, backlinks):
         if 'successor' in row:
             components[row['successor']].append(slug)
 
-    add(URL, TITLE, 'Vehicles & equipment', '从驶出蝙蝠洞的第一束车灯，到警局楼顶的蝙蝠信号，沿着装备重看哥谭的夜巡。',
-        directory(items, pictures, people, episodes, by_episode, cards, members), ['装备库', '武器', '载具', *[r['title'] for r in items.values()]], 'equipment')
+    add(URL, TITLE, 'Vehicles & equipment', '沿蝙蝠洞的栈桥走进车库、机库与工作台，翻看战衣、载具和随身工具的设计图与出场镜头。',
+        cave(packet['stations'], items, pictures)
+        + directory(items, pictures, people, episodes, by_episode, cards, members),
+        ['探索蝙蝠洞', '装备库', '武器', '载具', *[r['title'] for r in items.values()]], 'equipment')
     add(COMPARE, '装备造型对照', 'BTAS × TNBA / Design studies',
         '车头的弧线变成尖角，胸徽褪去一圈明黄。并排细看两部动画里的载具与战衣。',
         comparisons(items, pictures), [TITLE, '载具对照', 'BTAS', 'TNBA'], 'equipment')
@@ -183,6 +238,7 @@ def publish(add, packet, episodes, people, places, cards, frames, backlinks):
             other = row['related']
             links.append(bill_link('equipment', other, items[other]['title']))
         jumps = [f'<a href="{URL}">← 装备目录</a>']
+        jumps.append(f'<a href="{URL}?inspect={slug}">在蝙蝠洞查看</a>')
         for role in row.get('members', {}):
             jumps.append(f'<a href="{URL}?member={role}">{esc(members[role]["label"])}相关装备</a>')
         if 'evolution' in row:
@@ -203,7 +259,7 @@ def publish(add, packet, episodes, people, places, cards, frames, backlinks):
                       for other in by_episode[key] if other != slug]
             if others:
                 companion_rows.append(f'<li><span>《{esc(episodes[key]["title"])}》</span>{"".join(others)}</li>')
-        content = (f'<div class="gear-file">{plates[0]}<div>{navigation(jumps, "装备导航")}'
+        content = (f'<div class="gear-file" data-dossier="{slug}">{plates[0]}<div>{navigation(jumps, "装备导航")}'
                    f'<h2>{esc(row["group"])}　/　{esc(row["title"])}</h2><p>{esc(row["note"])}</p>'
                    f'{navigation(links, "关联档案")}</div></div>'
                    f'<div class="gear-plates">{"".join(plates[1:])}</div>'

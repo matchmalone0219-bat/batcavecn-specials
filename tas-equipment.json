@@ -1,4 +1,16 @@
 {
+  "stations": [
+    {"id": "garage", "title": "车库", "point": [16, 66],
+     "items": ["batmobile", "jet-turbine", "ejection-seats", "early-batmobile", "batcycle", "tire-studs", "nightcycle"]},
+    {"id": "hangar", "title": "机库", "point": [32, 26],
+     "items": ["batwing", "batwing-claw", "glider", "nightwing-glider", "batboat"]},
+    {"id": "workbench", "title": "工作台", "point": [49, 73],
+     "items": ["batarang", "grapnel-gun", "utility-belt", "inspection-visor", "binoculars", "flashlight", "gas-mask", "sensor-helmet"]},
+    {"id": "console", "title": "控制台", "point": [65.5, 31],
+     "items": ["batcomputer", "bat-signal", "medical-bay"]},
+    {"id": "wardrobe", "title": "战衣柜", "point": [87.5, 51],
+     "items": ["batsuit", "dick-robin-suit", "tim-robin-suit", "batgirl-suit", "nightwing-suit", "fire-suit", "robin-display"]}
+  ],
   "members": {
     "dick-robin": {"label": "罗宾（迪克）", "character": "robin", "names": ["迪克·格雷森", "Dick Grayson", "罗宾", "Robin"]},
     "tim-robin": {"label": "罗宾（提姆）", "character": "robin", "names": ["提姆·德雷克", "蒂姆·德雷克", "Tim Drake", "罗宾", "Robin"]},

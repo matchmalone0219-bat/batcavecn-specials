@@ -848,6 +848,17 @@ gear_pages = {r['url']: r for r in search if r['url'].startswith(gear_url)}
 assert len(gear_pages) == gear_count
 assert len(equipment['items']) == 30
 assert sum('compare' in row for row in equipment['items'].values()) == 10
+cave_html = pages['tas/equipment/index.html']
+assert '/assets/tas-cave.svg' in cave_html
+stations = equipment['stations']
+assert len({station['id'] for station in stations}) == len(stations)
+assert sorted(slug for station in stations for slug in station['items']) == sorted(equipment['items'])
+for station in stations:
+    assert all(0 < v < 100 for v in station['point'])
+    assert f'data-shelf="{station["id"]}"' in cave_html
+    for slug in station['items']:
+        assert f'data-file="{slug}" data-station="{station["id"]}"' in cave_html
+        assert cave_html.count(f'data-pick="{slug}"') == 1
 episode_by_key = {e['id']: e for e in btas + in_air_order(data['tnbaEpisodes'])}
 shelf = pages['tas/equipment/index.html'].split('<ol class="gear-reel" hidden>', 1)[1].split('</ol>', 1)[0]
 scene_keys = [k for k in broadcast_keys if any(k in item['episodes'] for item in equipment['items'].values())]
